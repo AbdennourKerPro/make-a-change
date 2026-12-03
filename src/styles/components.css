@@ -1,0 +1,140 @@
+/* Functional styles only: layout and states. Visual identity comes later (see tokens.css). */
+
+.app-header {
+  font-weight: 700;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.app-main {
+  padding-block: var(--space-4);
+  /* leave room for the fixed bottom nav */
+  padding-bottom: 5rem;
+}
+
+.field {
+  margin-bottom: var(--space-4);
+}
+
+.field label {
+  display: block;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.field-hint {
+  margin: var(--space-1) 0 0;
+  color: var(--color-muted);
+}
+
+.error {
+  color: var(--color-danger);
+  margin: var(--space-1) 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+button {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-fg);
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.danger {
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.empty-state {
+  text-align: center;
+  padding: var(--space-6) var(--space-4);
+  color: var(--color-muted);
+}
+
+.confirm-dialog {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  max-width: 24rem;
+}
+
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--space-2);
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
+
+.bottom-nav a {
+  color: var(--color-muted);
+  text-decoration: none;
+  font-size: 0.8rem;
+  padding: var(--space-2);
+}
+
+.bottom-nav a[aria-current='page'] {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.add-button {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  line-height: 1;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  border-color: var(--color-accent);
+}
+
+.add-menu {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0 0 var(--space-2);
+  padding: var(--space-2);
+  list-style: none;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.add-menu a {
+  display: block;
+  padding: var(--space-2) var(--space-4);
+  font-size: 1rem;
+}

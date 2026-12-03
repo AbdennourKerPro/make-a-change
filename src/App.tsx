@@ -1,3 +1,39 @@
+import { Navigate, Route, Routes } from 'react-router'
+import { Layout } from '@/components/Layout'
+import LoginPage from '@/features/auth/LoginPage'
+import RequireAuth from '@/features/auth/RequireAuth'
+import OnboardingPage from '@/features/onboarding/OnboardingPage'
+import SettingsPage from '@/features/settings/SettingsPage'
+
+// Pages built in later phases render a bare title until then.
+function Placeholder({ title }: { title: string }) {
+  return <h1>{title}</h1>
+}
+
 export default function App() {
-  return null
+  return (
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+
+      <Route element={<RequireAuth requireProfile={false} />}>
+        <Route path="/onboarding" element={<OnboardingPage />} />
+      </Route>
+
+      <Route element={<RequireAuth />}>
+        <Route element={<Layout />}>
+          <Route index element={<Placeholder title="Aujourd'hui" />} />
+          <Route path="journal/:date?" element={<Placeholder title="Journal" />} />
+          <Route path="meals/new" element={<Placeholder title="Nouveau repas" />} />
+          <Route path="meals/:id" element={<Placeholder title="Repas" />} />
+          <Route path="workouts/new" element={<Placeholder title="Nouvelle séance" />} />
+          <Route path="workouts/:id" element={<Placeholder title="Séance" />} />
+          <Route path="weight" element={<Placeholder title="Poids" />} />
+          <Route path="progress" element={<Placeholder title="Progression" />} />
+          <Route path="settings" element={<SettingsPage />} />
+        </Route>
+      </Route>
+
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  )
 }
