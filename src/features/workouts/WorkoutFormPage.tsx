@@ -10,7 +10,7 @@ import { EmptyState } from '@/components/EmptyState'
 import { Field } from '@/components/Field'
 import { NumberInput } from '@/components/NumberInput'
 import { ACTIVITIES, estimateCaloriesOrNull } from '@/lib/calc/met'
-import { today } from '@/lib/dates'
+import { isValidISODate, today } from '@/lib/dates'
 import type { Workout } from '@/types/database'
 import { workoutSchema, type WorkoutFormValues } from './workoutSchema'
 
@@ -43,7 +43,7 @@ export default function WorkoutFormPage() {
   }
 
   const dateParam = searchParams.get('date')
-  const initialDate = dateParam && /^\d{4}-\d{2}-\d{2}$/.test(dateParam) ? dateParam : fallbackDate
+  const initialDate = dateParam && isValidISODate(dateParam) ? dateParam : fallbackDate
   return <WorkoutForm initialDate={initialDate} />
 }
 

@@ -1,4 +1,4 @@
-import { addDays, differenceInCalendarDays, differenceInYears, format, parseISO } from 'date-fns'
+import { addDays, differenceInCalendarDays, differenceInYears, format, isValid, parseISO } from 'date-fns'
 import { fr } from 'date-fns/locale'
 
 const ISO_DATE = 'yyyy-MM-dd'
@@ -32,4 +32,11 @@ export function formatFr(s: string, pattern: string): string {
 
 export function ageFrom(birthDate: string, ref: string = today()): number {
   return differenceInYears(parseISODate(ref), parseISODate(birthDate))
+}
+
+/** True for a real calendar date written `YYYY-MM-DD` (rejects "2026-02-30" and malformed input). */
+export function isValidISODate(s: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false
+  const d = parseISODate(s)
+  return isValid(d) && toISODate(d) === s
 }

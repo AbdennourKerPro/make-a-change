@@ -10,7 +10,7 @@ import { EmptyState } from '@/components/EmptyState'
 import { Field } from '@/components/Field'
 import { NumberInput } from '@/components/NumberInput'
 import { recentTrend, weightDeltas } from '@/lib/calc/trend'
-import { formatFr, today } from '@/lib/dates'
+import { formatFr, isValidISODate, today } from '@/lib/dates'
 import { useToday } from '@/lib/useToday'
 import type { WeighIn } from '@/types/database'
 import { WeightChart } from '@/components/WeightChart'
@@ -31,7 +31,7 @@ export default function WeightPage() {
   const todayDate = useToday()
   const [initialDate] = useState(() => {
     const d = searchParams.get('date')
-    return d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : today()
+    return d && isValidISODate(d) ? d : today()
   })
 
   if (weighIns.isPending) return <p>Chargement…</p>

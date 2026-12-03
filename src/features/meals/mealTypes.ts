@@ -1,7 +1,7 @@
+import { MEAL_TYPE_ORDER } from '@/lib/calc/meals'
 import type { MealType } from '@/types/database'
 
-/** Display order of meal types through the day. */
-export const MEAL_TYPES: MealType[] = ['breakfast', 'lunch', 'snack', 'dinner']
+export const MEAL_TYPES = MEAL_TYPE_ORDER
 
 export const MEAL_TYPE_LABELS: Record<MealType, string> = {
   breakfast: 'Petit-déjeuner',

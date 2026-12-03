@@ -16,6 +16,29 @@ export function useWorkoutsByDate(date: string) {
   })
 }
 
+/** Workouts in an inclusive date range, ascending by date. */
+export function useWorkoutsInRange(from: string, to: string) {
+  const { user } = useAuth()
+  return useQuery({
+    queryKey: ['workouts', 'range', from, to, user?.id],
+    enabled: !!user,
+    queryFn: async (): Promise<Workout[]> => {
+      const res = await neon.from('workouts').select().gte('entry_date', from).lte('entry_date', to).order('entry_date')
+      return unwrap(res)
+    },
+  })
+}
+
+/** Total number of workouts ever logged (for milestones). Fetches ids only. */
+export function useWorkoutsCount() {
+  const { user } = useAuth()
+  return useQuery({
+    queryKey: ['workouts', 'count', user?.id],
+    enabled: !!user,
+    queryFn: async (): Promise<number> => unwrap(await neon.from('workouts').select('id')).length,
+  })
+}
+
 /** One workout by id, or null when it does not exist (or belongs to someone else: RLS hides it). */
 export function useWorkout(id: string | undefined) {
   const { user } = useAuth()

@@ -9,7 +9,7 @@ import { EmptyState } from '@/components/EmptyState'
 import { Field } from '@/components/Field'
 import { NumberInput } from '@/components/NumberInput'
 import { defaultMealType } from '@/lib/calc/mealType'
-import { today } from '@/lib/dates'
+import { isValidISODate, today } from '@/lib/dates'
 import type { Meal, MealTemplate, MealType } from '@/types/database'
 import { isMealType, MEAL_TYPE_LABELS, MEAL_TYPES } from './mealTypes'
 import { mealSchema, type MealFormValues } from './mealSchema'
@@ -42,7 +42,7 @@ export default function MealFormPage() {
 
   const dateParam = searchParams.get('date')
   const typeParam = searchParams.get('type')
-  const initialDate = dateParam && /^\d{4}-\d{2}-\d{2}$/.test(dateParam) ? dateParam : fallbackDate
+  const initialDate = dateParam && isValidISODate(dateParam) ? dateParam : fallbackDate
   const initialType: MealType = isMealType(typeParam) ? typeParam : fallbackType
   return <MealForm initialDate={initialDate} initialType={initialType} />
 }

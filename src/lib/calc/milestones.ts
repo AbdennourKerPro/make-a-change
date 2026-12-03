@@ -1,3 +1,4 @@
+import { daysBetween } from '@/lib/dates'
 import { streakReachedOn } from './streak'
 
 export type Milestone = { id: string; label: string; achieved: boolean; achievedOn?: string }
@@ -59,4 +60,16 @@ export function computeMilestones(input: MilestoneInput): Milestone[] {
   }
 
   return out
+}
+
+/** Most recently achieved milestone within the last `withinDays` days (today included), or null. */
+export function recentMilestone(milestones: Milestone[], today: string, withinDays = 2): Milestone | null {
+  const recent = milestones
+    .filter((m) => m.achievedOn !== undefined)
+    .filter((m) => {
+      const age = daysBetween(m.achievedOn as string, today)
+      return age >= 0 && age <= withinDays
+    })
+    .sort((a, b) => (b.achievedOn as string).localeCompare(a.achievedOn as string))
+  return recent[0] ?? null
 }

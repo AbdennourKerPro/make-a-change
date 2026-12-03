@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { computeMilestones, type MilestoneInput } from './milestones'
+import { computeMilestones, recentMilestone, type Milestone, type MilestoneInput } from './milestones'
 
 const base: MilestoneInput = {
   activeDates: [],
@@ -92,5 +92,31 @@ describe('computeMilestones', () => {
     const m = byId({ ...base, workoutsCount: 12 })
     expect(m.workouts_10.achieved).toBe(true)
     expect(m.workouts_50.achieved).toBe(false)
+  })
+})
+
+describe('recentMilestone', () => {
+  const ms: Milestone[] = [
+    { id: 'a', label: 'A', achieved: true, achievedOn: '2026-03-01' },
+    { id: 'b', label: 'B', achieved: true, achievedOn: '2026-02-28' },
+    { id: 'c', label: 'C', achieved: false },
+    { id: 'd', label: 'D', achieved: true, achievedOn: '2026-01-01' },
+  ]
+
+  it('returns the latest milestone within the window', () => {
+    expect(recentMilestone(ms, '2026-03-01')?.id).toBe('a')
+    expect(recentMilestone(ms, '2026-03-02')?.id).toBe('a')
+  })
+
+  it('returns null when nothing is recent enough', () => {
+    expect(recentMilestone(ms, '2026-03-10')).toBeNull()
+  })
+
+  it('ignores milestones dated in the future', () => {
+    expect(recentMilestone(ms, '2026-02-27')).toBeNull()
+  })
+
+  it('returns null for an empty list', () => {
+    expect(recentMilestone([], '2026-03-01')).toBeNull()
   })
 })

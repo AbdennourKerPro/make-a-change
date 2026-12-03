@@ -12,3 +12,17 @@ export function dailyBalance(
     remaining: target === null ? null : target - kcalIn + kcalOut,
   }
 }
+
+/** Calories available for the day: target plus what was burned (null without a target). */
+export function calorieBudget(kcalOut: number, target: number | null): number | null {
+  return target === null ? null : target + kcalOut
+}
+
+/**
+ * Whether a day stayed within target (eaten - burned <= target).
+ * Null when it cannot be judged: no target, or nothing eaten that day.
+ */
+export function withinTarget(kcalIn: number, kcalOut: number, target: number | null): boolean | null {
+  if (target === null || kcalIn <= 0) return null
+  return kcalIn - kcalOut <= target
+}

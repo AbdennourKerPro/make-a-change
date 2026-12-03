@@ -1,10 +1,12 @@
 import { Navigate, Route, Routes } from 'react-router'
 import { Layout } from '@/components/Layout'
 import LoginPage from '@/features/auth/LoginPage'
+import JournalPage from '@/features/journal/JournalPage'
 import MealFormPage from '@/features/meals/MealFormPage'
 import RequireAuth from '@/features/auth/RequireAuth'
 import OnboardingPage from '@/features/onboarding/OnboardingPage'
 import SettingsPage from '@/features/settings/SettingsPage'
+import TodayPage from '@/features/today/TodayPage'
 import WeightPage from '@/features/weight/WeightPage'
 import WorkoutFormPage from '@/features/workouts/WorkoutFormPage'
 
@@ -24,8 +26,8 @@ export default function App() {
 
       <Route element={<RequireAuth />}>
         <Route element={<Layout />}>
-          <Route index element={<Placeholder title="Aujourd'hui" />} />
-          <Route path="journal/:date?" element={<Placeholder title="Journal" />} />
+          <Route index element={<TodayPage />} />
+          <Route path="journal/:date?" element={<JournalPage />} />
           <Route path="meals/new" element={<MealFormPage />} />
           <Route path="meals/:id" element={<MealFormPage />} />
           <Route path="workouts/new" element={<WorkoutFormPage />} />

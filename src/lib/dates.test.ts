@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { addDaysISO, ageFrom, daysBetween, formatFr, parseISODate, toISODate, today } from './dates'
+import { addDaysISO, ageFrom, daysBetween, formatFr, isValidISODate, parseISODate, toISODate, today } from './dates'
 
 describe('dates', () => {
   afterEach(() => {
@@ -57,5 +57,15 @@ describe('dates', () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date(2026, 5, 15, 12))
     expect(ageFrom('2000-06-15')).toBe(26)
+  })
+
+  it('isValidISODate accepts real dates only', () => {
+    expect(isValidISODate('2026-12-03')).toBe(true)
+    expect(isValidISODate('2028-02-29')).toBe(true)
+    expect(isValidISODate('2026-02-30')).toBe(false)
+    expect(isValidISODate('2026-13-01')).toBe(false)
+    expect(isValidISODate('2026-1-1')).toBe(false)
+    expect(isValidISODate('')).toBe(false)
+    expect(isValidISODate('abc')).toBe(false)
   })
 })
