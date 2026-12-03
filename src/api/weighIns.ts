@@ -4,6 +4,21 @@ import { useAuth } from '@/features/auth/authContext'
 import type { WeighIn } from '@/types/database'
 import { assertOk, unwrap } from './unwrap'
 
+/** Weigh-ins in ascending date order, optionally limited to a date range (inclusive). */
+export function useWeighIns(range?: { from?: string; to?: string }) {
+  const { user } = useAuth()
+  return useQuery({
+    queryKey: ['weigh_ins', 'list', range?.from ?? null, range?.to ?? null, user?.id],
+    enabled: !!user,
+    queryFn: async (): Promise<WeighIn[]> => {
+      let q = neon.from('weigh_ins').select().order('entry_date')
+      if (range?.from) q = q.gte('entry_date', range.from)
+      if (range?.to) q = q.lte('entry_date', range.to)
+      return unwrap(await q)
+    },
+  })
+}
+
 /** Latest weigh-in, or null when none exists yet. */
 export function useLatestWeighIn() {
   const { user } = useAuth()
@@ -30,6 +45,17 @@ export function useUpsertWeighIn() {
           p_note: input.note ?? null,
         }),
       ),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ['weigh_ins'] })
+      void queryClient.invalidateQueries({ queryKey: ['summary'] })
+    },
+  })
+}
+
+export function useDeleteWeighIn() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (id: string) => assertOk(await neon.from('weigh_ins').delete().eq('id', id)),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['weigh_ins'] })
       void queryClient.invalidateQueries({ queryKey: ['summary'] })

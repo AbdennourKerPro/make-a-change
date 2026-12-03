@@ -5,6 +5,7 @@ import MealFormPage from '@/features/meals/MealFormPage'
 import RequireAuth from '@/features/auth/RequireAuth'
 import OnboardingPage from '@/features/onboarding/OnboardingPage'
 import SettingsPage from '@/features/settings/SettingsPage'
+import WeightPage from '@/features/weight/WeightPage'
 import WorkoutFormPage from '@/features/workouts/WorkoutFormPage'
 
 // Pages built in later phases render a bare title until then.
@@ -29,7 +30,7 @@ export default function App() {
           <Route path="meals/:id" element={<MealFormPage />} />
           <Route path="workouts/new" element={<WorkoutFormPage />} />
           <Route path="workouts/:id" element={<WorkoutFormPage />} />
-          <Route path="weight" element={<Placeholder title="Poids" />} />
+          <Route path="weight" element={<WeightPage />} />
           <Route path="progress" element={<Placeholder title="Progression" />} />
           <Route path="settings" element={<SettingsPage />} />
         </Route>

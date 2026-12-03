@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { movingAverage } from './trend'
+import { movingAverage, recentTrend, weightDeltas } from './trend'
 
 describe('movingAverage', () => {
   it('returns an empty list for no points', () => {
@@ -74,5 +74,46 @@ describe('movingAverage', () => {
     ]
     movingAverage(input)
     expect(input[0].date).toBe('2026-01-02')
+  })
+})
+
+describe('weightDeltas', () => {
+  it('returns an empty list for no points', () => {
+    expect(weightDeltas([])).toEqual([])
+  })
+
+  it('has a null delta for the first point only', () => {
+    const r = weightDeltas([
+      { date: '2026-01-02', value: 79.5 },
+      { date: '2026-01-01', value: 80 },
+      { date: '2026-01-05', value: 80.2 },
+    ])
+    expect(r.map((p) => p.date)).toEqual(['2026-01-01', '2026-01-02', '2026-01-05'])
+    expect(r.map((p) => p.delta)).toEqual([null, -0.5, 0.7])
+  })
+})
+
+describe('recentTrend', () => {
+  const points = [
+    { date: '2026-01-01', value: 90 },
+    { date: '2026-01-10', value: 80 },
+    { date: '2026-01-11', value: 82 },
+  ]
+
+  it('trims to the requested window', () => {
+    expect(recentTrend(points, 3, '2026-01-11').map((p) => p.date)).toEqual(['2026-01-10', '2026-01-11'])
+  })
+
+  it('computes averages before trimming', () => {
+    // On Jan 11 the 7-day window [Jan 5, Jan 11] holds Jan 10 and Jan 11 only
+    expect(recentTrend(points, 3, '2026-01-11')[1].avg).toBe(81)
+  })
+
+  it('excludes points after today', () => {
+    expect(recentTrend(points, 30, '2026-01-10').map((p) => p.date)).toEqual(['2026-01-01', '2026-01-10'])
+  })
+
+  it('returns an empty list when nothing is in range', () => {
+    expect(recentTrend(points, 3, '2026-06-01')).toEqual([])
   })
 })
