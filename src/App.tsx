@@ -5,15 +5,11 @@ import JournalPage from '@/features/journal/JournalPage'
 import MealFormPage from '@/features/meals/MealFormPage'
 import RequireAuth from '@/features/auth/RequireAuth'
 import OnboardingPage from '@/features/onboarding/OnboardingPage'
+import ProgressPage from '@/features/progress/ProgressPage'
 import SettingsPage from '@/features/settings/SettingsPage'
 import TodayPage from '@/features/today/TodayPage'
 import WeightPage from '@/features/weight/WeightPage'
 import WorkoutFormPage from '@/features/workouts/WorkoutFormPage'
-
-// Pages built in later phases render a bare title until then.
-function Placeholder({ title }: { title: string }) {
-  return <h1>{title}</h1>
-}
 
 export default function App() {
   return (
@@ -33,7 +29,7 @@ export default function App() {
           <Route path="workouts/new" element={<WorkoutFormPage />} />
           <Route path="workouts/:id" element={<WorkoutFormPage />} />
           <Route path="weight" element={<WeightPage />} />
-          <Route path="progress" element={<Placeholder title="Progression" />} />
+          <Route path="progress" element={<ProgressPage />} />
           <Route path="settings" element={<SettingsPage />} />
         </Route>
       </Route>

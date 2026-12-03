@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { addDaysISO, ageFrom, daysBetween, formatFr, isValidISODate, parseISODate, toISODate, today } from './dates'
+import { addDaysISO, ageFrom, daysBetween, formatFr, isValidISODate, parseISODate, startOfWeekISO, toISODate, today } from './dates'
 
 describe('dates', () => {
   afterEach(() => {
@@ -67,5 +67,12 @@ describe('dates', () => {
     expect(isValidISODate('2026-1-1')).toBe(false)
     expect(isValidISODate('')).toBe(false)
     expect(isValidISODate('abc')).toBe(false)
+  })
+
+  it('startOfWeekISO returns the Monday', () => {
+    expect(startOfWeekISO('2026-12-03')).toBe('2026-11-30') // Thursday
+    expect(startOfWeekISO('2026-11-30')).toBe('2026-11-30') // Monday itself
+    expect(startOfWeekISO('2026-12-06')).toBe('2026-11-30') // Sunday
+    expect(startOfWeekISO('2027-01-01')).toBe('2026-12-28') // across a year change
   })
 })

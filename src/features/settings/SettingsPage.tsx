@@ -2,9 +2,9 @@ import { useProfile } from '@/api/profile'
 import { useLatestWeighIn } from '@/api/weighIns'
 import { useAuth } from '@/features/auth/authContext'
 import { ProfileForm } from '@/features/onboarding/ProfileForm'
+import { ExportSection } from './ExportSection'
 import { FavoritesSection } from './FavoritesSection'
 
-// CSV export is added to this page in phase 9.
 export default function SettingsPage() {
   const { signOut } = useAuth()
   const { data: profile } = useProfile()
@@ -20,6 +20,7 @@ export default function SettingsPage() {
         <p>Chargement…</p>
       )}
       <FavoritesSection />
+      <ExportSection />
       <h2>Compte</h2>
       <button type="button" onClick={() => signOut()}>
         Se déconnecter

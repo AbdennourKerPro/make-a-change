@@ -1,4 +1,4 @@
-import { addDays, differenceInCalendarDays, differenceInYears, format, isValid, parseISO } from 'date-fns'
+import { addDays, differenceInCalendarDays, differenceInYears, format, isValid, parseISO, startOfWeek } from 'date-fns'
 import { fr } from 'date-fns/locale'
 
 const ISO_DATE = 'yyyy-MM-dd'
@@ -39,4 +39,9 @@ export function isValidISODate(s: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false
   const d = parseISODate(s)
   return isValid(d) && toISODate(d) === s
+}
+
+/** Monday of the week containing the given date. */
+export function startOfWeekISO(s: string): string {
+  return toISODate(startOfWeek(parseISODate(s), { weekStartsOn: 1 }))
 }
