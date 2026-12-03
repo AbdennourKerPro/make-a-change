@@ -1,15 +1,17 @@
 type ApiError = { message: string; code?: string; hint?: string | null; details?: string | null }
-type Result<T> = { data: T | null; error: ApiError | null }
 
 function describe(e: ApiError): string {
   const extra = [e.code, e.details, e.hint].filter(Boolean).join(' · ')
   return extra ? `${e.message} (${extra})` : e.message
 }
 
-/** Returns `data` or throws a real Error (TanStack Query needs thrown errors). */
-export function unwrap<T>(res: Result<T>): T {
+/**
+ * Returns `data` or throws a real Error (TanStack Query needs thrown errors).
+ * Generic over the whole response so the success branch of PostgREST's union type is inferred.
+ */
+export function unwrap<R extends { data: unknown; error: ApiError | null }>(res: R): NonNullable<R['data']> {
   if (res.error) throw new Error(describe(res.error))
-  if (res.data === null) throw new Error('Réponse vide du serveur.')
+  if (res.data === null || res.data === undefined) throw new Error('Réponse vide du serveur.')
   return res.data
 }
 

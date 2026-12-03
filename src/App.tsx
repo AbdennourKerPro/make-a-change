@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router'
 import { Layout } from '@/components/Layout'
 import LoginPage from '@/features/auth/LoginPage'
+import MealFormPage from '@/features/meals/MealFormPage'
 import RequireAuth from '@/features/auth/RequireAuth'
 import OnboardingPage from '@/features/onboarding/OnboardingPage'
 import SettingsPage from '@/features/settings/SettingsPage'
@@ -23,8 +24,8 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<Placeholder title="Aujourd'hui" />} />
           <Route path="journal/:date?" element={<Placeholder title="Journal" />} />
-          <Route path="meals/new" element={<Placeholder title="Nouveau repas" />} />
-          <Route path="meals/:id" element={<Placeholder title="Repas" />} />
+          <Route path="meals/new" element={<MealFormPage />} />
+          <Route path="meals/:id" element={<MealFormPage />} />
           <Route path="workouts/new" element={<Placeholder title="Nouvelle séance" />} />
           <Route path="workouts/:id" element={<Placeholder title="Séance" />} />
           <Route path="weight" element={<Placeholder title="Poids" />} />
