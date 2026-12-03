@@ -18,6 +18,7 @@ export default function RequireAuth({ requireProfile = true }: { requireProfile?
     return (
       <div role="alert">
         <p>Impossible de charger ton profil. La base de données se réveille peut-être, réessaie.</p>
+        <p className="error">Détail : {profile.error.message}</p>
         <button type="button" onClick={() => profile.refetch()}>
           Réessayer
         </button>

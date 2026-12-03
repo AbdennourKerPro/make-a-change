@@ -205,6 +205,9 @@ grant execute on function public.daily_summary(date, date) to authenticated;
 grant execute on function public.active_dates() to authenticated;
 ```
 
+### Migration 0002 (correctif vérifié en conditions réelles)
+`db/migrations/0002_grant_auth_schema.sql` : `grant usage on schema auth to authenticated; grant execute on all functions in schema auth to authenticated;`. Sans elle, toute requête échoue avec `permission denied for schema auth (42501)`. Elle est ajoutée après coup car la 0001 avait déjà été exécutée.
+
 ### Code
 1. `src/types/database.ts` : réécrire le type `Database` au format supabase-js/PostgREST pour ce SQL :
    - `user_id: string` partout, `profiles.id: string`, `Insert` sans `id`/`user_id`/`created_at` obligatoires.
