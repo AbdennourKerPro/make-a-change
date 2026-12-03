@@ -7,9 +7,7 @@ describe('movingAverage', () => {
   })
 
   it('returns the value itself for a single point', () => {
-    expect(movingAverage([{ date: '2026-01-10', value: 80 }])).toEqual([
-      { date: '2026-01-10', value: 80, avg: 80 },
-    ])
+    expect(movingAverage([{ date: '2026-01-10', value: 80 }])).toEqual([{ date: '2026-01-10', value: 80, avg: 80 }])
   })
 
   it('averages consecutive days', () => {

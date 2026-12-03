@@ -29,7 +29,12 @@ export default function MealFormPage() {
 
   if (id) {
     if (meal.isPending) return <p>Chargement…</p>
-    if (meal.isError) return <p role="alert" className="error">Impossible de charger ce repas : {meal.error.message}</p>
+    if (meal.isError)
+      return (
+        <p role="alert" className="error">
+          Impossible de charger ce repas : {meal.error.message}
+        </p>
+      )
     if (!meal.data) {
       return (
         <EmptyState title="Repas introuvable" description="Il a peut-être été supprimé.">
@@ -37,7 +42,14 @@ export default function MealFormPage() {
         </EmptyState>
       )
     }
-    return <MealForm key={meal.data.id} meal={meal.data} initialDate={meal.data.entry_date} initialType={meal.data.meal_type} />
+    return (
+      <MealForm
+        key={meal.data.id}
+        meal={meal.data}
+        initialDate={meal.data.entry_date}
+        initialType={meal.data.meal_type}
+      />
+    )
   }
 
   const dateParam = searchParams.get('date')
@@ -128,9 +140,7 @@ function MealForm({ meal, initialDate, initialType }: MealFormProps) {
       navigate(`/journal/${payload.entry_date}`)
     } catch (err) {
       setError(
-        savedId.current
-          ? `Le repas est enregistré, mais une étape a échoué : ${errorMessage(err)}`
-          : errorMessage(err),
+        savedId.current ? `Le repas est enregistré, mais une étape a échoué : ${errorMessage(err)}` : errorMessage(err),
       )
     }
   }

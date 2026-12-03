@@ -46,7 +46,11 @@ export function useWorkout(id: string | undefined) {
     queryKey: ['workouts', 'one', id, user?.id],
     enabled: !!user && !!id,
     queryFn: async (): Promise<Workout | null> => {
-      const res = await neon.from('workouts').select().eq('id', id ?? '').maybeSingle()
+      const res = await neon
+        .from('workouts')
+        .select()
+        .eq('id', id ?? '')
+        .maybeSingle()
       assertOk(res)
       return res.data
     },

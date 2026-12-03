@@ -23,7 +23,11 @@ export function useMeal(id: string | undefined) {
     queryKey: ['meals', 'one', id, user?.id],
     enabled: !!user && !!id,
     queryFn: async (): Promise<Meal | null> => {
-      const res = await neon.from('meals').select().eq('id', id ?? '').maybeSingle()
+      const res = await neon
+        .from('meals')
+        .select()
+        .eq('id', id ?? '')
+        .maybeSingle()
       assertOk(res)
       return res.data
     },

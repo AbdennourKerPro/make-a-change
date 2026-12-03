@@ -26,13 +26,7 @@ export function WeightChart({ data, goalKg, height = 220 }: WeightChartProps) {
           />
           {goalKg != null && <ReferenceLine y={goalKg} stroke="var(--color-muted)" strokeDasharray="6 4" />}
           <Line dataKey="value" stroke="none" dot={{ r: 3, fill: 'var(--color-muted)' }} isAnimationActive={false} />
-          <Line
-            dataKey="avg"
-            stroke="var(--color-accent)"
-            strokeWidth={2}
-            dot={false}
-            isAnimationActive={false}
-          />
+          <Line dataKey="avg" stroke="var(--color-accent)" strokeWidth={2} dot={false} isAnimationActive={false} />
         </LineChart>
       </ResponsiveContainer>
     </div>

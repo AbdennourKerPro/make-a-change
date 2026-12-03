@@ -8,17 +8,14 @@ export const SEX_OPTIONS: { value: Sex; label: string }[] = [
 ]
 
 export const ACTIVITY_LEVEL_OPTIONS: { value: ActivityLevel; label: string }[] = [
-  { value: 'sedentary', label: 'Sédentaire (peu ou pas d\'exercice)' },
+  { value: 'sedentary', label: "Sédentaire (peu ou pas d'exercice)" },
   { value: 'light', label: 'Légèrement actif (1 à 3 séances par semaine)' },
   { value: 'moderate', label: 'Modérément actif (3 à 5 séances par semaine)' },
   { value: 'active', label: 'Très actif (6 à 7 séances par semaine)' },
   { value: 'very_active', label: 'Extrêmement actif (sport intensif ou travail physique)' },
 ]
 
-const kg = z
-  .number('Saisis un nombre')
-  .min(20, 'Entre 20 et 400 kg')
-  .max(400, 'Entre 20 et 400 kg')
+const kg = z.number('Saisis un nombre').min(20, 'Entre 20 et 400 kg').max(400, 'Entre 20 et 400 kg')
 
 const profileShape = {
   display_name: z.string().max(60, '60 caractères maximum').optional(),

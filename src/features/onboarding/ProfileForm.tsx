@@ -153,7 +153,10 @@ export function ProfileForm({ profile, mode, referenceWeightKg }: ProfileFormPro
             <li>Cible suggérée : {preview.target} kcal/jour</li>
           </ul>
           {!isOnboarding && values.daily_calorie_target !== preview.target && (
-            <button type="button" onClick={() => setValue('daily_calorie_target', preview.target, { shouldDirty: true })}>
+            <button
+              type="button"
+              onClick={() => setValue('daily_calorie_target', preview.target, { shouldDirty: true })}
+            >
               Utiliser la cible suggérée
             </button>
           )}

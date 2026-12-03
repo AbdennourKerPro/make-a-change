@@ -16,14 +16,16 @@ describe('dailyMessage', () => {
 
   it('varies across dates', () => {
     const messages = new Set(
-      Array.from({ length: 30 }, (_, i) => dailyMessage({ ...base, today: `2026-03-${String(i + 1).padStart(2, '0')}` })),
+      Array.from({ length: 30 }, (_, i) =>
+        dailyMessage({ ...base, today: `2026-03-${String(i + 1).padStart(2, '0')}` }),
+      ),
     )
     expect(messages.size).toBeGreaterThan(1)
   })
 
   it('mentions the milestone first', () => {
-    const msg = dailyMessage({ ...base, currentStreak: 10, newMilestone: '7 jours d\'affilée' })
-    expect(msg).toContain('7 jours d\'affilée')
+    const msg = dailyMessage({ ...base, currentStreak: 10, newMilestone: "7 jours d'affilée" })
+    expect(msg).toContain("7 jours d'affilée")
   })
 
   it('mentions the streak length when it is 3 or more', () => {

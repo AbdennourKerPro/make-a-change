@@ -1,5 +1,15 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { addDaysISO, ageFrom, daysBetween, formatFr, isValidISODate, parseISODate, startOfWeekISO, toISODate, today } from './dates'
+import {
+  addDaysISO,
+  ageFrom,
+  daysBetween,
+  formatFr,
+  isValidISODate,
+  parseISODate,
+  startOfWeekISO,
+  toISODate,
+  today,
+} from './dates'
 
 describe('dates', () => {
   afterEach(() => {

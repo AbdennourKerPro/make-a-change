@@ -23,7 +23,12 @@ export type WeeklySummaryInput = {
 
 const inRange = (date: string, start: string, end: string) => date >= start && date <= end
 
-function weekStats(input: WeeklySummaryInput, start: string, end: string, trend: { date: string; avg: number }[]): WeekStats {
+function weekStats(
+  input: WeeklySummaryInput,
+  start: string,
+  end: string,
+  trend: { date: string; avg: number }[],
+): WeekStats {
   const days = input.summary.filter((r) => inRange(r.entry_date, start, end))
   const eatingDays = days.filter((r) => r.kcal_in > 0)
   const avgKcalIn =

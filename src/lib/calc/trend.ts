@@ -7,10 +7,7 @@ export type TrendPoint = { date: string; value: number; avg: number }
  * falls in [date - (windowDays - 1), date]. Gaps in the data are not interpolated.
  * Output is sorted by date.
  */
-export function movingAverage(
-  points: { date: string; value: number }[],
-  windowDays = 7,
-): TrendPoint[] {
+export function movingAverage(points: { date: string; value: number }[], windowDays = 7): TrendPoint[] {
   const sorted = [...points].sort((a, b) => a.date.localeCompare(b.date))
   return sorted.map((p) => {
     const start = addDaysISO(p.date, -(windowDays - 1))

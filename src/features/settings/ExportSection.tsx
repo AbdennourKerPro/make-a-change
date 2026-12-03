@@ -10,7 +10,16 @@ const EXPORTS: { key: ExportKey; label: string; run: () => Promise<string> }[] =
     key: 'meals',
     label: 'Repas',
     run: async () =>
-      toCsv(await fetchAllMeals(), ['entry_date', 'meal_type', 'name', 'calories', 'protein_g', 'carbs_g', 'fat_g', 'notes']),
+      toCsv(await fetchAllMeals(), [
+        'entry_date',
+        'meal_type',
+        'name',
+        'calories',
+        'protein_g',
+        'carbs_g',
+        'fat_g',
+        'notes',
+      ]),
   },
   {
     key: 'workouts',

@@ -63,8 +63,12 @@ describe('weeklySummary', () => {
 
   it('has no trend change when the week has no weigh-in or no baseline', () => {
     const noWeekWeighIn = [{ date: '2026-11-20', value: 81 }]
-    expect(weeklySummary({ summary: [], workouts: [], weighIns: noWeekWeighIn, today }).current.weightTrendChange).toBeNull()
+    expect(
+      weeklySummary({ summary: [], workouts: [], weighIns: noWeekWeighIn, today }).current.weightTrendChange,
+    ).toBeNull()
     const noBaseline = [{ date: '2026-12-02', value: 80 }]
-    expect(weeklySummary({ summary: [], workouts: [], weighIns: noBaseline, today }).current.weightTrendChange).toBeNull()
+    expect(
+      weeklySummary({ summary: [], workouts: [], weighIns: noBaseline, today }).current.weightTrendChange,
+    ).toBeNull()
   })
 })

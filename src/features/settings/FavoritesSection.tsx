@@ -53,7 +53,11 @@ export function FavoritesSection() {
       <ConfirmDialog
         open={toDelete !== null}
         title="Supprimer ce favori ?"
-        message={toDelete ? `« ${toDelete.name} » sera retiré de tes favoris. Les repas déjà saisis ne changent pas.` : undefined}
+        message={
+          toDelete
+            ? `« ${toDelete.name} » sera retiré de tes favoris. Les repas déjà saisis ne changent pas.`
+            : undefined
+        }
         confirmLabel="Supprimer"
         onConfirm={confirmDelete}
         onCancel={() => setToDelete(null)}

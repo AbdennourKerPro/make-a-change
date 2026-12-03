@@ -158,7 +158,11 @@ function WeightHistory({
             <li key={r.date}>
               {formatFr(r.date, 'EEE d MMM yyyy')} · <strong>{r.value} kg</strong>
               {r.delta !== null && r.delta !== 0 && (
-                <span> ({r.delta > 0 ? '+' : '−'}{Math.abs(r.delta)} kg)</span>
+                <span>
+                  {' '}
+                  ({r.delta > 0 ? '+' : '−'}
+                  {Math.abs(r.delta)} kg)
+                </span>
               )}
               {row?.note && <em> — {row.note}</em>}{' '}
               {row && (
@@ -178,7 +182,9 @@ function WeightHistory({
       <ConfirmDialog
         open={toDelete !== null}
         title="Supprimer cette pesée ?"
-        message={toDelete ? `Pesée du ${formatFr(toDelete.entry_date, 'd MMMM yyyy')} (${toDelete.weight_kg} kg).` : undefined}
+        message={
+          toDelete ? `Pesée du ${formatFr(toDelete.entry_date, 'd MMMM yyyy')} (${toDelete.weight_kg} kg).` : undefined
+        }
         confirmLabel="Supprimer"
         onConfirm={confirmDelete}
         onCancel={() => setToDelete(null)}

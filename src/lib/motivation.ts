@@ -9,35 +9,32 @@ export type MotivationContext = {
   newMilestone?: string | null
 }
 
-const MILESTONE = [
-  'Bravo, jalon atteint : {m} !',
-  'Nouveau jalon débloqué : {m}. Continue comme ça !',
-]
+const MILESTONE = ['Bravo, jalon atteint : {m} !', 'Nouveau jalon débloqué : {m}. Continue comme ça !']
 
 const STREAK = [
-  '{n} jours d\'affilée : la régularité paie.',
+  "{n} jours d'affilée : la régularité paie.",
   'Ta série de {n} jours montre que tu tiens le cap.',
-  '{n} jours de suite, ne casse pas la chaîne aujourd\'hui !',
+  "{n} jours de suite, ne casse pas la chaîne aujourd'hui !",
   'Série en cours : {n} jours. Chaque jour compte.',
 ]
 
 const ON_TARGET = [
-  'Hier, tu as tenu ton objectif calorique. Même chose aujourd\'hui ?',
+  "Hier, tu as tenu ton objectif calorique. Même chose aujourd'hui ?",
   'Objectif calorique respecté hier, joli travail.',
   'Tu as bien géré hier : garde ce rythme.',
 ]
 
 const NUDGE = [
-  'Rien de noté aujourd\'hui : un repas, une pesée ou une séance suffit pour commencer.',
+  "Rien de noté aujourd'hui : un repas, une pesée ou une séance suffit pour commencer.",
   'Prends 30 secondes pour noter ta journée.',
-  'Un petit pas aujourd\'hui vaut mieux que rien : note ton premier repas.',
+  "Un petit pas aujourd'hui vaut mieux que rien : note ton premier repas.",
 ]
 
 const GENERIC = [
-  'Un jour à la fois, c\'est comme ça qu\'on change.',
-  'Ce n\'est pas parfait qu\'il faut être, c\'est régulier.',
+  "Un jour à la fois, c'est comme ça qu'on change.",
+  "Ce n'est pas parfait qu'il faut être, c'est régulier.",
   'Chaque saisie te rapproche de ton objectif.',
-  'Tu fais déjà mieux qu\'hier : tu es là.',
+  "Tu fais déjà mieux qu'hier : tu es là.",
 ]
 
 /** Same input => same output, so the message does not flicker between renders. */

@@ -108,7 +108,10 @@ function JournalDay({ date, todayDate }: { date: string; todayDate: string }) {
               <h3>
                 {MEAL_TYPE_LABELS[group.type]}
                 {group.meals.length > 0 && ` · ${group.kcal} kcal`}{' '}
-                <Link to={`/meals/new?date=${date}&type=${group.type}`} aria-label={`Ajouter : ${MEAL_TYPE_LABELS[group.type]}`}>
+                <Link
+                  to={`/meals/new?date=${date}&type=${group.type}`}
+                  aria-label={`Ajouter : ${MEAL_TYPE_LABELS[group.type]}`}
+                >
                   +
                 </Link>
               </h3>

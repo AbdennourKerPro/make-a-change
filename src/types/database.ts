@@ -90,7 +90,10 @@ export type Database = {
       }
       meal_templates: {
         Row: MealTemplateRow
-        Insert: Omit<MealTemplateRow, 'id' | 'user_id' | 'created_at' | 'meal_type' | 'protein_g' | 'carbs_g' | 'fat_g'> &
+        Insert: Omit<
+          MealTemplateRow,
+          'id' | 'user_id' | 'created_at' | 'meal_type' | 'protein_g' | 'carbs_g' | 'fat_g'
+        > &
           Partial<Pick<MealTemplateRow, 'meal_type' | 'protein_g' | 'carbs_g' | 'fat_g'>>
         Update: Partial<Omit<MealTemplateRow, 'id' | 'user_id' | 'created_at'>>
         Relationships: []

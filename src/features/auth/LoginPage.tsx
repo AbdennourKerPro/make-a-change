@@ -75,14 +75,20 @@ export default function LoginPage() {
               onChange={(e) => setEmail(e.target.value)}
             />
           </Field>
-          {error && <p role="alert" className="error">{error}</p>}
+          {error && (
+            <p role="alert" className="error">
+              {error}
+            </p>
+          )}
           <button type="submit" disabled={busy || !email}>
             {busy ? 'Envoi…' : 'Recevoir le code'}
           </button>
         </form>
       ) : (
         <form onSubmit={verify}>
-          <p>Code envoyé à <strong>{email}</strong>. Pense à vérifier tes spams.</p>
+          <p>
+            Code envoyé à <strong>{email}</strong>. Pense à vérifier tes spams.
+          </p>
           <Field label="Code à 6 chiffres">
             <input
               inputMode="numeric"
@@ -95,7 +101,11 @@ export default function LoginPage() {
               onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
             />
           </Field>
-          {error && <p role="alert" className="error">{error}</p>}
+          {error && (
+            <p role="alert" className="error">
+              {error}
+            </p>
+          )}
           <button type="submit" disabled={busy || code.length !== 6}>
             {busy ? 'Vérification…' : 'Se connecter'}
           </button>

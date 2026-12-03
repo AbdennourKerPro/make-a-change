@@ -53,8 +53,14 @@ export default function ProgressPage() {
   const { start_weight_kg: startKg, goal_weight_kg: goalKg, daily_calorie_target: target } = profile.data
   const points = weighIns.data.map((w) => ({ date: w.entry_date, value: w.weight_kg }))
   const latest = weighIns.data[weighIns.data.length - 1]
-  const progress = startKg !== null && goalKg !== null && latest ? goalProgress(startKg, latest.weight_kg, goalKg) : null
-  const weeks = weeklySummary({ summary: summary.data, workouts: weekWorkouts.data, weighIns: points, today: todayDate })
+  const progress =
+    startKg !== null && goalKg !== null && latest ? goalProgress(startKg, latest.weight_kg, goalKg) : null
+  const weeks = weeklySummary({
+    summary: summary.data,
+    workouts: weekWorkouts.data,
+    weighIns: points,
+    today: todayDate,
+  })
   const milestones = computeMilestones({
     activeDates: activeDates.data,
     weighIns: points,
@@ -115,9 +121,19 @@ export default function ProgressPage() {
             </tr>
           </thead>
           <tbody>
-            <WeekRow label="Calories mangées par jour" a={weeks.current} b={weeks.previous} pick={(w) => (w.avgKcalIn === null ? '—' : `${w.avgKcalIn} kcal`)} />
+            <WeekRow
+              label="Calories mangées par jour"
+              a={weeks.current}
+              b={weeks.previous}
+              pick={(w) => (w.avgKcalIn === null ? '—' : `${w.avgKcalIn} kcal`)}
+            />
             <WeekRow label="Séances" a={weeks.current} b={weeks.previous} pick={(w) => String(w.workoutsCount)} />
-            <WeekRow label="Minutes de sport" a={weeks.current} b={weeks.previous} pick={(w) => `${w.workoutMin} min`} />
+            <WeekRow
+              label="Minutes de sport"
+              a={weeks.current}
+              b={weeks.previous}
+              pick={(w) => `${w.workoutMin} min`}
+            />
             <WeekRow
               label="Tendance du poids"
               a={weeks.current}
@@ -147,17 +163,7 @@ export default function ProgressPage() {
   )
 }
 
-function WeekRow({
-  label,
-  a,
-  b,
-  pick,
-}: {
-  label: string
-  a: WeekStats
-  b: WeekStats
-  pick: (w: WeekStats) => string
-}) {
+function WeekRow({ label, a, b, pick }: { label: string; a: WeekStats; b: WeekStats; pick: (w: WeekStats) => string }) {
   return (
     <tr>
       <th scope="row">{label}</th>
