@@ -206,7 +206,7 @@ grant execute on function public.active_dates() to authenticated;
 ```
 
 ### Migration 0002 (correctif vérifié en conditions réelles)
-`db/migrations/0002_grant_auth_schema.sql` : `grant usage on schema auth to authenticated; grant execute on all functions in schema auth to authenticated;`. Sans elle, toute requête échoue avec `permission denied for schema auth (42501)`. Elle est ajoutée après coup car la 0001 avait déjà été exécutée.
+`db/migrations/0002_own_user_id.sql` : sur Neon, le rôle `authenticated` n'a pas `USAGE` sur le schéma `auth` (erreur `permission denied for schema auth`, 42501) et le propriétaire du projet ne peut pas l'accorder. La migration crée `public.current_user_id()` (lit `sub` dans `request.jwt.claims`) et remplace partout `auth.user_id()` (valeurs par défaut, policies, `ensure_profile`). **Dans le code et le SQL futurs, utiliser `public.current_user_id()` et jamais `auth.user_id()`.**
 
 ### Code
 1. `src/types/database.ts` : réécrire le type `Database` au format supabase-js/PostgREST pour ce SQL :

@@ -103,9 +103,9 @@ VITE_NEON_DATA_API_URL=https://ep-xxxx.apirest.eu-central-1.aws.neon.tech/neondb
 🛑 **Quand** : juste après l'étape C (le fichier `db/migrations/0001_init.sql` existe).
 
 1. Console Neon → **SQL Editor** (base `neondb`, branche `main`).
-2. Copie-colle **tout** le contenu de `db/migrations/0001_init.sql` → **Run**, puis fais pareil avec `db/migrations/0002_grant_auth_schema.sql` → **Run** (donne au rôle `authenticated` le droit d'utiliser `auth.user_id()`). Exécute toujours les fichiers dans l'ordre des numéros.
+2. Copie-colle **tout** le contenu de `db/migrations/0001_init.sql` → **Run**, puis fais pareil avec `db/migrations/0002_own_user_id.sql` → **Run** (le rôle `authenticated` n'a pas accès au schéma `auth` de Neon : cette migration lit l'identifiant utilisateur directement dans le jeton, via `public.current_user_id()`). Exécute toujours les fichiers dans l'ordre des numéros.
 3. Résultat attendu : succès, sans erreur.
-   - Erreur `permission denied for schema auth` dans l'app → la migration 0002 n'a pas été exécutée.
+   - Erreur `permission denied for schema auth` dans l'app → la migration 0002 (`0002_own_user_id.sql`) n'a pas été exécutée.
    - Erreur `function auth.user_id() does not exist` ou `role "authenticated" does not exist` → l'étape C2/C3 n'est pas terminée. Active Auth et la Data API, puis relance.
 4. Vérifie dans **Tables** : `profiles`, `meals`, `meal_templates`, `workouts`, `weigh_ins` sont présentes.
 5. **Data API → Refresh schema cache** (bouton dans la page Data API). **Obligatoire** après chaque modification du schéma : sinon l'API ne voit pas les nouvelles tables ou fonctions.
