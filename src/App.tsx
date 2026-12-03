@@ -5,6 +5,7 @@ import MealFormPage from '@/features/meals/MealFormPage'
 import RequireAuth from '@/features/auth/RequireAuth'
 import OnboardingPage from '@/features/onboarding/OnboardingPage'
 import SettingsPage from '@/features/settings/SettingsPage'
+import WorkoutFormPage from '@/features/workouts/WorkoutFormPage'
 
 // Pages built in later phases render a bare title until then.
 function Placeholder({ title }: { title: string }) {
@@ -26,8 +27,8 @@ export default function App() {
           <Route path="journal/:date?" element={<Placeholder title="Journal" />} />
           <Route path="meals/new" element={<MealFormPage />} />
           <Route path="meals/:id" element={<MealFormPage />} />
-          <Route path="workouts/new" element={<Placeholder title="Nouvelle séance" />} />
-          <Route path="workouts/:id" element={<Placeholder title="Séance" />} />
+          <Route path="workouts/new" element={<WorkoutFormPage />} />
+          <Route path="workouts/:id" element={<WorkoutFormPage />} />
           <Route path="weight" element={<Placeholder title="Poids" />} />
           <Route path="progress" element={<Placeholder title="Progression" />} />
           <Route path="settings" element={<SettingsPage />} />

@@ -10,8 +10,27 @@ export const ACTIVITIES: Record<string, { label: string; met: number }> = {
   other: { label: 'Autre', met: 5 },
 }
 
+/** Whether `key` is a known activity key (own keys only, so "toString" is not one). */
+export function isActivityKey(key: string): boolean {
+  return Object.hasOwn(ACTIVITIES, key)
+}
+
 /** Estimated calories burned: MET x body weight (kg) x hours. Unknown activities use `other`. */
 export function estimateCalories(activity: string, minutes: number, weightKg: number): number {
-  const met = (ACTIVITIES[activity] ?? ACTIVITIES.other).met
+  const met = (isActivityKey(activity) ? ACTIVITIES[activity] : ACTIVITIES.other).met
   return Math.round((met * weightKg * minutes) / 60)
+}
+
+/**
+ * Like `estimateCalories`, but returns null while the inputs are not usable
+ * (empty or invalid duration, unknown weight). Meant for live form estimates.
+ */
+export function estimateCaloriesOrNull(
+  activity: string,
+  minutes: number | undefined,
+  weightKg: number | null | undefined,
+): number | null {
+  const valid = (n: number | null | undefined): n is number => typeof n === 'number' && Number.isFinite(n) && n > 0
+  if (!valid(minutes) || !valid(weightKg)) return null
+  return estimateCalories(activity, minutes, weightKg)
 }
