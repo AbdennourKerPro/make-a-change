@@ -1,3 +1,4 @@
+import { ageFrom } from '@/lib/dates'
 import type { ActivityLevel, Sex } from '@/types/database'
 
 const ACTIVITY_FACTORS: Record<ActivityLevel, number> = {
@@ -32,4 +33,35 @@ export function suggestedTarget(tdeeKcal: number, currentKg: number, goalKg: num
   else if (diff > 0.5) target = tdeeKcal + 300
   const rounded = Math.round(target / 50) * 50
   return Math.max(rounded, MIN_TARGET_KCAL[sex])
+}
+
+export type EnergyPreview = { bmr: number; tdee: number; target: number }
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
+const isPositive = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n) && n > 0
+
+/**
+ * Live preview used by the profile form. Takes raw (possibly empty or invalid) form values and
+ * returns null until everything needed is valid. `refDate` pins "today" for tests.
+ */
+export function energyPreview(input: {
+  sex?: string
+  birthDate?: string
+  heightCm?: number
+  weightKg?: number
+  goalKg?: number
+  level?: string
+  refDate?: string
+}): EnergyPreview | null {
+  const { sex, birthDate, heightCm, weightKg, goalKg, level, refDate } = input
+  if (sex !== 'male' && sex !== 'female') return null
+  if (!level || !(level in ACTIVITY_FACTORS)) return null
+  if (!birthDate || !ISO_DATE.test(birthDate)) return null
+  if (!isPositive(heightCm) || !isPositive(weightKg) || !isPositive(goalKg)) return null
+  const age = ageFrom(birthDate, refDate)
+  if (!Number.isFinite(age) || age < 10 || age > 110) return null
+
+  const base = bmr({ sex, weightKg, heightCm, age })
+  const total = tdee(base, level as ActivityLevel)
+  return { bmr: Math.round(base), tdee: total, target: suggestedTarget(total, weightKg, goalKg, sex) }
 }

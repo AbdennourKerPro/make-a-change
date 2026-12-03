@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { bmr, suggestedTarget, tdee } from './energy'
+import { bmr, energyPreview, suggestedTarget, tdee } from './energy'
 
 describe('bmr', () => {
   it('computes Mifflin-St Jeor for a man', () => {
@@ -43,5 +43,43 @@ describe('suggestedTarget', () => {
   it('never goes below the safe floor', () => {
     expect(suggestedTarget(1500, 70, 60, 'female')).toBe(1200)
     expect(suggestedTarget(1700, 90, 80, 'male')).toBe(1500)
+  })
+})
+
+describe('energyPreview', () => {
+  const full = {
+    sex: 'male',
+    birthDate: '1996-06-15',
+    heightCm: 180,
+    weightKg: 90,
+    goalKg: 80,
+    level: 'sedentary',
+    refDate: '2026-06-15',
+  }
+
+  it('returns BMR, TDEE and target for complete input', () => {
+    // age 30: 10*90 + 6.25*180 - 150 + 5 = 1880 ; TDEE 1880*1.2 = 2256 ; target 2256-500 = 1756 -> 1750
+    expect(energyPreview(full)).toEqual({ bmr: 1880, tdee: 2256, target: 1750 })
+  })
+
+  it('returns null while a field is missing or empty', () => {
+    expect(energyPreview({ ...full, sex: '' })).toBeNull()
+    expect(energyPreview({ ...full, sex: undefined })).toBeNull()
+    expect(energyPreview({ ...full, level: '' })).toBeNull()
+    expect(energyPreview({ ...full, birthDate: '' })).toBeNull()
+    expect(energyPreview({ ...full, heightCm: undefined })).toBeNull()
+    expect(energyPreview({ ...full, weightKg: Number.NaN })).toBeNull()
+    expect(energyPreview({ ...full, goalKg: 0 })).toBeNull()
+  })
+
+  it('returns null for an invalid or implausible birth date', () => {
+    expect(energyPreview({ ...full, birthDate: '1996-13-45' })).toBeNull()
+    expect(energyPreview({ ...full, birthDate: '2024-01-01' })).toBeNull() // age 2
+    expect(energyPreview({ ...full, birthDate: '1800-01-01' })).toBeNull()
+    expect(energyPreview({ ...full, birthDate: '15/06/1996' })).toBeNull()
+  })
+
+  it('returns null for an unknown activity level', () => {
+    expect(energyPreview({ ...full, level: 'couch' })).toBeNull()
   })
 })
