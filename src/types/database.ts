@@ -1,5 +1,5 @@
-// Hand-written to match supabase/migrations/0001_init.sql.
-// Regenerate with `supabase gen types typescript` once the CLI is linked.
+// Hand-written to match db/migrations/0001_init.sql.
+// Keep in sync with the migration when the schema changes.
 
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
 
@@ -64,58 +64,60 @@ type WeighInRow = {
 }
 
 type DailySummaryRow = {
-  user_id: string
   entry_date: string
   kcal_in: number
   kcal_out: number
   workout_min: number
 }
 
+type NoArgs = Record<string, never>
+
 export type Database = {
   public: {
     Tables: {
       profiles: {
         Row: ProfileRow
-        Insert: Partial<ProfileRow> & { id: string }
-        Update: Partial<ProfileRow>
+        Insert: Partial<ProfileRow>
+        Update: Partial<Omit<ProfileRow, 'id'>>
         Relationships: []
       }
       meals: {
         Row: MealRow
         Insert: Omit<MealRow, 'id' | 'user_id' | 'created_at' | 'protein_g' | 'carbs_g' | 'fat_g' | 'notes'> &
-          Partial<Pick<MealRow, 'id' | 'user_id' | 'created_at' | 'protein_g' | 'carbs_g' | 'fat_g' | 'notes'>>
-        Update: Partial<MealRow>
+          Partial<Pick<MealRow, 'protein_g' | 'carbs_g' | 'fat_g' | 'notes'>>
+        Update: Partial<Omit<MealRow, 'id' | 'user_id' | 'created_at'>>
         Relationships: []
       }
       meal_templates: {
         Row: MealTemplateRow
         Insert: Omit<MealTemplateRow, 'id' | 'user_id' | 'created_at' | 'meal_type' | 'protein_g' | 'carbs_g' | 'fat_g'> &
-          Partial<Pick<MealTemplateRow, 'id' | 'user_id' | 'created_at' | 'meal_type' | 'protein_g' | 'carbs_g' | 'fat_g'>>
-        Update: Partial<MealTemplateRow>
+          Partial<Pick<MealTemplateRow, 'meal_type' | 'protein_g' | 'carbs_g' | 'fat_g'>>
+        Update: Partial<Omit<MealTemplateRow, 'id' | 'user_id' | 'created_at'>>
         Relationships: []
       }
       workouts: {
         Row: WorkoutRow
-        Insert: Omit<WorkoutRow, 'id' | 'user_id' | 'created_at' | 'notes'> &
-          Partial<Pick<WorkoutRow, 'id' | 'user_id' | 'created_at' | 'notes'>>
-        Update: Partial<WorkoutRow>
+        Insert: Omit<WorkoutRow, 'id' | 'user_id' | 'created_at' | 'notes'> & Partial<Pick<WorkoutRow, 'notes'>>
+        Update: Partial<Omit<WorkoutRow, 'id' | 'user_id' | 'created_at'>>
         Relationships: []
       }
       weigh_ins: {
         Row: WeighInRow
-        Insert: Omit<WeighInRow, 'id' | 'user_id' | 'created_at' | 'note'> &
-          Partial<Pick<WeighInRow, 'id' | 'user_id' | 'created_at' | 'note'>>
-        Update: Partial<WeighInRow>
+        Insert: Omit<WeighInRow, 'id' | 'user_id' | 'created_at' | 'note'> & Partial<Pick<WeighInRow, 'note'>>
+        Update: Partial<Omit<WeighInRow, 'id' | 'user_id' | 'created_at'>>
         Relationships: []
       }
     }
-    Views: {
-      daily_summary: {
-        Row: DailySummaryRow
-        Relationships: []
+    Views: { [_ in never]: never }
+    Functions: {
+      ensure_profile: { Args: NoArgs; Returns: ProfileRow }
+      upsert_weigh_in: {
+        Args: { p_entry_date: string; p_weight_kg: number; p_note?: string | null }
+        Returns: WeighInRow
       }
+      daily_summary: { Args: { p_from: string; p_to: string }; Returns: DailySummaryRow[] }
+      active_dates: { Args: NoArgs; Returns: string[] }
     }
-    Functions: { [_ in never]: never }
     Enums: { [_ in never]: never }
     CompositeTypes: { [_ in never]: never }
   }
@@ -134,8 +136,7 @@ export type Workout = Tables['workouts']['Row']
 export type WorkoutInsert = Tables['workouts']['Insert']
 export type WorkoutUpdate = Tables['workouts']['Update']
 export type WeighIn = Tables['weigh_ins']['Row']
-export type WeighInInsert = Tables['weigh_ins']['Insert']
-export type DailySummary = Database['public']['Views']['daily_summary']['Row']
+export type DailySummary = DailySummaryRow
 export type MealType = Meal['meal_type']
 export type ActivityLevel = Profile['activity_level']
 export type Sex = NonNullable<Profile['sex']>

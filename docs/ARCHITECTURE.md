@@ -4,7 +4,7 @@ Carnet de suivi personnel : repas & calories, séances de sport & calories dépe
 
 - **URL** : https://mac.abdennour.tech
 - **Hébergement front** : GitHub Pages (site statique)
-- **Backend** : Supabase (Auth + Postgres + Row Level Security)
+- **Backend** : Neon — Postgres + **Managed Better Auth** (ex-« Neon Auth ») + **Data API** (API REST compatible PostgREST, sécurisée par RLS)
 - **Design** : hors périmètre pour l'instant — l'UI est fonctionnelle et neutre, pensée pour être habillée plus tard sans refonte.
 
 ---
@@ -12,30 +12,35 @@ Carnet de suivi personnel : repas & calories, séances de sport & calories dépe
 ## 1. Vue d'ensemble
 
 ```
-┌──────────────────────────────┐         HTTPS (supabase-js)        ┌──────────────────────────┐
-│  SPA React (GitHub Pages)    │ ─────────────────────────────────▶ │  Supabase                │
-│  mac.abdennour.tech          │                                    │  ├─ Auth (magic link/OTP)│
-│  ├─ UI (pages / features)    │ ◀───────────────────────────────── │  ├─ Postgres + RLS       │
-│  ├─ TanStack Query (cache)   │          JWT de l'utilisateur      │  └─ Vue daily_summary    │
-│  └─ lib/calc (logique pure)  │                                    └──────────────────────────┘
-└──────────────────────────────┘
+┌──────────────────────────────┐   1. code OTP par e-mail → JWT     ┌──────────────────────────────┐
+│  SPA React (GitHub Pages)    │ ─────────────────────────────────▶ │  Neon                        │
+│  mac.abdennour.tech          │                                    │  ├─ Managed Better Auth      │
+│  ├─ UI (pages / features)    │   2. requêtes REST + JWT           │  ├─ Data API (PostgREST)    │
+│  ├─ TanStack Query (cache)   │ ─────────────────────────────────▶ │  └─ Postgres + RLS          │
+│  └─ lib/calc (logique pure)  │                                    │     auth.user_id() = sub JWT │
+└──────────────────────────────┘                                    └──────────────────────────────┘
         ▲
         │ build + deploy (GitHub Actions → Pages)
    repo GitHub
 ```
 
-**Principe clé** : pas de serveur applicatif. Le navigateur parle directement à Supabase avec la clé publique (`anon`) ; la sécurité repose entièrement sur les **politiques RLS** (chaque ligne appartient à `auth.uid()`). Toute la logique « motivation » (séries, tendance, jalons, BMR) est calculée côté client dans des fonctions pures et testées.
+**Principe clé** : pas de serveur applicatif. Le navigateur s'authentifie auprès de Neon Auth, reçoit un JWT, et interroge la Data API. Postgres prend le rôle `authenticated` et applique les **politiques RLS** : chaque ligne appartient à `auth.user_id()`, l'identifiant contenu dans le JWT. Toute la logique « motivation » (séries, tendance, jalons, BMR) est calculée côté client dans des fonctions pures et testées.
 
-### Pourquoi Supabase plutôt que Neon
-| Besoin | Supabase | Neon |
-|---|---|---|
-| Auth intégrée | ✅ | ❌ (à ajouter) |
-| Accès direct depuis un site statique | ✅ PostgREST + RLS | ❌ nécessite une API serveur |
-| Tier gratuit suffisant pour un usage perso | ✅ | ✅ |
+### Pourquoi Neon (et plus Supabase)
+Le plan gratuit Supabase est limité à 2 projets actifs, et cette limite est atteinte. Neon fournit maintenant les mêmes briques pour un site statique :
 
-Neon imposerait une couche serveur (fonctions edge, etc.) que GitHub Pages ne fournit pas. **Supabase seul suffit.**
+| Besoin | Neon (Free) |
+|---|---|
+| Auth intégrée | ✅ Managed Better Auth (code OTP par e-mail, Google…), 60 000 MAU |
+| Accès direct depuis le navigateur | ✅ Data API compatible PostgREST + RLS |
+| Projets gratuits | ✅ jusqu'à 100 |
+| Stockage | 1 Go par projet (largement suffisant) |
 
-> ⚠️ Le tier gratuit Supabase met le projet en pause après ~7 jours sans activité. Un usage quotidien l'évite ; sinon un ping planifié (GitHub Action cron) peut être ajouté plus tard.
+**Différences avec Supabase à connaître** :
+- **Pas de lien magique** : connexion uniquement par **code à 6 chiffres** reçu par e-mail. C'est aussi plus simple sur mobile et dans la PWA installée.
+- **Pas de trigger à l'inscription** : le profil est créé par l'app au premier chargement (fonction `ensure_profile()`).
+- **Mise en veille** : la base s'arrête après 5 min d'inactivité ; la première requête suivante prend un peu plus de temps (démarrage à froid). Aucune donnée n'est perdue, et il n'y a pas de mise en pause sur plusieurs jours comme chez Supabase.
+- Les identifiants utilisateur sont stockés en `text` (ce que renvoie `auth.user_id()`).
 
 ---
 
@@ -46,35 +51,42 @@ Neon imposerait une couche serveur (fonctions edge, etc.) que GitHub Pages ne fo
 | Build | Vite + TypeScript (strict) | Dev server, build statique |
 | UI | React 19 | Composants |
 | Routing | React Router (`react-router`) | Routes SPA, garde d'auth |
-| Données serveur | `@supabase/supabase-js` v2 + TanStack Query v5 | Requêtes, cache, invalidation |
+| Backend | `@neon/neon-js` (auth + Data API) | Client unique : `client.auth.*` et `client.from()/rpc()` |
+| Cache données | TanStack Query v5 | Requêtes, cache, invalidation |
 | Formulaires | react-hook-form + zod | Saisie + validation (schémas partagés) |
 | Graphiques | Recharts | Courbe de poids, bilan calorique |
 | Dates | date-fns (locale `fr`) | Formatage, calculs de jours |
 | PWA | vite-plugin-pwa | Installable sur mobile (écran d'accueil) |
 | Tests | Vitest | Fonctions pures de `lib/calc` |
-| Qualité | ESLint + Prettier | Cohérence du code |
+| Qualité | oxlint + Prettier | Cohérence du code |
 | Styles | CSS natif + variables (`tokens.css`) | Volontairement minimal, prêt pour le design |
 
 ---
 
 ## 3. Modèle de données
 
-Toutes les tables applicatives ont `user_id uuid default auth.uid()` + RLS. Les dates de saisie sont des `date` **locales** (le jour choisi par l'utilisateur), pas des timestamps — cela évite les décalages de fuseau horaire.
+Toutes les tables applicatives ont `user_id text not null default auth.user_id()` + RLS. Les dates de saisie sont des `date` **locales** (le jour choisi par l'utilisateur), pas des timestamps — cela évite les décalages de fuseau horaire.
 
 ```
-auth.users (Supabase)
-   │ 1
+neon_auth.user (géré par Neon Auth)
+   │ 1          (lien logique via auth.user_id(), pas de clé étrangère)
    ├──1 profiles          profil, objectifs, cible calorique
    ├──n meals             repas (date, type, nom, kcal, macros optionnelles)
    ├──n meal_templates    repas favoris pour saisie rapide
    ├──n workouts          séances (date, activité, durée, kcal dépensées)
    └──n weigh_ins         pesées (1 par jour max)
 
-daily_summary (vue)       par (user, date) : kcal_in, kcal_out, minutes de sport
+Fonctions appelées via rpc() (security invoker → RLS appliqué) :
+   ensure_profile()                     crée le profil s'il n'existe pas, le renvoie
+   upsert_weigh_in(date, kg, note)      crée ou remplace la pesée du jour
+   daily_summary(from, to)              par jour : kcal_in, kcal_out, minutes de sport
+   active_dates()                       jours ayant au moins une saisie (séries)
 ```
 
+Les agrégats passent par des **fonctions** plutôt que par une vue, et l'upsert par une fonction SQL plutôt que par la méthode `upsert` du client : c'est le chemin documenté et fiable de la Data API Neon.
+
 ### Tables
-**profiles** — `id` (= auth.users.id), `display_name`, `sex` (`male|female`), `birth_date`, `height_cm`, `activity_level` (`sedentary|light|moderate|active|very_active`), `start_weight_kg`, `goal_weight_kg`, `daily_calorie_target`, `created_at`, `updated_at`. Créé automatiquement à l'inscription (trigger).
+**profiles** — `id` (= `auth.user_id()`), `display_name`, `sex` (`male|female`), `birth_date`, `height_cm`, `activity_level` (`sedentary|light|moderate|active|very_active`), `start_weight_kg`, `goal_weight_kg`, `daily_calorie_target`, `created_at`, `updated_at`.
 
 **meals** — `id`, `user_id`, `entry_date`, `meal_type` (`breakfast|lunch|dinner|snack`), `name`, `calories`, `protein_g?`, `carbs_g?`, `fat_g?`, `notes?`, `created_at`.
 
@@ -82,9 +94,7 @@ daily_summary (vue)       par (user, date) : kcal_in, kcal_out, minutes de sport
 
 **workouts** — `id`, `user_id`, `entry_date`, `activity` (clé de la table MET ou `other`), `duration_min`, `calories_burned`, `notes?`, `created_at`.
 
-**weigh_ins** — `id`, `user_id`, `entry_date`, `weight_kg`, `note?`, `created_at`. Contrainte `unique(user_id, entry_date)` → une saisie le même jour remplace la précédente (upsert).
-
-**daily_summary** (vue, `security_invoker = true` pour hériter du RLS) — agrège meals + workouts par jour.
+**weigh_ins** — `id`, `user_id`, `entry_date`, `weight_kg`, `note?`, `created_at`. Contrainte `unique(user_id, entry_date)`.
 
 Le SQL exact est dans `docs/IMPLEMENTATION_PLAN.md` (Phase 1).
 
@@ -92,7 +102,7 @@ Le SQL exact est dans `docs/IMPLEMENTATION_PLAN.md` (Phase 1).
 
 ## 4. Logique métier (côté client, `src/lib/calc/`)
 
-Fonctions pures, sans dépendance à React ni Supabase, couvertes par Vitest.
+Fonctions pures, sans dépendance à React ni au backend, couvertes par Vitest.
 
 | Module | Fonction | Détail |
 |---|---|---|
@@ -114,7 +124,7 @@ Les jalons sont **calculés**, pas stockés : aucune table à synchroniser, pas 
 
 | Route | Écran | Contenu |
 |---|---|---|
-| `/login` | Connexion | E-mail → lien magique **ou** code OTP à 6 chiffres |
+| `/login` | Connexion | E-mail → code à 6 chiffres reçu par e-mail |
 | `/onboarding` | Profil initial | Taille, sexe, naissance, activité, poids actuel, objectif → cible kcal suggérée (modifiable) |
 | `/` | **Aujourd'hui** | Kcal mangées / dépensées / restantes, poids du jour, série en cours, message de motivation, ajouts rapides |
 | `/journal/:date?` | Journal du jour | Repas groupés par type, séances, pesée ; navigation jour précédent/suivant ; édition/suppression |
@@ -135,19 +145,19 @@ Garde de routes : sans session → `/login` ; session sans profil complet → `/
 ```
 make-a-change/
 ├─ .github/workflows/deploy.yml     build + déploiement Pages
-├─ docs/                            architecture & plan
+├─ db/migrations/0001_init.sql      schéma, RLS, grants, fonctions
+├─ docs/                            architecture, plan, setup
 ├─ public/
 │  ├─ CNAME                         mac.abdennour.tech
 │  └─ icons/                        icônes PWA (placeholder)
-├─ supabase/migrations/0001_init.sql
 ├─ src/
 │  ├─ main.tsx                      providers (QueryClient, Router, Auth)
 │  ├─ App.tsx                       définition des routes
 │  ├─ lib/
-│  │  ├─ supabase.ts                client typé
+│  │  ├─ neon.ts                    client Neon typé (auth + Data API)
 │  │  ├─ dates.ts                   today(), toISODate(), formatFr()
 │  │  └─ calc/                      logique pure + *.test.ts
-│  ├─ types/database.ts             types Supabase (générés)
+│  ├─ types/database.ts             types de la base (écrits à la main)
 │  ├─ api/                          1 fichier par table : fonctions CRUD + hooks Query
 │  ├─ features/
 │  │  ├─ auth/                      AuthProvider, LoginPage, RequireAuth
@@ -161,36 +171,38 @@ make-a-change/
 │  │  └─ settings/
 │  ├─ components/                   Layout, BottomNav, Field, EmptyState, ConfirmDialog
 │  └─ styles/                       tokens.css (variables), global.css
-├─ .env.example                     VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY
+├─ .env.example                     VITE_NEON_AUTH_URL, VITE_NEON_DATA_API_URL
 └─ vite.config.ts
 ```
 
-Règle de dépendance : `features → api → lib`. `lib/calc` ne dépend de rien.
+Règle de dépendance : `features → api → lib`. `lib/calc` ne dépend de rien. Seuls `src/api/` (données) et `features/auth/` (authentification) importent `lib/neon.ts`.
 
 ---
 
 ## 7. Flux de données
 
-1. Un composant appelle un hook (`useMeals(date)`), qui interroge Supabase via TanStack Query (clé `['meals', date]`).
+1. Un composant appelle un hook (`useMeals(date)`), qui interroge la Data API via TanStack Query (clé `['meals', date]`). Le client Neon ajoute lui-même le JWT à chaque requête.
 2. Une mutation (`useCreateMeal`) écrit puis **invalide** les clés concernées (`['meals', date]`, `['summary']`) → l'écran se met à jour.
-3. Les écrans agrégés (Aujourd'hui, Progression) lisent `daily_summary` + `weigh_ins`, puis passent les données aux fonctions de `lib/calc`.
+3. Les écrans agrégés (Aujourd'hui, Progression) appellent `rpc('daily_summary')`, `rpc('active_dates')` et lisent `weigh_ins`, puis passent les données aux fonctions de `lib/calc`.
 
 ---
 
 ## 8. Sécurité
 
-- RLS activé sur **toutes** les tables ; politique unique `user_id = auth.uid()` en lecture et écriture.
-- Seule la clé `anon` (publique par nature) est dans le front. La clé `service_role` n'est **jamais** utilisée côté client ni commitée.
+- RLS activé sur **toutes** les tables ; politique unique `user_id = auth.user_id()` pour le rôle `authenticated`, en lecture et écriture.
+- Le rôle `anonymous` n'a **aucun** droit : sans JWT valide, la Data API ne renvoie rien.
+- Les fonctions sont en `security invoker` : elles s'exécutent avec les droits de l'utilisateur, donc sous RLS.
+- Le front ne contient que des URLs publiques (Auth et Data API). La chaîne de connexion Postgres (`postgresql://…` avec mot de passe) n'est **jamais** utilisée côté client ni commitée.
 - Contraintes `check` en base (kcal ≥ 0, poids 20–400 kg…) en plus de la validation zod côté client.
-- Auth : Site URL `https://mac.abdennour.tech`, redirections autorisées : cette URL + `http://localhost:5173`.
+- Neon Auth : domaine de confiance `https://mac.abdennour.tech` (localhost est autorisé par défaut). Data API : CORS limité à `https://mac.abdennour.tech` et `http://localhost:5173`.
 
 ---
 
 ## 9. Déploiement
 
 - Push sur `main` → GitHub Action : `npm ci` → `npm run test` → `npm run build` → `actions/deploy-pages`.
-- Variables `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` stockées en **Variables** du repo, injectées au build.
-- Domaine : `public/CNAME` + enregistrement DNS `CNAME mac → abdennourkerpro.github.io`, HTTPS forcé.
+- Variables `VITE_NEON_AUTH_URL` / `VITE_NEON_DATA_API_URL` stockées en **Variables** du repo, injectées au build.
+- Domaine : réglage *Custom domain* de GitHub Pages + `public/CNAME` + enregistrement DNS `CNAME mac → abdennourkerpro.github.io`, HTTPS forcé.
 - SPA sur Pages : `index.html` copié en `404.html` au build pour que les liens profonds (`/journal/2026-12-03`) fonctionnent.
 
 ---
@@ -200,5 +212,6 @@ Règle de dépendance : `features → api → lib`. `lib/calc` ne dépend de rie
 - Recherche d'aliments via l'API Open Food Facts (scan code-barres).
 - Mode hors-ligne avec file d'attente de saisies.
 - Rappels (notifications push PWA).
-- Mensurations (tour de taille…) et photos de progression (Supabase Storage).
+- Mensurations (tour de taille…) et photos de progression.
+- Connexion Google (déjà proposée par Neon Auth).
 - Passe design complète (identité visuelle, animations, dataviz soignée).

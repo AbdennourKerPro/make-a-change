@@ -2,13 +2,15 @@
 
 Ce document liste **ce que tu dois faire toi-même** (comptes, consoles, DNS), et **à quel moment** de l'implémentation. Sonnet s'arrêtera aux points marqués 🛑 dans `IMPLEMENTATION_PLAN.md` et te renverra ici.
 
+Backend : **Neon** (Postgres + Managed Better Auth + Data API). L'interface de la console Neon évolue : si un libellé diffère légèrement, cherche l'équivalent dans le même menu.
+
 | Étape | Quand | Durée | Bloquant pour |
 |---|---|---|---|
 | [A. Prérequis](#a-prérequis) | Avant de lancer Sonnet | 5 min | Phase 0 |
 | [B. DNS](#b-dns--à-faire-tôt) | Dès le début (propagation) | 5 min | Phase 10 |
-| [C. Projet Supabase](#c-créer-le-projet-supabase) | Avant / pendant la Phase 0 | 10 min | Phase 1 |
+| [C. Projet Neon](#c-créer-le-projet-neon) | 🛑 Fin de la Phase 1 | 15 min | Phase 3 |
 | [D. Migration SQL](#d-exécuter-la-migration) | 🛑 Fin de la Phase 1 | 5 min | Phase 3 |
-| [E. Configuration Auth](#e-configurer-lauthentification) | 🛑 Avant la Phase 3 | 10 min | Phase 3 |
+| [E. Test de connexion](#e-tester-la-connexion) | 🛑 Fin de la Phase 3 | 5 min | Phase 4 |
 | [F. Test d'isolation](#f-tester-lisolation-des-données-rls) | 🛑 Fin de la Phase 5 | 5 min | — |
 | [G. GitHub Pages](#g-configurer-github-pages) | 🛑 Avant la Phase 10 | 5 min | Phase 10 |
 | [H. Mise en production](#h-mise-en-production) | 🛑 Fin de la Phase 10 | 15 min | — |
@@ -55,79 +57,73 @@ La propagation DNS peut prendre de quelques minutes à quelques heures : fais-le
 
 ---
 
-## C. Créer le projet Supabase
+## C. Créer le projet Neon
 
-1. Va sur https://supabase.com/dashboard → connecte-toi (GitHub OK).
+🛑 **Quand** : Sonnet a terminé la Phase 1 (tu peux aussi le faire avant). **L'ordre des sous-étapes compte** : Auth et Data API doivent être activés **avant** la migration (étape D), car ils créent le rôle `authenticated` et la fonction `auth.user_id()` utilisés par le SQL.
+
+### C1. Projet
+1. Va sur https://console.neon.tech → connecte-toi (GitHub OK).
 2. **New project** :
    - Name : `make-a-change`
-   - Database password : génère-en un fort et **range-le dans ton gestionnaire de mots de passe** (tu n'en auras pas besoin au quotidien, mais il est irrécupérable).
-   - Region : **West EU (Paris)** ou **Central EU (Frankfurt)**.
-   - Plan : Free.
-3. Attends que le projet soit prêt (~2 min).
-4. Récupère les deux valeurs : bouton **Connect** en haut du projet (ou **Project Settings → API Keys / Data API**) :
-   - **Project URL** : `https://xxxxxxxx.supabase.co`
-   - **Clé publique** : la clé `anon` (onglet *Legacy API keys*) **ou** la *publishable key* (`sb_publishable_…`). Les deux fonctionnent.
-   - ⛔ Ne copie **jamais** la clé `service_role` / *secret key* dans le projet.
-5. À la racine du repo, crée `.env` (copie de `.env.example`, qui existe après la Phase 0) :
-   ```
-   VITE_SUPABASE_URL=https://xxxxxxxx.supabase.co
-   VITE_SUPABASE_ANON_KEY=eyJ...   (ou sb_publishable_...)
-   ```
-6. Note le **Project ID** (`xxxxxxxx` dans l'URL) : Sonnet peut en avoir besoin pour générer les types.
+   - Postgres version : **17 ou 18** (⚠️ la Data API ne prend pas en charge Postgres 19).
+   - Cloud / Region : **AWS – Europe Central 1 (Frankfurt)**.
+   - Database name : laisse `neondb`.
+3. Plan : Free.
 
-> Ces deux valeurs sont publiques par nature (elles finissent dans le JS du site). La sécurité vient des règles RLS de la migration.
+### C2. Activer l'authentification
+1. Dans le projet → onglet **Auth** → **Enable** (Managed Better Auth, anciennement « Neon Auth »).
+2. **Auth → Configuration → Domains** → **Add domain** : `https://mac.abdennour.tech` (avec `https://`, sans `/` final).
+   - `localhost` est déjà autorisé quel que soit le port : rien à ajouter pour le développement.
+3. Vérifie que la connexion par **Email OTP** (code par e-mail) est activée dans la configuration Auth. C'est la seule méthode utilisée par l'app.
+4. Copie l'**Auth URL**. Elle ressemble à :
+   `https://ep-xxxx.neonauth.eu-central-1.aws.neon.tech/neondb/auth`
+
+### C3. Activer la Data API
+1. **Postgres database** (ou **Branches → main**) → **Data API**.
+2. Coche **Use Neon Auth** (ou « Use Managed Better Auth ») et **Grant public schema access**.
+3. Clique **Enable Data API**.
+4. Copie l'**API URL**. Elle ressemble à :
+   `https://ep-xxxx.apirest.eu-central-1.aws.neon.tech/neondb/rest/v1`
+5. **Settings → Advanced settings → CORS allowed origins** : ajoute `https://mac.abdennour.tech` et `http://localhost:5173`. (Vide = tout autorisé : ça marche, mais restreindre est plus propre.)
+
+### C4. Fichier `.env`
+À la racine du repo, copie `.env.example` en `.env` et remplis :
+```
+VITE_NEON_AUTH_URL=https://ep-xxxx.neonauth.eu-central-1.aws.neon.tech/neondb/auth
+VITE_NEON_DATA_API_URL=https://ep-xxxx.apirest.eu-central-1.aws.neon.tech/neondb/rest/v1
+```
+
+> Ces deux URLs sont publiques par nature (elles finissent dans le JS du site). La sécurité vient des règles RLS de la migration.
+> ⛔ Ne mets **jamais** la *connection string* Postgres (`postgresql://neondb_owner:mot-de-passe@…`) dans `.env` ni dans le code.
 
 ---
 
 ## D. Exécuter la migration
 
-🛑 **Quand** : Sonnet a terminé la Phase 1 et te le signale (le fichier `supabase/migrations/0001_init.sql` existe).
+🛑 **Quand** : juste après l'étape C (le fichier `db/migrations/0001_init.sql` existe).
 
-1. Supabase → **SQL Editor** → **New query**.
-2. Copie-colle **tout** le contenu de `supabase/migrations/0001_init.sql` → **Run**.
-3. Résultat attendu : `Success. No rows returned`.
-4. Vérifie dans **Table Editor** : `profiles`, `meals`, `meal_templates`, `workouts`, `weigh_ins` sont présentes, chacune avec le badge **RLS enabled** (pas « RLS disabled » en rouge). La vue `daily_summary` apparaît aussi.
+1. Console Neon → **SQL Editor** (base `neondb`, branche `main`).
+2. Copie-colle **tout** le contenu de `db/migrations/0001_init.sql` → **Run**.
+3. Résultat attendu : succès, sans erreur.
+   - Erreur `function auth.user_id() does not exist` ou `role "authenticated" does not exist` → l'étape C2/C3 n'est pas terminée. Active Auth et la Data API, puis relance.
+4. Vérifie dans **Tables** : `profiles`, `meals`, `meal_templates`, `workouts`, `weigh_ins` sont présentes.
+5. **Data API → Refresh schema cache** (bouton dans la page Data API). **Obligatoire** après chaque modification du schéma : sinon l'API ne voit pas les nouvelles tables ou fonctions.
 
-En cas d'erreur : copie le message à Sonnet. Si tu dois relancer la migration sur une base partiellement créée, supprime d'abord les tables (ou recrée un projet vierge) — le script n'est pas rejouable tel quel.
-
-**Optionnel — types générés automatiquement** (sinon Sonnet les écrit à la main) :
-```bash
-! npx supabase login
-```
-(à taper dans Claude Code avec le `!` : une page de connexion s'ouvre dans le navigateur). Puis donne le Project ID à Sonnet.
+Si tu dois relancer la migration sur une base partiellement créée : supprime d'abord les tables et fonctions, ou crée une nouvelle branche vierge. Le script n'est pas rejouable tel quel.
 
 ---
 
-## E. Configurer l'authentification
+## E. Tester la connexion
 
-🛑 **Quand** : avant que Sonnet attaque la Phase 3 (connexion).
+🛑 **Quand** : Sonnet a fini la Phase 3.
 
-### E1. URLs autorisées
-Supabase → **Authentication** → **URL Configuration** :
-- **Site URL** : `https://mac.abdennour.tech`
-- **Redirect URLs** → **Add URL**, ajoute les deux :
-  - `https://mac.abdennour.tech/**`
-  - `http://localhost:5173/**`
+1. `npm run dev` → ouvre http://localhost:5173.
+2. Saisis ton e-mail → tu reçois un **code à 6 chiffres** (regarde aussi les spams).
+3. Saisis le code → tu arrives sur l'**onboarding**.
+4. Recharge la page : tu dois rester connecté.
+5. Dans la console Neon → **Tables → profiles** : une ligne existe avec ton identifiant.
 
-Sans ça, le lien magique te renverra vers une page d'erreur.
-
-### E2. Ajouter le code à 6 chiffres dans l'e-mail
-L'app propose aussi la saisie d'un code (pratique quand l'app est installée sur le téléphone et que le lien s'ouvre dans le navigateur). Le modèle d'e-mail par défaut ne contient que le lien.
-
-Supabase → **Authentication** → **Emails** (ou *Email Templates*) → **Magic Link** → remplace le corps par :
-
-```html
-<h2>Connexion à Make a Change</h2>
-<p>Ton code : <strong style="font-size:24px;letter-spacing:4px">{{ .Token }}</strong></p>
-<p>Ou clique sur ce lien : <a href="{{ .ConfirmationURL }}">Me connecter</a></p>
-```
-Sujet : `Ton code MaC : {{ .Token }}`. Fais de même pour le modèle **Confirm signup** (utilisé à la toute première connexion).
-
-### E3. Limites d'envoi
-Le serveur e-mail intégré de Supabase est limité (quelques e-mails par heure) — suffisant pour toi seul, mais **ne spamme pas le bouton « Envoyer »** pendant les tests. Si tu es bloqué : attends ~1 h, ou configure un SMTP (ex. Resend, gratuit) dans **Authentication → Emails → SMTP Settings**.
-
-### E4. Tester
-Quand Sonnet a fini la Phase 3 : `npm run dev` → http://localhost:5173 → saisis ton e-mail → vérifie que le lien **et** le code fonctionnent. Tu dois arriver sur l'onboarding.
+Si le code n'arrive pas : vérifie dans **Auth → Configuration** que l'Email OTP est activé, et consulte les réglages d'envoi d'e-mails (le service d'envoi intégré a des limites, donc évite de redemander un code en boucle).
 
 ---
 
@@ -138,7 +134,15 @@ Quand Sonnet a fini la Phase 3 : `npm run dev` → http://localhost:5173 → sai
 1. Avec ton compte, crée 2–3 repas.
 2. Déconnecte-toi, reconnecte-toi avec **une autre adresse e-mail** (un alias type `toi+test@gmail.com` fonctionne).
 3. Ce second compte ne doit voir **aucun** de tes repas. S'il en voit : stoppe tout et signale-le à Sonnet.
-4. Tu pourras supprimer ce compte test plus tard : **Authentication → Users** → `…` → **Delete user** (ses données partent avec, grâce au `on delete cascade`).
+4. Pour nettoyer ensuite : supprime l'utilisateur test dans **Auth → Users** (si disponible), puis ses données dans le SQL Editor (il n'y a pas de suppression en cascade, car les tables ne référencent pas la table des utilisateurs) :
+   ```sql
+   -- remplace par l'id de l'utilisateur test (visible dans profiles.id)
+   delete from public.meals          where user_id = 'ID_TEST';
+   delete from public.meal_templates where user_id = 'ID_TEST';
+   delete from public.workouts       where user_id = 'ID_TEST';
+   delete from public.weigh_ins      where user_id = 'ID_TEST';
+   delete from public.profiles       where id      = 'ID_TEST';
+   ```
 
 ---
 
@@ -148,8 +152,8 @@ Quand Sonnet a fini la Phase 3 : `npm run dev` → http://localhost:5173 → sai
 
 1. GitHub → repo `make-a-change` → **Settings** → **Pages** → *Build and deployment* → **Source : GitHub Actions**.
 2. **Settings** → **Secrets and variables** → **Actions** → onglet **Variables** (pas *Secrets*) → **New repository variable**, deux fois :
-   - `VITE_SUPABASE_URL` = ton Project URL
-   - `VITE_SUPABASE_ANON_KEY` = ta clé publique
+   - `VITE_NEON_AUTH_URL` = ton Auth URL
+   - `VITE_NEON_DATA_API_URL` = ton API URL
 
    Les mêmes valeurs que dans ton `.env`.
 
@@ -163,11 +167,13 @@ Quand Sonnet a fini la Phase 3 : `npm run dev` → http://localhost:5173 → sai
 2. **Domaine personnalisé** : **Settings → Pages → Custom domain** → `mac.abdennour.tech` → **Save**. GitHub vérifie le DNS (étape B) : attends le ✅ *DNS check successful*.
    > Avec un déploiement par GitHub Actions, c'est ce réglage qui compte (le fichier `public/CNAME` est une simple sécurité).
 3. **HTTPS** : quand la case devient cliquable (certificat émis : de quelques minutes à 24 h), coche **Enforce HTTPS**.
-4. **Recette en production** :
+4. **Neon** : vérifie que `https://mac.abdennour.tech` figure bien dans **Auth → Domains** (C2) et dans **CORS allowed origins** (C3).
+5. **Recette en production** :
    - https://mac.abdennour.tech s'ouvre.
-   - Connexion par lien magique depuis la prod → retour sur `mac.abdennour.tech` (pas `localhost`).
+   - Connexion par code depuis la prod.
    - Ouvre directement https://mac.abdennour.tech/journal/2026-12-01 → la page s'affiche (pas de 404 GitHub).
-5. **Installer sur ton téléphone** :
+   - Une erreur `INVALID_ORIGIN` ou CORS dans la console du navigateur signale un domaine manquant à l'étape 4.
+6. **Installer sur ton téléphone** :
    - Android / Chrome : menu ⋮ → **Ajouter à l'écran d'accueil** / **Installer l'application**.
    - iPhone / Safari : bouton Partager → **Sur l'écran d'accueil**.
 
@@ -177,15 +183,16 @@ Quand Sonnet a fini la Phase 3 : `npm run dev` → http://localhost:5173 → sai
 
 **Quand** : une fois la recette terminée et ton compte créé.
 
-MaC est un carnet personnel : n'importe qui connaissant l'URL pourrait sinon créer un compte (sans voir tes données, mais en consommant ton quota gratuit).
+MaC est un carnet personnel : n'importe qui connaissant l'URL pourrait créer un compte. Il ne verrait pas tes données (RLS), mais il consommerait ton quota gratuit.
 
-Supabase → **Authentication** → **Sign In / Providers** (ou *Settings*) → désactive **Allow new users to sign up**. Ta connexion continue de fonctionner normalement.
+Console Neon → **Auth → Configuration** : si une option permet de **désactiver les nouvelles inscriptions** (*Disable sign-ups* ou équivalent), active-la. Ta connexion continue de fonctionner. Si l'option n'existe pas, ce n'est pas bloquant.
 
 ---
 
 ## Maintenance
 
-- **Mise en pause Supabase** : un projet gratuit inactif ~7 jours est mis en pause. Si ça arrive : dashboard → **Restore project** (les données sont conservées). Une utilisation quotidienne l'évite.
-- **Sauvegardes** : le plan gratuit n'a pas de sauvegarde téléchargeable. Fais régulièrement **Réglages → Exporter (CSV)** dans l'app.
-- **Fuite de clé `service_role`** : si elle a été commitée par erreur, régénère-la immédiatement dans **Project Settings → API Keys**.
-- **Nouvelle migration** (évolutions futures) : même procédure que l'étape D avec le nouveau fichier `supabase/migrations/000X_*.sql`, **avant** de déployer le code qui en dépend.
+- **Mise en veille** : la base Neon s'arrête après 5 min sans requête et redémarre automatiquement à la suivante (un court délai au premier chargement). Rien à faire, aucune donnée perdue.
+- **Quota gratuit** : 100 heures de calcul par mois et par projet. Grâce à la mise en veille, un usage personnel en reste très loin. Si le quota était dépassé, la base serait suspendue jusqu'au mois suivant : surveille **Billing / Usage** au début.
+- **Sauvegardes** : fais régulièrement **Réglages → Exporter (CSV)** dans l'app. Neon permet aussi de restaurer une branche à un instant récent (fenêtre limitée sur le plan gratuit).
+- **Fuite de mot de passe** : si la *connection string* Postgres a été commitée ou partagée par erreur, réinitialise le mot de passe du rôle dans **Roles** (console Neon).
+- **Nouvelle migration** (évolutions futures) : même procédure que l'étape D avec le nouveau fichier `db/migrations/000X_*.sql`, **puis Refresh schema cache**, **avant** de déployer le code qui en dépend.
