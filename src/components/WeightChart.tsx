@@ -1,6 +1,8 @@
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import type { TrendPoint } from '@/lib/calc/trend'
 import { formatFr } from '@/lib/dates'
+import { formatKg } from '@/lib/format'
+import { axisLine, axisTick, gridStroke, tooltipCursor, tooltipLabelStyle, tooltipStyle } from './chartTheme'
 
 type WeightChartProps = {
   /** Raw weigh-ins with their moving average, ascending by date. */
@@ -9,26 +11,70 @@ type WeightChartProps = {
   height?: number
 }
 
-/** Raw weigh-ins as dots, 7-day moving average as a line, optional horizontal goal line. */
+/** Raw weigh-ins as steel dots, 7-day moving average as a brass line, optional goal line. */
 export function WeightChart({ data, goalKg, height = 220 }: WeightChartProps) {
-  if (data.length === 0) return <p>Pas encore de pesée sur cette période.</p>
+  if (data.length === 0) return <p className="lead">Pas encore de pesée sur cette période.</p>
 
   return (
     <div role="img" aria-label="Courbe de poids avec moyenne sur 7 jours">
       <ResponsiveContainer width="100%" height={height}>
-        <LineChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -16 }}>
-          <CartesianGrid stroke="var(--color-border)" strokeDasharray="3 3" />
-          <XAxis dataKey="date" tickFormatter={(d: string) => formatFr(d, 'd MMM')} minTickGap={24} />
-          <YAxis domain={['auto', 'auto']} unit=" kg" width={64} />
-          <Tooltip
-            labelFormatter={(d) => formatFr(String(d), 'd MMMM yyyy')}
-            formatter={(value, name) => [`${value} kg`, name === 'avg' ? 'Moyenne 7 j' : 'Pesée']}
+        <LineChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+          <CartesianGrid stroke={gridStroke} strokeDasharray="2 4" vertical={false} />
+          <XAxis
+            dataKey="date"
+            tickFormatter={(d: string) => formatFr(d, 'd MMM')}
+            minTickGap={28}
+            tick={axisTick}
+            axisLine={axisLine}
+            tickLine={false}
           />
-          {goalKg != null && <ReferenceLine y={goalKg} stroke="var(--color-muted)" strokeDasharray="6 4" />}
-          <Line dataKey="value" stroke="none" dot={{ r: 3, fill: 'var(--color-muted)' }} isAnimationActive={false} />
-          <Line dataKey="avg" stroke="var(--color-accent)" strokeWidth={2} dot={false} isAnimationActive={false} />
+          <YAxis
+            domain={['auto', 'auto']}
+            tickFormatter={(v: number) => formatKg(v)}
+            width={40}
+            tick={axisTick}
+            axisLine={false}
+            tickLine={false}
+          />
+          <Tooltip
+            contentStyle={tooltipStyle}
+            labelStyle={tooltipLabelStyle}
+            cursor={tooltipCursor}
+            labelFormatter={(d) => formatFr(String(d), 'EEEE d MMMM')}
+            formatter={(value, name) => [`${formatKg(Number(value))} kg`, name === 'avg' ? 'Moyenne 7 j' : 'Pesée']}
+          />
+          {goalKg != null && (
+            <ReferenceLine y={goalKg} stroke="var(--color-reference)" strokeDasharray="6 4" ifOverflow="extendDomain" />
+          )}
+          <Line
+            dataKey="value"
+            stroke="none"
+            dot={{ r: 2.5, fill: 'var(--color-series-raw)', strokeWidth: 0 }}
+            activeDot={{ r: 4, fill: 'var(--color-fg)' }}
+            isAnimationActive={false}
+          />
+          <Line
+            dataKey="avg"
+            stroke="var(--color-series-trend)"
+            strokeWidth={2.5}
+            dot={false}
+            activeDot={{ r: 4, fill: 'var(--color-fg)' }}
+            isAnimationActive={false}
+          />
         </LineChart>
       </ResponsiveContainer>
+      <p className="legend" aria-hidden="true">
+        <span className="swatch" style={{ background: 'var(--color-series-trend)' }} />
+        Moyenne 7 j
+        <span className="swatch" style={{ background: 'var(--color-series-raw)', borderRadius: '50%' }} />
+        Pesées
+        {goalKg != null && (
+          <>
+            <span className="swatch swatch-line" />
+            Objectif {formatKg(goalKg)} kg
+          </>
+        )}
+      </p>
     </div>
   )
 }

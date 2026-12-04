@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { ChevronDown, Trash } from 'lucide-react'
 import { useRef, useState, type FormEvent } from 'react'
 import { useForm, type DefaultValues, type Resolver } from 'react-hook-form'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
@@ -10,6 +11,7 @@ import { Field } from '@/components/Field'
 import { NumberInput } from '@/components/NumberInput'
 import { defaultMealType } from '@/lib/calc/mealType'
 import { isValidISODate, today } from '@/lib/dates'
+import { formatInt } from '@/lib/format'
 import type { Meal, MealTemplate, MealType } from '@/types/database'
 import { isMealType, MEAL_TYPE_LABELS, MEAL_TYPES } from './mealTypes'
 import { mealSchema, type MealFormValues } from './mealSchema'
@@ -28,7 +30,7 @@ export default function MealFormPage() {
   const [fallbackType] = useState(() => defaultMealType(new Date().getHours()))
 
   if (id) {
-    if (meal.isPending) return <p>Chargement…</p>
+    if (meal.isPending) return <p className="loading">Chargement…</p>
     if (meal.isError)
       return (
         <p role="alert" className="error">
@@ -38,7 +40,9 @@ export default function MealFormPage() {
     if (!meal.data) {
       return (
         <EmptyState title="Repas introuvable" description="Il a peut-être été supprimé.">
-          <Link to="/journal">Retour au journal</Link>
+          <Link to="/journal" className="btn">
+            Retour au journal
+          </Link>
         </EmptyState>
       )
     }
@@ -163,82 +167,95 @@ function MealForm({ meal, initialDate, initialType }: MealFormProps) {
       <h1>{meal ? 'Modifier le repas' : 'Nouveau repas'}</h1>
 
       {!meal && templates.data && templates.data.length > 0 && (
-        <section>
-          <h2>Favoris</h2>
-          <div className="row">
+        <section aria-labelledby="favs-title" className="stack">
+          <h2 id="favs-title" className="section-title">
+            Favoris
+          </h2>
+          <div className="chips">
             {templates.data.map((t) => (
               <button key={t.id} type="button" onClick={() => applyTemplate(t)}>
-                {t.name} · {t.calories} kcal
+                {t.name}
+                <span className="chip-sub">{formatInt(t.calories)} kcal</span>
               </button>
             ))}
           </div>
         </section>
       )}
 
-      <form onSubmit={(e: FormEvent<HTMLFormElement>) => void handleSubmit(submit)(e)} noValidate>
-        <Field label="Date" error={errors.entry_date?.message}>
-          <input type="date" {...register('entry_date')} />
-        </Field>
-
-        <Field label="Type de repas" error={errors.meal_type?.message}>
-          <select {...register('meal_type')}>
-            {MEAL_TYPES.map((t) => (
-              <option key={t} value={t}>
-                {MEAL_TYPE_LABELS[t]}
-              </option>
-            ))}
-          </select>
-        </Field>
-
+      <form className="form" onSubmit={(e: FormEvent<HTMLFormElement>) => void handleSubmit(submit)(e)} noValidate>
         <Field label="Nom" error={errors.name?.message}>
-          <input type="text" autoComplete="off" {...register('name')} />
+          <input type="text" autoComplete="off" placeholder="Ex. Poulet riz brocolis" {...register('name')} />
         </Field>
 
-        <Field label="Calories (kcal)" error={errors.calories?.message}>
-          <NumberInput {...register('calories', { valueAsNumber: true })} />
-        </Field>
+        <div className="field-input-big">
+          <Field label="Calories (kcal)" error={errors.calories?.message}>
+            <NumberInput inputMode="numeric" {...register('calories', { valueAsNumber: true })} />
+          </Field>
+        </div>
 
-        <details open={hasMacros}>
-          <summary>Macronutriments (facultatif)</summary>
-          <Field label="Protéines (g)" error={errors.protein_g?.message}>
-            <NumberInput {...register('protein_g', { setValueAs: optionalNumber })} />
+        <div className="field-grid">
+          <Field label="Type" error={errors.meal_type?.message}>
+            <select {...register('meal_type')}>
+              {MEAL_TYPES.map((t) => (
+                <option key={t} value={t}>
+                  {MEAL_TYPE_LABELS[t]}
+                </option>
+              ))}
+            </select>
           </Field>
-          <Field label="Glucides (g)" error={errors.carbs_g?.message}>
-            <NumberInput {...register('carbs_g', { setValueAs: optionalNumber })} />
+          <Field label="Date" error={errors.entry_date?.message}>
+            <input type="date" {...register('entry_date')} />
           </Field>
-          <Field label="Lipides (g)" error={errors.fat_g?.message}>
-            <NumberInput {...register('fat_g', { setValueAs: optionalNumber })} />
-          </Field>
+        </div>
+
+        <details className="disclosure" open={hasMacros}>
+          <summary>
+            Macronutriments
+            <ChevronDown size={18} aria-hidden />
+          </summary>
+          <div className="field-grid">
+            <Field label="Protéines (g)" error={errors.protein_g?.message}>
+              <NumberInput {...register('protein_g', { setValueAs: optionalNumber })} />
+            </Field>
+            <Field label="Glucides (g)" error={errors.carbs_g?.message}>
+              <NumberInput {...register('carbs_g', { setValueAs: optionalNumber })} />
+            </Field>
+            <Field label="Lipides (g)" error={errors.fat_g?.message}>
+              <NumberInput {...register('fat_g', { setValueAs: optionalNumber })} />
+            </Field>
+          </div>
         </details>
 
-        <Field label="Notes (facultatif)" error={errors.notes?.message}>
+        <Field label="Notes" error={errors.notes?.message}>
           <textarea rows={2} {...register('notes')} />
         </Field>
 
-        <p>
-          <label>
-            <input type="checkbox" {...register('save_as_template')} /> Enregistrer comme favori
-          </label>
-        </p>
+        <label className="check">
+          <input type="checkbox" {...register('save_as_template')} />
+          Enregistrer comme favori
+        </label>
 
         {error && (
-          <p role="alert" className="error">
+          <p role="alert" className="alert">
             {error}
           </p>
         )}
 
-        <div className="row">
-          <button type="submit" disabled={isSubmitting}>
+        <div className="actions">
+          <button type="submit" className="btn-primary btn-block" disabled={isSubmitting}>
             {isSubmitting ? 'Enregistrement…' : 'Enregistrer'}
           </button>
-          <button type="button" onClick={() => navigate(-1)} disabled={isSubmitting}>
-            Annuler
-          </button>
-          {meal && (
-            <button type="button" className="danger" onClick={() => setConfirmOpen(true)} disabled={isSubmitting}>
-              Supprimer
+          <div className="actions-row">
+            <button type="button" className="btn-ghost" onClick={() => navigate(-1)} disabled={isSubmitting}>
+              Annuler
             </button>
-          )}
+            {meal && (
+              <button type="button" className="danger" onClick={() => setConfirmOpen(true)} disabled={isSubmitting}>
+                <Trash size={18} aria-hidden />
+                Supprimer
+              </button>
+            )}
+          </div>
         </div>
       </form>
 

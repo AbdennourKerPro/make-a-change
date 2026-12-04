@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { dailyMessage, MESSAGE_COUNT, type MotivationContext } from './motivation'
+import { dailyMessage, MESSAGE_COUNT, verdictLine, type MotivationContext } from './motivation'
 
 const base: MotivationContext = {
   today: '2026-03-01',
@@ -28,8 +28,10 @@ describe('dailyMessage', () => {
     expect(msg).toContain("7 jours d'affilée")
   })
 
-  it('mentions the streak length when it is 3 or more', () => {
-    expect(dailyMessage({ ...base, currentStreak: 5 })).toContain('5')
+  it('uses a streak message without repeating the count (shown beside it)', () => {
+    const msg = dailyMessage({ ...base, currentStreak: 5 })
+    expect(msg).not.toMatch(/5|{n}/)
+    expect(msg).not.toBe(dailyMessage({ ...base, currentStreak: 0 }))
   })
 
   it('does not mention a streak below 3', () => {
@@ -61,5 +63,18 @@ describe('dailyMessage', () => {
 
   it('has about 15 distinct messages in total', () => {
     expect(MESSAGE_COUNT).toBeGreaterThanOrEqual(15)
+  })
+})
+
+describe('verdictLine', () => {
+  it('names a red calorie light first', () => {
+    expect(verdictLine({ kcal: 'invalid', valid: 2 })).toMatch(/rouge/)
+  })
+
+  it('reads the count of white lights', () => {
+    expect(verdictLine({ kcal: 'valid', valid: 3 })).toMatch(/Trois/)
+    expect(verdictLine({ kcal: 'valid', valid: 2 })).toMatch(/Deux/)
+    expect(verdictLine({ kcal: 'pending', valid: 1 })).toMatch(/Une/)
+    expect(verdictLine({ kcal: 'pending', valid: 0 })).toMatch(/Aucune/)
   })
 })

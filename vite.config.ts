@@ -3,8 +3,8 @@ import { fileURLToPath, URL } from 'node:url'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vitest/config'
 
-const THEME_COLOR = '#2563eb'
-const BACKGROUND_COLOR = '#ffffff'
+const THEME_COLOR = '#0d0f12'
+const BACKGROUND_COLOR = '#0d0f12'
 
 // https://vite.dev/config/
 export default defineConfig({

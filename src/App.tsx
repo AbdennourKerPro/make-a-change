@@ -16,7 +16,7 @@ const WeightPage = lazy(() => import('@/features/weight/WeightPage'))
 
 export default function App() {
   return (
-    <Suspense fallback={<p>Chargement…</p>}>
+    <Suspense fallback={<p className="loading">Chargement…</p>}>
       <Routes>
         <Route path="/login" element={<LoginPage />} />
 

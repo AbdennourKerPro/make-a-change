@@ -1,0 +1,586 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T00:38:42.790Z",
+  "title": "Design System: Make a Change (MaC)",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Graphite Floor",
+        "canonical": "#0d0f12",
+        "oklch": "oklch(16.8% 0.007 258)",
+        "tonalRamp": [
+          "oklch(15% 0.001 258)",
+          "oklch(26% 0.003 258)",
+          "oklch(38% 0.006 258)",
+          "oklch(49% 0.007 258)",
+          "oklch(61% 0.007 258)",
+          "oklch(72% 0.006 258)",
+          "oklch(84% 0.003 258)",
+          "oklch(95% 0.001 258)"
+        ]
+      },
+      "well": {
+        "role": "neutral",
+        "displayName": "Machined Well",
+        "canonical": "#090a0c",
+        "oklch": "oklch(14.5% 0.005 264)",
+        "tonalRamp": [
+          "oklch(15% 0.001 264)",
+          "oklch(26% 0.002 264)",
+          "oklch(38% 0.004 264)",
+          "oklch(49% 0.005 264)",
+          "oklch(61% 0.005 264)",
+          "oklch(72% 0.004 264)",
+          "oklch(84% 0.002 264)",
+          "oklch(95% 0.001 264)"
+        ]
+      },
+      "plate": {
+        "role": "neutral",
+        "displayName": "Titanium Plate",
+        "canonical": "#16191e",
+        "oklch": "oklch(21.2% 0.011 261)",
+        "tonalRamp": [
+          "oklch(15% 0.002 261)",
+          "oklch(26% 0.005 261)",
+          "oklch(38% 0.009 261)",
+          "oklch(49% 0.011 261)",
+          "oklch(61% 0.011 261)",
+          "oklch(72% 0.009 261)",
+          "oklch(84% 0.005 261)",
+          "oklch(95% 0.002 261)"
+        ]
+      },
+      "plate-raised": {
+        "role": "neutral",
+        "displayName": "Raised Plate",
+        "canonical": "#1d2128",
+        "oklch": "oklch(24.7% 0.015 262)",
+        "tonalRamp": [
+          "oklch(15% 0.002 262)",
+          "oklch(26% 0.007 262)",
+          "oklch(38% 0.012 262)",
+          "oklch(49% 0.015 262)",
+          "oklch(61% 0.015 262)",
+          "oklch(72% 0.012 262)",
+          "oklch(84% 0.007 262)",
+          "oklch(95% 0.002 262)"
+        ]
+      },
+      "edge": {
+        "role": "neutral",
+        "displayName": "Edge",
+        "canonical": "#2b3139",
+        "oklch": "oklch(31.1% 0.017 256)",
+        "tonalRamp": [
+          "oklch(15% 0.002 256)",
+          "oklch(26% 0.008 256)",
+          "oklch(38% 0.014 256)",
+          "oklch(49% 0.017 256)",
+          "oklch(61% 0.017 256)",
+          "oklch(72% 0.014 256)",
+          "oklch(84% 0.008 256)",
+          "oklch(95% 0.002 256)"
+        ]
+      },
+      "edge-strong": {
+        "role": "neutral",
+        "displayName": "Strong Edge",
+        "canonical": "#3a414b",
+        "oklch": "oklch(37.3% 0.020 257)",
+        "tonalRamp": [
+          "oklch(15% 0.003 257)",
+          "oklch(26% 0.010 257)",
+          "oklch(38% 0.016 257)",
+          "oklch(49% 0.020 257)",
+          "oklch(61% 0.020 257)",
+          "oklch(72% 0.016 257)",
+          "oklch(84% 0.010 257)",
+          "oklch(95% 0.003 257)"
+        ]
+      },
+      "fg": {
+        "role": "neutral",
+        "displayName": "Chalk",
+        "canonical": "#e8e6e1",
+        "oklch": "oklch(92.5% 0.007 89)",
+        "tonalRamp": [
+          "oklch(15% 0.001 89)",
+          "oklch(26% 0.003 89)",
+          "oklch(38% 0.006 89)",
+          "oklch(49% 0.007 89)",
+          "oklch(61% 0.007 89)",
+          "oklch(72% 0.006 89)",
+          "oklch(84% 0.003 89)",
+          "oklch(95% 0.001 89)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Steel Muted",
+        "canonical": "#a1a7b0",
+        "oklch": "oklch(72.6% 0.015 258)",
+        "tonalRamp": [
+          "oklch(15% 0.002 258)",
+          "oklch(26% 0.007 258)",
+          "oklch(38% 0.012 258)",
+          "oklch(49% 0.015 258)",
+          "oklch(61% 0.015 258)",
+          "oklch(72% 0.012 258)",
+          "oklch(84% 0.007 258)",
+          "oklch(95% 0.002 258)"
+        ]
+      },
+      "faint": {
+        "role": "neutral",
+        "displayName": "Faint Steel",
+        "canonical": "#6f7680",
+        "oklch": "oklch(56.3% 0.018 257)",
+        "tonalRamp": [
+          "oklch(15% 0.003 257)",
+          "oklch(26% 0.009 257)",
+          "oklch(38% 0.015 257)",
+          "oklch(49% 0.018 257)",
+          "oklch(61% 0.018 257)",
+          "oklch(72% 0.015 257)",
+          "oklch(84% 0.009 257)",
+          "oklch(95% 0.003 257)"
+        ]
+      },
+      "brass": {
+        "role": "primary",
+        "displayName": "Board Brass",
+        "canonical": "#c9a35f",
+        "oklch": "oklch(73.5% 0.097 81)",
+        "tonalRamp": [
+          "oklch(15% 0.015 81)",
+          "oklch(26% 0.048 81)",
+          "oklch(38% 0.081 81)",
+          "oklch(49% 0.097 81)",
+          "oklch(61% 0.097 81)",
+          "oklch(72% 0.081 81)",
+          "oklch(84% 0.048 81)",
+          "oklch(95% 0.015 81)"
+        ]
+      },
+      "brass-bright": {
+        "role": "primary",
+        "displayName": "Bright Brass",
+        "canonical": "#dcb978",
+        "oklch": "oklch(80.2% 0.092 82)",
+        "tonalRamp": [
+          "oklch(15% 0.014 82)",
+          "oklch(26% 0.046 82)",
+          "oklch(38% 0.077 82)",
+          "oklch(49% 0.092 82)",
+          "oklch(61% 0.092 82)",
+          "oklch(72% 0.077 82)",
+          "oklch(84% 0.046 82)",
+          "oklch(95% 0.014 82)"
+        ]
+      },
+      "brass-deep": {
+        "role": "primary",
+        "displayName": "Deep Brass",
+        "canonical": "#8f7036",
+        "oklch": "oklch(56.3% 0.085 81)",
+        "tonalRamp": [
+          "oklch(15% 0.013 81)",
+          "oklch(26% 0.042 81)",
+          "oklch(38% 0.071 81)",
+          "oklch(49% 0.085 81)",
+          "oklch(61% 0.085 81)",
+          "oklch(72% 0.071 81)",
+          "oklch(84% 0.042 81)",
+          "oklch(95% 0.013 81)"
+        ]
+      },
+      "on-brass": {
+        "role": "primary",
+        "displayName": "Brass Shadow",
+        "canonical": "#17120a",
+        "oklch": "oklch(18.6% 0.017 79)",
+        "tonalRamp": [
+          "oklch(15% 0.003 79)",
+          "oklch(26% 0.009 79)",
+          "oklch(38% 0.014 79)",
+          "oklch(49% 0.017 79)",
+          "oklch(61% 0.017 79)",
+          "oklch(72% 0.014 79)",
+          "oklch(84% 0.009 79)",
+          "oklch(95% 0.003 79)"
+        ]
+      },
+      "light-on": {
+        "role": "secondary",
+        "displayName": "Lamp White",
+        "canonical": "#f4f1ea",
+        "oklch": "oklch(95.9% 0.010 87)",
+        "tonalRamp": [
+          "oklch(15% 0.001 87)",
+          "oklch(26% 0.005 87)",
+          "oklch(38% 0.008 87)",
+          "oklch(49% 0.010 87)",
+          "oklch(61% 0.010 87)",
+          "oklch(72% 0.008 87)",
+          "oklch(84% 0.005 87)",
+          "oklch(95% 0.001 87)"
+        ]
+      },
+      "light-off": {
+        "role": "neutral",
+        "displayName": "Unlit Lens",
+        "canonical": "#22272e",
+        "oklch": "oklch(27.1% 0.015 257)",
+        "tonalRamp": [
+          "oklch(15% 0.002 257)",
+          "oklch(26% 0.007 257)",
+          "oklch(38% 0.012 257)",
+          "oklch(49% 0.015 257)",
+          "oklch(61% 0.015 257)",
+          "oklch(72% 0.012 257)",
+          "oklch(84% 0.007 257)",
+          "oklch(95% 0.002 257)"
+        ]
+      },
+      "danger": {
+        "role": "secondary",
+        "displayName": "Fault Red",
+        "canonical": "#e5484d",
+        "oklch": "oklch(62.6% 0.193 23)",
+        "tonalRamp": [
+          "oklch(15% 0.029 23)",
+          "oklch(26% 0.095 23)",
+          "oklch(38% 0.162 23)",
+          "oklch(49% 0.193 23)",
+          "oklch(61% 0.193 23)",
+          "oklch(72% 0.162 23)",
+          "oklch(84% 0.095 23)",
+          "oklch(95% 0.029 23)"
+        ]
+      },
+      "series-in": {
+        "role": "data",
+        "displayName": "Chalk Bars",
+        "canonical": "#cfcac0",
+        "oklch": "oklch(84.0% 0.015 85)",
+        "tonalRamp": [
+          "oklch(15% 0.002 85)",
+          "oklch(26% 0.007 85)",
+          "oklch(38% 0.012 85)",
+          "oklch(49% 0.015 85)",
+          "oklch(61% 0.015 85)",
+          "oklch(72% 0.012 85)",
+          "oklch(84% 0.007 85)",
+          "oklch(95% 0.002 85)"
+        ]
+      },
+      "series-out": {
+        "role": "data",
+        "displayName": "Steel Blue",
+        "canonical": "#7f97ad",
+        "oklch": "oklch(66.6% 0.043 246)",
+        "tonalRamp": [
+          "oklch(15% 0.006 246)",
+          "oklch(26% 0.021 246)",
+          "oklch(38% 0.036 246)",
+          "oklch(49% 0.043 246)",
+          "oklch(61% 0.043 246)",
+          "oklch(72% 0.036 246)",
+          "oklch(84% 0.021 246)",
+          "oklch(95% 0.006 246)"
+        ]
+      },
+      "series-raw": {
+        "role": "data",
+        "displayName": "Steel Dots",
+        "canonical": "#7c838c",
+        "oklch": "oklch(60.7% 0.016 255)",
+        "tonalRamp": [
+          "oklch(15% 0.002 255)",
+          "oklch(26% 0.008 255)",
+          "oklch(38% 0.013 255)",
+          "oklch(49% 0.016 255)",
+          "oklch(61% 0.016 255)",
+          "oklch(72% 0.013 255)",
+          "oklch(84% 0.008 255)",
+          "oklch(95% 0.002 255)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Board",
+        "purpose": "The attempt-board number, one per screen; brass only for Today remaining kcal. The login wordmark uses this style in chalk."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Secondary board figures: weight, streak count, big numeric input."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles (h1)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Coach line, board unit and sub-figures, add-menu items."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Rows, leads, form text; tabular figures."
+      },
+      "label": {
+        "displayName": "Plate Label",
+        "purpose": "Uppercase tracked plate headings (h2)."
+      },
+      "label-sm": {
+        "displayName": "Caption",
+        "purpose": "Board captions, referee-light captions, table heads."
+      }
+    },
+    "surfaces": [
+      {
+        "name": "grain",
+        "value": "var(--brush), var(--brush-dark), var(--sheen)",
+        "purpose": "Brushed titanium: horizontal fractalNoise tiles (baseFrequency 0.0025 0.85 light, 0.004 0.6 dark) plus a 100deg sheen band."
+      },
+      {
+        "name": "surface-plate",
+        "value": "var(--grain), linear-gradient(180deg, #1c2027 0%, #15181d 100%)",
+        "purpose": "Content plates, bottom bar."
+      },
+      {
+        "name": "surface-plate-raised",
+        "value": "var(--grain), linear-gradient(180deg, #252a32 0%, #1b1f25 100%)",
+        "purpose": "Buttons, active segment, dialogs, menus, achieved milestones."
+      },
+      {
+        "name": "surface-brass",
+        "value": "var(--brush), var(--brush-dark), linear-gradient(180deg, #dcb978 0%, #c9a35f 55%, #b48f4e 100%)",
+        "purpose": "Primary action and the brass + only."
+      },
+      {
+        "name": "surface-meter",
+        "value": "linear-gradient(180deg, #e8e6e1, #b9b4aa)",
+        "purpose": "Chalk meter fill."
+      },
+      {
+        "name": "floor-light",
+        "value": "radial-gradient(120% 50% at 50% -12%, rgba(201,163,95,0.07), transparent 60%), radial-gradient(90% 40% at 50% 0%, #1a1e24, transparent 70%), #0d0f12",
+        "purpose": "Overhead light on the page floor, fixed to the window."
+      }
+    ],
+    "shadows": [
+      {
+        "name": "shadow-plate",
+        "value": "inset 0 1px 0 rgba(255,255,255,0.07), 0 1px 0 rgba(0,0,0,0.5), 0 10px 24px -14px rgba(0,0,0,0.9)",
+        "purpose": "Content plates: machined top highlight, ledge, soft fall-off."
+      },
+      {
+        "name": "shadow-raised",
+        "value": "inset 0 1px 0 rgba(255,255,255,0.1), 0 2px 0 rgba(0,0,0,0.55), 0 12px 20px -10px rgba(0,0,0,0.85)",
+        "purpose": "Buttons, active segment, achieved milestones."
+      },
+      {
+        "name": "shadow-overlay",
+        "value": "var(--shadow-raised), 0 30px 60px -20px rgba(0,0,0,0.9)",
+        "purpose": "Confirm dialog (add menu uses 0 24px 40px -12px)."
+      },
+      {
+        "name": "shadow-well",
+        "value": "inset 0 2px 4px rgba(0,0,0,0.6), inset 0 -1px 0 rgba(255,255,255,0.04)",
+        "purpose": "Inputs, light bar, meter track, segmented track."
+      },
+      {
+        "name": "lamp-glow-valid",
+        "value": "0 2px 18px 4px rgba(244,241,234,0.32)",
+        "purpose": "Lit white lamp only."
+      },
+      {
+        "name": "lamp-glow-invalid",
+        "value": "0 2px 18px 4px rgba(229,72,77,0.38)",
+        "purpose": "Red over-budget lamp only."
+      },
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 2px #0d0f12, 0 0 0 4px #f4f1ea",
+        "purpose": "Keyboard focus on every control."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All state transitions."
+      },
+      {
+        "name": "duration",
+        "value": "220ms",
+        "purpose": "Default transition length; 0ms under prefers-reduced-motion."
+      },
+      {
+        "name": "good-lift",
+        "value": "900ms ease-out, 120ms stagger; brightness 0.55 to 1.3 with a widened glow at 45%",
+        "purpose": "Plays once when all three referee lights are white; disabled under reduced motion."
+      },
+      {
+        "name": "menu-in",
+        "value": "opacity 0 and 8px rise, 220ms",
+        "purpose": "Add menu entrance."
+      },
+      {
+        "name": "press",
+        "value": "translateY(1px)",
+        "purpose": "Active state of every button."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "column",
+        "value": "640px",
+        "purpose": "Max content width; layout is single-column at every size."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary-block",
+      "description": "Brushed brass submit, once per form; the only brass control besides the brass +.",
+      "html": "<button class=\"ds-btn-primary\">Enregistrer</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 3.25rem; padding: 0 1rem; font-family: var(--font-sans); font-weight: 700; font-stretch: 85%; font-size: 1rem; color: var(--color-on-brass); background: var(--surface-brass); border: 1px solid var(--color-brass-deep); border-radius: var(--radius); box-shadow: var(--shadow-raised); cursor: pointer; transition: transform var(--duration) var(--ease-out), filter var(--duration) var(--ease-out); } .ds-btn-primary:hover { filter: brightness(1.06); } .ds-btn-primary:focus-visible { outline: none; box-shadow: var(--focus-ring); } .ds-btn-primary:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Default machined key on a raised brushed plate.",
+      "html": "<button class=\"ds-btn\">Modifier</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0 1rem; font-family: var(--font-sans); font-weight: 600; font-stretch: 85%; font-size: 1rem; color: var(--color-fg); background: var(--surface-plate-raised); border: 1px solid var(--color-edge-strong); border-radius: var(--radius); box-shadow: var(--shadow-raised); cursor: pointer; transition: transform var(--duration) var(--ease-out), border-color var(--duration) var(--ease-out); } .ds-btn:hover { border-color: var(--color-faint); } .ds-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); } .ds-btn:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Quiet secondary action; muted text, no surface until hover.",
+      "html": "<button class=\"ds-btn-ghost\">Annuler</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1rem; font-family: var(--font-sans); font-weight: 600; font-stretch: 85%; font-size: 1rem; color: var(--color-muted); background: transparent; border: 1px solid transparent; border-radius: var(--radius); cursor: pointer; transition: color var(--duration) var(--ease-out), border-color var(--duration) var(--ease-out); } .ds-btn-ghost:hover { color: var(--color-fg); border-color: var(--color-edge); } .ds-btn-ghost:focus-visible { outline: none; box-shadow: var(--focus-ring); }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Recessed well input with label above.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Calories</span><input class=\"ds-input\" inputmode=\"numeric\" placeholder=\"kcal\" /></label>",
+      "css": ".ds-field { display: block; font-family: var(--font-sans); } .ds-field-label { display: block; margin-bottom: 0.5rem; font-size: 0.875rem; font-weight: 600; color: var(--color-muted); } .ds-input { display: block; width: 100%; min-height: 3rem; padding: 0.75rem; font: inherit; font-size: 1rem; color: var(--color-fg); background: var(--color-well); border: 1px solid var(--color-edge); border-radius: var(--radius); box-shadow: var(--shadow-well); transition: border-color var(--duration) var(--ease-out); } .ds-input::placeholder { color: var(--color-muted); } .ds-input:hover { border-color: var(--color-edge-strong); } .ds-input:focus-visible { outline: none; border-color: var(--color-muted); box-shadow: var(--shadow-well), 0 0 0 3px rgba(232, 230, 225, 0.14); }"
+    },
+    {
+      "name": "Plate",
+      "kind": "card",
+      "refersTo": "plate",
+      "description": "Brushed titanium content plate with a label heading and a chalk link.",
+      "html": "<section class=\"ds-plate\"><div class=\"ds-plate-head\"><h2 class=\"ds-label\">Poids</h2><a class=\"ds-link\" href=\"#\">Me peser</a></div><p><span class=\"ds-figure\">81,7</span> <span class=\"ds-unit\">kg</span></p></section>",
+      "css": ".ds-plate { font-family: var(--font-sans); color: var(--color-fg); background: var(--surface-plate); border: 1px solid var(--color-edge); border-radius: var(--radius-lg); box-shadow: var(--shadow-plate); padding: 1rem; } .ds-plate > * + * { margin-top: 0.75rem; } .ds-plate p { margin: 0; } .ds-plate-head { display: flex; align-items: baseline; justify-content: space-between; } .ds-label { margin: 0; font-size: 0.875rem; font-weight: 600; font-stretch: 85%; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-muted); } .ds-link { color: var(--color-fg); text-decoration-color: var(--color-faint); text-underline-offset: 0.25em; } .ds-link:hover { text-decoration-color: var(--color-fg); } .ds-figure { font-size: 2.25rem; font-weight: 700; font-stretch: 72%; line-height: 1; font-variant-numeric: tabular-nums; } .ds-unit { font-weight: 600; color: var(--color-muted); }"
+    },
+    {
+      "name": "Attempt Board",
+      "kind": "custom",
+      "refersTo": "plate",
+      "description": "The one big brass number per screen, with condensed captions and a chalk meter.",
+      "html": "<section class=\"ds-board\"><p class=\"ds-board-figure\"><span class=\"ds-board-number\">1240</span><span class=\"ds-board-unit\">kcal restantes</span></p><progress class=\"ds-meter\" max=\"100\" value=\"55\"></progress></section>",
+      "css": ".ds-board { font-family: var(--font-sans); background: var(--surface-plate); border: 1px solid var(--color-edge); border-radius: var(--radius-lg); box-shadow: var(--shadow-plate); padding: 1rem; } .ds-board-figure { display: flex; align-items: baseline; gap: 0.75rem; margin: 0 0 1rem; line-height: 0.9; } .ds-board-number { font-size: clamp(4rem, 22vw, 6rem); font-weight: 700; font-stretch: 72%; letter-spacing: -0.02em; color: var(--color-brass); font-variant-numeric: tabular-nums lining-nums; } .ds-board-unit { font-size: 1.25rem; font-weight: 600; font-stretch: 85%; color: var(--color-muted); } .ds-meter { appearance: none; display: block; width: 100%; height: 6px; border: 0; border-radius: 6px; background: var(--color-light-off); box-shadow: var(--shadow-well); overflow: hidden; } .ds-meter::-webkit-progress-bar { background: var(--color-light-off); } .ds-meter::-webkit-progress-value { background: var(--surface-meter); border-radius: 6px; } .ds-meter::-moz-progress-bar { background: var(--surface-meter); border-radius: 6px; }"
+    },
+    {
+      "name": "Referee Lights",
+      "kind": "custom",
+      "refersTo": "lamp",
+      "description": "Signature: three lenses in a recessed light bar giving the day verdict (white valid, red over budget, unlit pending).",
+      "html": "<ul class=\"ds-lights\"><li class=\"ds-light\" data-state=\"valid\"><span class=\"ds-lamp\"></span>Calories</li><li class=\"ds-light\" data-state=\"valid\"><span class=\"ds-lamp\"></span>Séance</li><li class=\"ds-light\" data-state=\"pending\"><span class=\"ds-lamp\"></span>Pesée</li></ul>",
+      "css": ".ds-lights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin: 0; padding: 0.75rem 0.5rem; list-style: none; border-radius: var(--radius); background: var(--color-well); box-shadow: var(--shadow-well); font-family: var(--font-sans); } .ds-light { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.5rem 0; border-radius: var(--radius); color: var(--color-muted); font-size: 0.75rem; font-weight: 600; font-stretch: 85%; text-transform: uppercase; letter-spacing: 0.08em; cursor: pointer; } .ds-light:hover { color: var(--color-fg); background: rgba(255, 255, 255, 0.03); } .ds-lamp { width: 2.5rem; height: 2.5rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #2f353e, var(--color-light-off) 60%, #15181c); box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.75), 0 0 0 2px var(--color-faint), 0 0 0 4px #0b0d10; transition: background var(--duration) var(--ease-out), box-shadow var(--duration) var(--ease-out); } .ds-light[data-state='valid'], .ds-light[data-state='invalid'] { color: var(--color-fg); } .ds-light[data-state='valid'] .ds-lamp { background: radial-gradient(circle at 35% 30%, #ffffff, var(--color-light-on) 45%, #cfcac0); box-shadow: 0 0 0 2px var(--color-faint), 0 0 0 4px #0b0d10, 0 2px 18px 4px rgba(244, 241, 234, 0.32); } .ds-light[data-state='invalid'] .ds-lamp { background: radial-gradient(circle at 35% 30%, #ff8a8d, var(--color-danger) 50%, #a3262a); box-shadow: 0 0 0 2px var(--color-faint), 0 0 0 4px #0b0d10, 0 2px 18px 4px rgba(229, 72, 77, 0.38); }"
+    },
+    {
+      "name": "Bottom Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Fixed brushed tab bar with a lamp-white active indicator and the centred brass +.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-tab\" aria-current=\"page\" href=\"#\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/></svg>Aujourd'hui</a><a class=\"ds-tab\" href=\"#\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 6h4M2 10h4M2 14h4M2 18h4\"/><rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/></svg>Journal</a><button class=\"ds-add\" aria-label=\"Ajouter\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\"><path d=\"M5 12h14M12 5v14\"/></svg></button><a class=\"ds-tab\" href=\"#\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"m19 9-5 5-4-4-3 3\"/></svg>Progrès</a><a class=\"ds-tab\" href=\"#\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1\"/></svg>Réglages</a></nav>",
+      "css": ".ds-nav { display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; height: 4.25rem; padding: 0 0.5rem; font-family: var(--font-sans); background: var(--surface-plate); border-top: 1px solid var(--color-edge); box-shadow: inset 0 1px 0 var(--color-highlight), 0 -12px 24px -12px rgba(0, 0, 0, 0.8); } .ds-tab { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 44px; color: var(--color-muted); text-decoration: none; font-size: 0.6875rem; font-weight: 600; font-stretch: 85%; } .ds-tab:hover, .ds-tab[aria-current='page'] { color: var(--color-fg); } .ds-tab[aria-current='page']::before { content: ''; position: absolute; top: -0.55rem; left: 50%; width: 1.5rem; height: 2px; transform: translateX(-50%); border-radius: 2px; background: var(--color-light-on); } .ds-tab:focus-visible, .ds-add:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-sm); } .ds-add { justify-self: center; display: inline-flex; align-items: center; justify-content: center; width: 3.5rem; height: 3.5rem; margin-top: -1.25rem; padding: 0; border-radius: 50%; background: var(--surface-brass); border: 1px solid var(--color-brass-deep); color: var(--color-on-brass); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 3px 0 rgba(0, 0, 0, 0.5), 0 10px 20px -6px rgba(0, 0, 0, 0.9); cursor: pointer; } .ds-add:hover { filter: brightness(1.06); } .ds-add:focus-visible { border-radius: 50%; }"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "chip",
+      "refersTo": "segmented",
+      "description": "Period selector: a well track whose pressed segment rises as a raised plate.",
+      "html": "<div class=\"ds-seg\"><button aria-pressed=\"false\">7 j</button><button aria-pressed=\"true\">30 j</button><button aria-pressed=\"false\">90 j</button></div>",
+      "css": ".ds-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 3px; border-radius: var(--radius); background: var(--color-well); box-shadow: var(--shadow-well); font-family: var(--font-sans); } .ds-seg button { min-height: 2.5rem; font: inherit; font-weight: 600; font-stretch: 85%; color: var(--color-muted); background: transparent; border: 1px solid transparent; border-radius: var(--radius); cursor: pointer; } .ds-seg button:hover { color: var(--color-fg); } .ds-seg button[aria-pressed='true'] { color: var(--color-fg); background: var(--surface-plate-raised); border-color: var(--color-edge-strong); box-shadow: var(--shadow-raised); } .ds-seg button:focus-visible { outline: none; box-shadow: var(--focus-ring); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Plateau de compétition",
+    "overview": "Every day is a judged lift. The interface is the competition platform seen from the athlete's side: a graphite brushed-titanium floor, machined plates bolted onto it, an attempt board whose condensed brass numerals carry the one number that matters, and three referee lights that give the day its verdict. The lights are the signature, and they travel: full size on Today, compact on the Journal, single lenses on achieved milestones.\n\nThe system is dark, dense and quiet. Surfaces are metal, not glass: every plate carries a fine horizontal brushed grain (stretched SVG turbulence) under one broad diagonal sheen, a 1px machined highlight on its top edge, and a soft drop below. Inputs and the light bar are the opposite gesture, recessed wells cut into the plate. Colour is almost absent; chalk on graphite does the work, brass is reserved and red only ever means a fault. One column, phone first, thumb-reachable actions in a fixed bottom bar.\n\nMotion is mechanical and short (220ms, a decisive ease-out), and stops entirely under reduced motion. The one celebratory move is the \"good lift\": when all three lights turn white they fire once, left to right.",
+    "keyCharacteristics": [
+      "Graphite brushed-titanium plates with a machined top highlight; recessed wells for inputs and the light bar.",
+      "Brass appears only on board numerals and the primary action (the brass + and the form submit button).",
+      "Archivo variable on its width axis: condensed (72%) for numerals, semi-condensed (85%) for labels and headings, normal width for body.",
+      "Tabular figures everywhere.",
+      "Referee lights (white valid, red over budget, unlit pending) as the recurring verdict device.",
+      "Chalk meters, chalk links, chalk active-tab indicator; no coloured accent fills."
+    ],
+    "rules": [
+      {
+        "name": "The Brass Is Earned Rule",
+        "body": "Brass is for board numerals and the primary action only. Meters, links, tab indicators, focus rings, chart series and icons are never brass. If a screen has two brass controls, one of them is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Means Fault Rule",
+        "body": "Red marks a fault the user can act on: over budget, an error, a destructive action. It is never used for emphasis, decoration or a negative-but-normal number (a weight gain is shown in muted steel, not red).",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Lights Rule",
+        "body": "The verdict states are white (valid), red (invalid) and unlit (pending). No green, no amber, no partial states.",
+        "section": "colors"
+      },
+      {
+        "name": "The Width Axis Rule",
+        "body": "Hierarchy comes from width and weight on one family, not from a second typeface: 72% for numbers that are read from a distance, 85% for labels and headings, 100% for sentences.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Every figure is tabular (`font-variant-numeric: tabular-nums` on body), so numbers never jitter as they change.",
+        "section": "typography"
+      },
+      {
+        "name": "The Brushed Metal Rule",
+        "body": "Every plate and raised control is painted with the brushed grain (horizontal fractal-noise tiles plus a 100deg sheen band) over its tonal gradient. Flat fills are reserved for wells, which are cut into the metal.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Ledge, Not The Block Rule",
+        "body": "The 1-3px dark ledge under a raised surface always travels with a long soft fall-off; a solid offset shadow on its own does not belong here.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** paint every plate and raised control with the brushed grain over its tonal gradient, with the 1px machined top highlight.",
+      "**Do** keep brass to the board numerals and the primary action; one brass action per screen plus the brass +.",
+      "**Do** set numbers in Archivo at 72% width and tabular figures; labels at 85% width, uppercase, 0.08em tracking.",
+      "**Do** express a day's status with the three referee lights (white, red, unlit) and reuse the lens for any per-day or per-goal verdict.",
+      "**Do** recess inputs and tracks as wells (inset shadow, darkest graphite).",
+      "**Do** keep touch targets at 44px or more and motion at 220ms with the out-expo ease, cut to zero under reduced motion.",
+      "**Do** use lucide icons at stroke 1.75 (20px in rows, 22px in the tab bar), muted unless active."
+    ],
+    "donts": [
+      "**Don't** use brass for meters, links, focus rings, tab indicators, icons or chart series.",
+      "**Don't** use red for anything other than over budget, errors and destructive actions.",
+      "**Don't** introduce green or amber status colours, or partial verdict states.",
+      "**Don't** use activity rings or stacked pillowy rounded cards; corners stay at 10px or less, and only lamps and the brass + are round.",
+      "**Don't** add a second typeface; hierarchy comes from width and weight on Archivo.",
+      "**Don't** use flat untextured fills on plates, or glow on anything but a lit lamp."
+    ]
+  }
+}

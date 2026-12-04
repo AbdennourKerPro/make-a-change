@@ -1,3 +1,4 @@
+import { LogOut } from 'lucide-react'
 import { useProfile } from '@/api/profile'
 import { useLatestWeighIn } from '@/api/weighIns'
 import { useAuth } from '@/features/auth/authContext'
@@ -13,18 +14,27 @@ export default function SettingsPage() {
   return (
     <>
       <h1>Réglages</h1>
-      <h2>Profil</h2>
-      {profile && latest.isSuccess ? (
-        <ProfileForm profile={profile} mode="settings" referenceWeightKg={latest.data?.weight_kg} />
-      ) : (
-        <p>Chargement…</p>
-      )}
+      <section className="stack" aria-labelledby="profile-title">
+        <h2 id="profile-title" className="section-title">
+          Profil et cible
+        </h2>
+        {profile && latest.isSuccess ? (
+          <ProfileForm profile={profile} mode="settings" referenceWeightKg={latest.data?.weight_kg} />
+        ) : (
+          <p className="loading">Chargement…</p>
+        )}
+      </section>
       <FavoritesSection />
       <ExportSection />
-      <h2>Compte</h2>
-      <button type="button" onClick={() => signOut()}>
-        Se déconnecter
-      </button>
+      <section className="stack" aria-labelledby="account-title">
+        <h2 id="account-title" className="section-title">
+          Compte
+        </h2>
+        <button type="button" className="btn-block" onClick={() => signOut()}>
+          <LogOut size={18} aria-hidden />
+          Se déconnecter
+        </button>
+      </section>
     </>
   )
 }

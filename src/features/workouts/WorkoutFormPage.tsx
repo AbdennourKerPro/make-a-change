@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { Trash } from 'lucide-react'
 import { useEffect, useState, type FormEvent } from 'react'
 import { useForm, useWatch, type DefaultValues, type Resolver } from 'react-hook-form'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
@@ -11,6 +12,7 @@ import { Field } from '@/components/Field'
 import { NumberInput } from '@/components/NumberInput'
 import { ACTIVITIES, estimateCaloriesOrNull } from '@/lib/calc/met'
 import { isValidISODate, today } from '@/lib/dates'
+import { formatInt } from '@/lib/format'
 import type { Workout } from '@/types/database'
 import { workoutSchema, type WorkoutFormValues } from './workoutSchema'
 
@@ -24,10 +26,10 @@ export default function WorkoutFormPage() {
   const [fallbackDate] = useState(today)
 
   if (id) {
-    if (workout.isPending) return <p>Chargement…</p>
+    if (workout.isPending) return <p className="loading">Chargement…</p>
     if (workout.isError) {
       return (
-        <p role="alert" className="error">
+        <p role="alert" className="alert">
           Impossible de charger cette séance : {workout.error.message}
         </p>
       )
@@ -35,7 +37,9 @@ export default function WorkoutFormPage() {
     if (!workout.data) {
       return (
         <EmptyState title="Séance introuvable" description="Elle a peut-être été supprimée.">
-          <Link to="/journal">Retour au journal</Link>
+          <Link to="/journal" className="btn">
+            Retour au journal
+          </Link>
         </EmptyState>
       )
     }
@@ -129,11 +133,7 @@ function WorkoutForm({ workout, initialDate }: WorkoutFormProps) {
     <>
       <h1>{workout ? 'Modifier la séance' : 'Nouvelle séance'}</h1>
 
-      <form onSubmit={(e: FormEvent<HTMLFormElement>) => void handleSubmit(submit)(e)} noValidate>
-        <Field label="Date" error={errors.entry_date?.message}>
-          <input type="date" {...register('entry_date')} />
-        </Field>
-
+      <form className="form" onSubmit={(e: FormEvent<HTMLFormElement>) => void handleSubmit(submit)(e)} noValidate>
         <Field label="Activité" error={errors.activity?.message}>
           <select {...register('activity')}>
             {Object.entries(ACTIVITIES).map(([key, a]) => (
@@ -144,61 +144,69 @@ function WorkoutForm({ workout, initialDate }: WorkoutFormProps) {
           </select>
         </Field>
 
-        <Field label="Durée (minutes)" error={errors.duration_min?.message}>
-          <NumberInput {...register('duration_min', { valueAsNumber: true })} />
-        </Field>
-
-        <Field
-          label="Calories dépensées (kcal)"
-          error={errors.calories_burned?.message}
-          hint={
-            showEstimateHint
-              ? 'Estimation à partir de ton poids : modifie la valeur si tu connais le chiffre réel.'
-              : weightKg === null
-                ? 'Aucun poids connu : saisis les calories à la main.'
-                : undefined
-          }
-        >
-          <NumberInput
-            {...register('calories_burned', { valueAsNumber: true, onChange: () => setCaloriesManual(true) })}
-          />
-        </Field>
+        <div className="field-grid">
+          <div className="field-input-big">
+            <Field label="Durée (min)" error={errors.duration_min?.message}>
+              <NumberInput inputMode="numeric" {...register('duration_min', { valueAsNumber: true })} />
+            </Field>
+          </div>
+          <div className="field-input-big">
+            <Field label="Calories (kcal)" error={errors.calories_burned?.message}>
+              <NumberInput
+                inputMode="numeric"
+                {...register('calories_burned', { valueAsNumber: true, onChange: () => setCaloriesManual(true) })}
+              />
+            </Field>
+          </div>
+        </div>
+        {showEstimateHint && (
+          <p className="field-hint">Estimation d’après ton poids. Corrige si ta montre donne le chiffre réel.</p>
+        )}
+        {!showEstimateHint && weightKg === null && (
+          <p className="field-hint">Aucun poids connu : saisis les calories à la main.</p>
+        )}
         {canReapplyEstimate && (
-          <p>
-            <button
-              type="button"
-              onClick={() => {
-                setCaloriesManual(false)
-                setValue('calories_burned', estimate, { shouldValidate: true })
-              }}
-            >
-              Utiliser l'estimation ({estimate} kcal)
-            </button>
-          </p>
+          <button
+            type="button"
+            className="btn-ghost"
+            onClick={() => {
+              setCaloriesManual(false)
+              setValue('calories_burned', estimate, { shouldValidate: true })
+            }}
+          >
+            Reprendre l’estimation · {formatInt(estimate)} kcal
+          </button>
         )}
 
-        <Field label="Notes (facultatif)" error={errors.notes?.message}>
+        <Field label="Date" error={errors.entry_date?.message}>
+          <input type="date" {...register('entry_date')} />
+        </Field>
+
+        <Field label="Notes" error={errors.notes?.message}>
           <textarea rows={2} {...register('notes')} />
         </Field>
 
         {error && (
-          <p role="alert" className="error">
+          <p role="alert" className="alert">
             {error}
           </p>
         )}
 
-        <div className="row">
-          <button type="submit" disabled={isSubmitting}>
+        <div className="actions">
+          <button type="submit" className="btn-primary btn-block" disabled={isSubmitting}>
             {isSubmitting ? 'Enregistrement…' : 'Enregistrer'}
           </button>
-          <button type="button" onClick={() => navigate(-1)} disabled={isSubmitting}>
-            Annuler
-          </button>
-          {workout && (
-            <button type="button" className="danger" onClick={() => setConfirmOpen(true)} disabled={isSubmitting}>
-              Supprimer
+          <div className="actions-row">
+            <button type="button" className="btn-ghost" onClick={() => navigate(-1)} disabled={isSubmitting}>
+              Annuler
             </button>
-          )}
+            {workout && (
+              <button type="button" className="danger" onClick={() => setConfirmOpen(true)} disabled={isSubmitting}>
+                <Trash size={18} aria-hidden />
+                Supprimer
+              </button>
+            )}
+          </div>
         </div>
       </form>
 

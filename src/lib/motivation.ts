@@ -9,32 +9,32 @@ export type MotivationContext = {
   newMilestone?: string | null
 }
 
-const MILESTONE = ['Bravo, jalon atteint : {m} !', 'Nouveau jalon débloqué : {m}. Continue comme ça !']
+const MILESTONE = ['Jalon validé : {m}. Prochain objectif, maintenant.', '{m}, c’est fait. On ne relâche rien.']
 
 const STREAK = [
-  "{n} jours d'affilée : la régularité paie.",
-  'Ta série de {n} jours montre que tu tiens le cap.',
-  "{n} jours de suite, ne casse pas la chaîne aujourd'hui !",
-  'Série en cours : {n} jours. Chaque jour compte.',
+  'La série tient. Tu ne la casses pas aujourd’hui.',
+  'La régularité, c’est ça qui fait le résultat. Continue.',
+  'Pas de jour off pour la saisie. Note tout, encore aujourd’hui.',
+  'Chaque jour compte, celui-ci aussi.',
 ]
 
 const ON_TARGET = [
-  "Hier, tu as tenu ton objectif calorique. Même chose aujourd'hui ?",
-  'Objectif calorique respecté hier, joli travail.',
-  'Tu as bien géré hier : garde ce rythme.',
+  'Hier, cible tenue. Refais exactement pareil aujourd’hui.',
+  'Objectif calorique respecté hier. Pas de relâchement.',
+  'Hier était propre. Aujourd’hui doit l’être aussi.',
 ]
 
 const NUDGE = [
-  "Rien de noté aujourd'hui : un repas, une pesée ou une séance suffit pour commencer.",
-  'Prends 30 secondes pour noter ta journée.',
-  "Un petit pas aujourd'hui vaut mieux que rien : note ton premier repas.",
+  'Rien de noté aujourd’hui. Premier repas, première pesée : maintenant.',
+  'Trente secondes. Note ta journée, pas d’excuse.',
+  'Ce qui n’est pas noté ne compte pas. Commence.',
 ]
 
 const GENERIC = [
-  "Un jour à la fois, c'est comme ça qu'on change.",
-  "Ce n'est pas parfait qu'il faut être, c'est régulier.",
-  'Chaque saisie te rapproche de ton objectif.',
-  "Tu fais déjà mieux qu'hier : tu es là.",
+  'Un jour à la fois, mais chaque jour.',
+  'Pas besoin d’être parfait. Il faut être régulier.',
+  'Chaque saisie te rapproche de l’objectif. Continue.',
+  'Tu es là, c’est le début. Maintenant, exécute.',
 ]
 
 /** Same input => same output, so the message does not flicker between renders. */
@@ -54,7 +54,7 @@ export function dailyMessage(ctx: MotivationContext): string {
     return pick(MILESTONE, ctx.today).replace('{m}', ctx.newMilestone)
   }
   if (ctx.currentStreak >= 3) {
-    return pick(STREAK, ctx.today).replace('{n}', String(ctx.currentStreak))
+    return pick(STREAK, ctx.today)
   }
   if (ctx.yesterdayOnTarget === true) {
     return pick(ON_TARGET, ctx.today)
@@ -66,3 +66,18 @@ export function dailyMessage(ctx: MotivationContext): string {
 }
 
 export const MESSAGE_COUNT = MILESTONE.length + STREAK.length + ON_TARGET.length + NUDGE.length + GENERIC.length
+
+/** The coach's one-line reading of the three referee lights. */
+export function verdictLine(v: { kcal: string; valid: number }): string {
+  if (v.kcal === 'invalid') return 'Lumière rouge sur les calories : budget dépassé. Rattrape-toi demain.'
+  switch (v.valid) {
+    case 3:
+      return 'Trois lumières blanches. Journée validée.'
+    case 2:
+      return 'Deux lumières blanches. Il en manque une.'
+    case 1:
+      return 'Une lumière blanche. Ce n’est pas suffisant.'
+    default:
+      return 'Aucune lumière pour l’instant. La journée commence.'
+  }
+}

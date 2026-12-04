@@ -60,12 +60,16 @@ export default function LoginPage() {
   }
 
   return (
-    <main>
-      <h1>Make a Change</h1>
+    <main className="auth">
+      <div className="auth-mark">
+        <span className="board-number">MaC</span>
+        <h1>Make a Change</h1>
+        <p>Note tout. Tiens la cible. Regarde la courbe bouger.</p>
+      </div>
+
       {step === 'email' ? (
-        <form onSubmit={send}>
-          <p>Connecte-toi avec ton adresse e-mail : tu recevras un code à 6 chiffres.</p>
-          <Field label="Adresse e-mail">
+        <form className="form" onSubmit={send}>
+          <Field label="Adresse e-mail" hint="Tu recevras un code à 6 chiffres.">
             <input
               type="email"
               required
@@ -76,54 +80,57 @@ export default function LoginPage() {
             />
           </Field>
           {error && (
-            <p role="alert" className="error">
+            <p role="alert" className="alert">
               {error}
             </p>
           )}
-          <button type="submit" disabled={busy || !email}>
+          <button type="submit" className="btn-primary btn-block" disabled={busy || !email}>
             {busy ? 'Envoi…' : 'Recevoir le code'}
           </button>
         </form>
       ) : (
-        <form onSubmit={verify}>
-          <p>
-            Code envoyé à <strong>{email}</strong>. Pense à vérifier tes spams.
+        <form className="form" onSubmit={verify}>
+          <p className="lead">
+            Code envoyé à <strong>{email}</strong>. Regarde aussi dans les spams.
           </p>
-          <Field label="Code à 6 chiffres">
-            <input
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              pattern="[0-9]{6}"
-              maxLength={6}
-              required
-              autoFocus
-              value={code}
-              onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
-            />
-          </Field>
+          <div className="field-input-big">
+            <Field label="Code à 6 chiffres">
+              <input
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                pattern="[0-9]{6}"
+                maxLength={6}
+                required
+                autoFocus
+                value={code}
+                onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
+              />
+            </Field>
+          </div>
           {error && (
-            <p role="alert" className="error">
+            <p role="alert" className="alert">
               {error}
             </p>
           )}
-          <button type="submit" disabled={busy || code.length !== 6}>
+          <button type="submit" className="btn-primary btn-block" disabled={busy || code.length !== 6}>
             {busy ? 'Vérification…' : 'Se connecter'}
           </button>
-          <p className="row">
-            <button type="button" onClick={() => send()} disabled={busy || cooldown > 0}>
-              {cooldown > 0 ? `Renvoyer le code (${cooldown} s)` : 'Renvoyer le code'}
+          <div className="actions-row">
+            <button type="button" className="btn-ghost" onClick={() => send()} disabled={busy || cooldown > 0}>
+              {cooldown > 0 ? `Renvoyer (${cooldown} s)` : 'Renvoyer le code'}
             </button>
             <button
               type="button"
+              className="btn-ghost"
               onClick={() => {
                 setStep('email')
                 setError(null)
               }}
               disabled={busy}
             >
-              Changer d'e-mail
+              Changer d’e-mail
             </button>
-          </p>
+          </div>
         </form>
       )}
     </main>

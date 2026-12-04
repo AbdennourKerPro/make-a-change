@@ -32,8 +32,8 @@ export function ConfirmDialog({
   return (
     <dialog ref={ref} onClose={onCancel} className="confirm-dialog">
       <h2>{title}</h2>
-      {message && <p>{message}</p>}
-      <div className="row">
+      {message && <p className="lead">{message}</p>}
+      <div className="actions-row">
         <button type="button" onClick={onCancel}>
           {cancelLabel}
         </button>

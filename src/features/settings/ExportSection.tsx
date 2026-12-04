@@ -1,3 +1,4 @@
+import { Download } from 'lucide-react'
 import { useState } from 'react'
 import { fetchAllMeals, fetchAllWeighIns, fetchAllWorkouts } from '@/api/export'
 import { CSV_BOM, toCsv } from '@/lib/csv'
@@ -62,18 +63,21 @@ export function ExportSection() {
   }
 
   return (
-    <section>
-      <h2>Exporter mes données</h2>
-      <p>Fichiers CSV (séparateur « ; »), lisibles dans Excel ou Google Sheets.</p>
-      <div className="row">
+    <section className="stack" aria-labelledby="export-title">
+      <h2 id="export-title" className="section-title">
+        Exporter
+      </h2>
+      <p className="lead">Fichiers CSV (séparateur « ; ») pour Excel ou Google Sheets.</p>
+      <div className="actions-row">
         {EXPORTS.map((item) => (
           <button key={item.key} type="button" onClick={() => exportOne(item)} disabled={busy !== null}>
+            <Download size={18} aria-hidden />
             {busy === item.key ? 'Export…' : item.label}
           </button>
         ))}
       </div>
       {error && (
-        <p role="alert" className="error">
+        <p role="alert" className="alert">
           {error}
         </p>
       )}

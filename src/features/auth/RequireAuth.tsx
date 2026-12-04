@@ -10,19 +10,22 @@ export default function RequireAuth({ requireProfile = true }: { requireProfile?
   const { user, loading } = useAuth()
   const profile = useProfile()
 
-  if (loading) return <p>Chargement…</p>
+  if (loading) return <p className="loading">Chargement…</p>
   if (!user) return <Navigate to="/login" replace />
 
-  if (profile.isPending) return <p>Chargement…</p>
+  if (profile.isPending) return <p className="loading">Chargement…</p>
   if (profile.isError) {
     return (
-      <div role="alert">
-        <p>Impossible de charger ton profil. La base de données se réveille peut-être, réessaie.</p>
-        <p className="error">Détail : {profile.error.message}</p>
-        <button type="button" onClick={() => profile.refetch()}>
+      <main className="auth" role="alert">
+        <div className="stack">
+          <h1>Profil indisponible</h1>
+          <p className="lead">La base de données se réveille peut-être. Réessaie dans quelques secondes.</p>
+          <p className="error">Détail : {profile.error.message}</p>
+        </div>
+        <button type="button" className="btn-primary btn-block" onClick={() => profile.refetch()}>
           Réessayer
         </button>
-      </div>
+      </main>
     )
   }
 

@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { Check, Trash } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { useForm, useWatch, type DefaultValues, type Resolver } from 'react-hook-form'
 import { useSearchParams } from 'react-router'
@@ -11,6 +12,7 @@ import { Field } from '@/components/Field'
 import { NumberInput } from '@/components/NumberInput'
 import { recentTrend, weightDeltas } from '@/lib/calc/trend'
 import { formatFr, isValidISODate, today } from '@/lib/dates'
+import { formatKg, formatKgDelta } from '@/lib/format'
 import { useToday } from '@/lib/useToday'
 import type { WeighIn } from '@/types/database'
 import { WeightChart } from '@/components/WeightChart'
@@ -34,10 +36,10 @@ export default function WeightPage() {
     return d && isValidISODate(d) ? d : today()
   })
 
-  if (weighIns.isPending) return <p>Chargement…</p>
+  if (weighIns.isPending) return <p className="loading">Chargement…</p>
   if (weighIns.isError) {
     return (
-      <p role="alert" className="error">
+      <p role="alert" className="alert">
         Impossible de charger les pesées : {weighIns.error.message}
       </p>
     )
@@ -53,15 +55,25 @@ export default function WeightPage() {
       <h1>Poids</h1>
       <WeightForm key={initialDate} initialDate={initialDate} existingDates={new Set(byDate.keys())} />
 
-      <h2>30 derniers jours</h2>
-      <WeightChart data={recentTrend(points, 30, todayDate)} goalKg={profile.data?.goal_weight_kg} />
+      <section className="plate" aria-labelledby="trend-title">
+        <h2 id="trend-title" className="section-title">
+          30 derniers jours
+        </h2>
+        <div className="chart">
+          <WeightChart data={recentTrend(points, 30, todayDate)} goalKg={profile.data?.goal_weight_kg} />
+        </div>
+      </section>
 
-      <h2>Historique</h2>
-      {history.length === 0 ? (
-        <EmptyState title="Aucune pesée" description="Saisis ton poids ci-dessus pour démarrer ta courbe." />
-      ) : (
-        <WeightHistory rows={history} byDate={byDate} />
-      )}
+      <section className="stack" aria-labelledby="history-title">
+        <h2 id="history-title" className="section-title">
+          Historique
+        </h2>
+        {history.length === 0 ? (
+          <EmptyState title="Aucune pesée" description="Monte sur la balance, note le chiffre ci-dessus." />
+        ) : (
+          <WeightHistory rows={history} byDate={byDate} />
+        )}
+      </section>
     </>
   )
 }
@@ -99,28 +111,36 @@ function WeightForm({ initialDate, existingDates }: { initialDate: string; exist
   }
 
   return (
-    <form onSubmit={(e: FormEvent<HTMLFormElement>) => void handleSubmit(submit)(e)} noValidate>
-      <Field
-        label="Date"
-        error={errors.entry_date?.message}
-        hint={willReplace ? 'Une pesée existe déjà ce jour-là : elle sera remplacée.' : undefined}
-      >
-        <input type="date" {...register('entry_date')} />
-      </Field>
-      <Field label="Poids (kg)" error={errors.weight_kg?.message}>
-        <NumberInput {...register('weight_kg', { valueAsNumber: true })} />
-      </Field>
-      <Field label="Note (facultatif)" error={errors.note?.message}>
-        <input type="text" autoComplete="off" {...register('note')} />
-      </Field>
+    <form className="form plate" onSubmit={(e: FormEvent<HTMLFormElement>) => void handleSubmit(submit)(e)} noValidate>
+      <div className="field-input-big">
+        <Field label="Poids (kg)" error={errors.weight_kg?.message}>
+          <NumberInput {...register('weight_kg', { valueAsNumber: true })} />
+        </Field>
+      </div>
+      <div className="field-grid">
+        <Field
+          label="Date"
+          error={errors.entry_date?.message}
+          hint={willReplace ? 'Déjà une pesée ce jour-là : elle sera remplacée.' : undefined}
+        >
+          <input type="date" {...register('entry_date')} />
+        </Field>
+        <Field label="Note" error={errors.note?.message}>
+          <input type="text" autoComplete="off" {...register('note')} />
+        </Field>
+      </div>
       {error && (
-        <p role="alert" className="error">
+        <p role="alert" className="alert">
           {error}
         </p>
       )}
-      {saved && <p role="status">Enregistré ✓</p>}
-      <button type="submit" disabled={isSubmitting}>
-        {isSubmitting ? 'Enregistrement…' : willReplace ? 'Remplacer la pesée' : 'Enregistrer'}
+      {saved && (
+        <p role="status" className="status">
+          <Check size={18} aria-hidden /> Pesée enregistrée.
+        </p>
+      )}
+      <button type="submit" className="btn-primary btn-block" disabled={isSubmitting}>
+        {isSubmitting ? 'Enregistrement…' : willReplace ? 'Remplacer la pesée' : 'Enregistrer la pesée'}
       </button>
     </form>
   )
@@ -151,23 +171,27 @@ function WeightHistory({
 
   return (
     <>
-      <ul>
+      <ul className="rows">
         {rows.map((r) => {
           const row = byDate.get(r.date)
           return (
-            <li key={r.date}>
-              {formatFr(r.date, 'EEE d MMM yyyy')} · <strong>{r.value} kg</strong>
+            <li key={r.date} className="row-item">
+              <span className="row-main">
+                <span className="row-title">{formatFr(r.date, 'EEE d MMM yyyy')}</span>
+                {row?.note && <span className="row-sub">{row.note}</span>}
+              </span>
               {r.delta !== null && r.delta !== 0 && (
-                <span>
-                  {' '}
-                  ({r.delta > 0 ? '+' : '−'}
-                  {Math.abs(r.delta)} kg)
-                </span>
+                <span className={`row-sub ${r.delta < 0 ? 'delta-down' : 'delta-up'}`}>{formatKgDelta(r.delta)}</span>
               )}
-              {row?.note && <em> — {row.note}</em>}{' '}
+              <span className="row-value">{formatKg(r.value)} kg</span>
               {row && (
-                <button type="button" className="danger" onClick={() => setToDelete(row)}>
-                  Supprimer
+                <button
+                  type="button"
+                  className="btn-ghost btn-icon"
+                  aria-label={`Supprimer la pesée du ${formatFr(r.date, 'd MMMM')}`}
+                  onClick={() => setToDelete(row)}
+                >
+                  <Trash size={18} aria-hidden />
                 </button>
               )}
             </li>
@@ -175,7 +199,7 @@ function WeightHistory({
         })}
       </ul>
       {error && (
-        <p role="alert" className="error">
+        <p role="alert" className="alert">
           {error}
         </p>
       )}
@@ -183,7 +207,9 @@ function WeightHistory({
         open={toDelete !== null}
         title="Supprimer cette pesée ?"
         message={
-          toDelete ? `Pesée du ${formatFr(toDelete.entry_date, 'd MMMM yyyy')} (${toDelete.weight_kg} kg).` : undefined
+          toDelete
+            ? `Pesée du ${formatFr(toDelete.entry_date, 'd MMMM yyyy')} (${formatKg(toDelete.weight_kg)} kg).`
+            : undefined
         }
         confirmLabel="Supprimer"
         onConfirm={confirmDelete}

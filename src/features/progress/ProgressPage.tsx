@@ -11,12 +11,11 @@ import { fillDailySeries } from '@/lib/calc/series'
 import { recentTrend } from '@/lib/calc/trend'
 import { weeklySummary, type WeekStats } from '@/lib/calc/weekly'
 import { addDaysISO, formatFr, startOfWeekISO } from '@/lib/dates'
+import { formatInt, formatKg, formatKgDelta } from '@/lib/format'
 import { useToday } from '@/lib/useToday'
 
 const PERIODS = [30, 90, 365] as const
 type Period = (typeof PERIODS)[number]
-
-const signed = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n)}`
 
 export default function ProgressPage() {
   const todayDate = useToday()
@@ -34,7 +33,7 @@ export default function ProgressPage() {
   const failed = [profile, weighIns, summary, weekWorkouts, activeDates, workoutsCount].find((q) => q.isError)
   if (failed) {
     return (
-      <p role="alert" className="error">
+      <p role="alert" className="alert">
         Impossible de charger tes données : {failed.error?.message}
       </p>
     )
@@ -47,7 +46,7 @@ export default function ProgressPage() {
     activeDates.data === undefined ||
     workoutsCount.data === undefined
   ) {
-    return <p>Chargement…</p>
+    return <p className="loading">Chargement…</p>
   }
 
   const { start_weight_kg: startKg, goal_weight_kg: goalKg, daily_calorie_target: target } = profile.data
@@ -72,9 +71,11 @@ export default function ProgressPage() {
 
   return (
     <>
-      <h1>Progression</h1>
+      <div className="page-head">
+        <h1>Progrès</h1>
+      </div>
 
-      <div className="row" role="group" aria-label="Période">
+      <div className="segmented" role="group" aria-label="Période des graphiques">
         {PERIODS.map((p) => (
           <button key={p} type="button" aria-pressed={period === p} onClick={() => setPeriod(p)}>
             {p} jours
@@ -82,79 +83,110 @@ export default function ProgressPage() {
         ))}
       </div>
 
-      <section>
-        <h2>Objectif</h2>
-        {progress && latest ? (
+      <section className="plate" aria-labelledby="goal-title">
+        <h2 id="goal-title" className="section-title">
+          Objectif
+        </h2>
+        {progress && latest && goalKg !== null && startKg !== null ? (
           <>
-            <progress max={100} value={progress.percent} aria-label="Avancement vers l'objectif" />
-            <p>
+            <dl className="figures">
+              <div>
+                <dt>Départ</dt>
+                <dd>{formatKg(startKg)} kg</dd>
+              </div>
+              <div>
+                <dt>Actuel</dt>
+                <dd>{formatKg(latest.weight_kg)} kg</dd>
+              </div>
+              <div>
+                <dt>Objectif</dt>
+                <dd>{formatKg(goalKg)} kg</dd>
+              </div>
+            </dl>
+            <progress
+              className="meter"
+              max={100}
+              value={progress.percent}
+              aria-label={`${progress.percent} % du chemin vers l'objectif`}
+            />
+            <p className="lead">
               {progress.direction === 'maintain'
-                ? `Maintien à ${goalKg} kg`
-                : `${progress.percent} % du chemin de ${startKg} kg vers ${goalKg} kg`}{' '}
-              · Poids actuel : {latest.weight_kg} kg
-              {progress.remainingKg > 0 && ` · Reste ${progress.remainingKg} kg`}
+                ? `Maintien à ${formatKg(goalKg)} kg.`
+                : progress.remainingKg === 0
+                  ? 'Objectif atteint. Fixe le suivant dans les réglages.'
+                  : `${formatInt(progress.percent)} % du chemin. Encore ${formatKg(progress.remainingKg)} kg.`}
             </p>
           </>
         ) : (
-          <p>Ajoute une pesée pour suivre ta progression vers l'objectif.</p>
+          <p className="lead">Une pesée suffit pour suivre l’objectif.</p>
         )}
       </section>
 
-      <section>
-        <h2>Poids</h2>
-        <WeightChart data={recentTrend(points, period, todayDate)} goalKg={goalKg} />
+      <section className="plate" aria-labelledby="weight-title">
+        <h2 id="weight-title" className="section-title">
+          Poids · moyenne 7 jours
+        </h2>
+        <div className="chart">
+          <WeightChart data={recentTrend(points, period, todayDate)} goalKg={goalKg} />
+        </div>
       </section>
 
-      <section>
-        <h2>Calories</h2>
-        <CalorieChart data={fillDailySeries(summary.data, from, todayDate)} targetKcal={target} />
+      <section className="plate" aria-labelledby="kcal-title">
+        <h2 id="kcal-title" className="section-title">
+          Calories par jour
+        </h2>
+        <div className="chart">
+          <CalorieChart data={fillDailySeries(summary.data, from, todayDate)} targetKcal={target} />
+        </div>
       </section>
 
-      <section>
-        <h2>Cette semaine</h2>
-        <table>
+      <section className="plate" aria-labelledby="week-title">
+        <h2 id="week-title" className="section-title">
+          Semaine
+        </h2>
+        <table className="table">
           <thead>
             <tr>
-              <th scope="col"></th>
-              <th scope="col">Cette semaine</th>
-              <th scope="col">Semaine précédente</th>
+              <th scope="col">
+                <span className="sr-only">Mesure</span>
+              </th>
+              <th scope="col">Depuis lun. {formatFr(weeks.current.start, 'd')}</th>
+              <th scope="col">Sem. préc.</th>
             </tr>
           </thead>
           <tbody>
             <WeekRow
-              label="Calories mangées par jour"
+              label="Calories / jour"
               a={weeks.current}
               b={weeks.previous}
-              pick={(w) => (w.avgKcalIn === null ? '—' : `${w.avgKcalIn} kcal`)}
+              pick={(w) => (w.avgKcalIn === null ? '—' : formatInt(w.avgKcalIn))}
             />
             <WeekRow label="Séances" a={weeks.current} b={weeks.previous} pick={(w) => String(w.workoutsCount)} />
+            <WeekRow label="Minutes de sport" a={weeks.current} b={weeks.previous} pick={(w) => String(w.workoutMin)} />
             <WeekRow
-              label="Minutes de sport"
+              label="Tendance poids"
               a={weeks.current}
               b={weeks.previous}
-              pick={(w) => `${w.workoutMin} min`}
-            />
-            <WeekRow
-              label="Tendance du poids"
-              a={weeks.current}
-              b={weeks.previous}
-              pick={(w) => (w.weightTrendChange === null ? '—' : `${signed(w.weightTrendChange)} kg`)}
+              pick={(w) => (w.weightTrendChange === null ? '—' : `${formatKgDelta(w.weightTrendChange)} kg`)}
             />
           </tbody>
         </table>
-        <p>
-          Du {formatFr(weeks.current.start, 'd MMM')} à aujourd'hui, contre {formatFr(weeks.previous.start, 'd MMM')} –{' '}
-          {formatFr(weeks.previous.end, 'd MMM')}.
-        </p>
       </section>
 
-      <section>
-        <h2>Jalons</h2>
-        <ul>
+      <section className="stack" aria-labelledby="milestones-title">
+        <h2 id="milestones-title" className="section-title">
+          Jalons
+        </h2>
+        <ul className="milestones">
           {milestones.map((m) => (
-            <li key={m.id} style={m.achieved ? undefined : { color: 'var(--color-muted)' }}>
-              {m.achieved ? '✓' : '○'} {m.label}
-              {m.achievedOn && ` — ${formatFr(m.achievedOn, 'd MMM yyyy')}`}
+            <li key={m.id} className="milestone" data-achieved={m.achieved}>
+              <span className="lamp" aria-hidden="true" />
+              <span className="milestone-label">
+                {m.label}
+                <span className="milestone-date">
+                  {m.achievedOn ? formatFr(m.achievedOn, 'd MMM yyyy') : m.achieved ? 'Validé' : 'À aller chercher'}
+                </span>
+              </span>
             </li>
           ))}
         </ul>

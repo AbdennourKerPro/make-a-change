@@ -1,6 +1,8 @@
+import { Star, Trash } from 'lucide-react'
 import { useState } from 'react'
 import { useDeleteTemplate, useMealTemplates } from '@/api/mealTemplates'
 import { ConfirmDialog } from '@/components/ConfirmDialog'
+import { formatInt } from '@/lib/format'
 import type { MealTemplate } from '@/types/database'
 
 export function FavoritesSection() {
@@ -22,31 +24,42 @@ export function FavoritesSection() {
   }
 
   return (
-    <section>
-      <h2>Favoris</h2>
-      {templates.isPending && <p>Chargement…</p>}
+    <section className="stack" aria-labelledby="favourites-title">
+      <h2 id="favourites-title" className="section-title">
+        Favoris
+      </h2>
+      {templates.isPending && <p className="loading">Chargement…</p>}
       {templates.isError && (
-        <p role="alert" className="error">
+        <p role="alert" className="alert">
           Impossible de charger les favoris : {templates.error.message}
         </p>
       )}
       {templates.data && templates.data.length === 0 && (
-        <p>Aucun favori pour l'instant. Coche « Enregistrer comme favori » en ajoutant un repas.</p>
+        <p className="lead">Aucun favori. Coche « Enregistrer comme favori » en notant un repas récurrent.</p>
       )}
       {templates.data && templates.data.length > 0 && (
-        <ul>
+        <ul className="rows">
           {templates.data.map((t) => (
-            <li key={t.id}>
-              {t.name} · {t.calories} kcal{' '}
-              <button type="button" className="danger" onClick={() => setToDelete(t)}>
-                Supprimer
+            <li key={t.id} className="row-item">
+              <Star size={18} aria-hidden className="row-icon" />
+              <span className="row-main">
+                <span className="row-title">{t.name}</span>
+              </span>
+              <span className="row-value">{formatInt(t.calories)} kcal</span>
+              <button
+                type="button"
+                className="btn-ghost btn-icon"
+                aria-label={`Supprimer le favori ${t.name}`}
+                onClick={() => setToDelete(t)}
+              >
+                <Trash size={18} aria-hidden />
               </button>
             </li>
           ))}
         </ul>
       )}
       {error && (
-        <p role="alert" className="error">
+        <p role="alert" className="alert">
           {error}
         </p>
       )}

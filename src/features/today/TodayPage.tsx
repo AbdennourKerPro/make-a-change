@@ -1,18 +1,24 @@
+import { ChevronRight, Dumbbell, Flame, Scale, UtensilsCrossed } from 'lucide-react'
 import { Link } from 'react-router'
 import { useActiveDates, useDailySummary } from '@/api/summary'
 import { useMealsByDate } from '@/api/meals'
 import { useProfile } from '@/api/profile'
 import { useWeighIns } from '@/api/weighIns'
 import { useWorkoutsByDate, useWorkoutsCount } from '@/api/workouts'
+import { RefereeLights } from '@/components/RefereeLights'
 import { calorieBudget, dailyBalance, withinTarget } from '@/lib/calc/balance'
+import { ACTIVITIES } from '@/lib/calc/met'
 import { computeMilestones, recentMilestone } from '@/lib/calc/milestones'
 import { goalProgress } from '@/lib/calc/progress'
 import { bestStreak, currentStreak } from '@/lib/calc/streak'
-import { ACTIVITIES } from '@/lib/calc/met'
-import { addDaysISO, formatFr } from '@/lib/dates'
-import { dailyMessage } from '@/lib/motivation'
+import { dayVerdict } from '@/lib/calc/verdict'
+import { addDaysISO } from '@/lib/dates'
+import { formatInt, formatKg } from '@/lib/format'
+import { dailyMessage, verdictLine } from '@/lib/motivation'
 import { useToday } from '@/lib/useToday'
 import { MEAL_TYPE_LABELS } from '@/features/meals/mealTypes'
+
+const ICON = { size: 20, strokeWidth: 1.75, 'aria-hidden': true } as const
 
 export default function TodayPage() {
   const todayDate = useToday()
@@ -28,7 +34,7 @@ export default function TodayPage() {
   const failed = [profile, summary, meals, workouts, weighIns, activeDates, workoutsCount].find((q) => q.isError)
   if (failed) {
     return (
-      <p role="alert" className="error">
+      <p role="alert" className="alert">
         Impossible de charger tes données : {failed.error?.message}
       </p>
     )
@@ -42,7 +48,7 @@ export default function TodayPage() {
     activeDates.data === undefined ||
     workoutsCount.data === undefined
   ) {
-    return <p>Chargement…</p>
+    return <p className="loading">Chargement…</p>
   }
 
   const target = profile.data.daily_calorie_target
@@ -52,6 +58,7 @@ export default function TodayPage() {
   const kcalOut = todayRow?.kcal_out ?? 0
   const balance = dailyBalance(kcalIn, kcalOut, target)
   const budget = calorieBudget(kcalOut, target)
+  const over = balance.remaining !== null && balance.remaining < 0
 
   const weighPoints = weighIns.data.map((w) => ({ date: w.entry_date, value: w.weight_kg }))
   const todayWeight = weighIns.data.find((w) => w.entry_date === todayDate)
@@ -61,6 +68,13 @@ export default function TodayPage() {
   const progress =
     startKg !== null && goalKg !== null && latestWeight ? goalProgress(startKg, latestWeight.weight_kg, goalKg) : null
 
+  const verdict = dayVerdict({
+    kcalIn,
+    kcalOut,
+    target,
+    workouts: workouts.data.length,
+    weighedIn: todayWeight !== undefined,
+  })
   const streak = currentStreak(activeDates.data, todayDate)
   const best = bestStreak(activeDates.data)
   const milestones = computeMilestones({
@@ -83,86 +97,155 @@ export default function TodayPage() {
 
   return (
     <>
-      <h1>Aujourd'hui</h1>
-      <p>{formatFr(todayDate, 'EEEE d MMMM')}</p>
-      <p role="status">{message}</p>
+      <h1 className="sr-only">Aujourd'hui</h1>
 
-      <section>
-        <h2>Calories</h2>
-        <ul>
-          <li>Mangées : {kcalIn} kcal</li>
-          <li>Dépensées : {kcalOut} kcal</li>
-          {balance.remaining !== null && (
-            <li>
-              {balance.remaining >= 0
-                ? `Restantes : ${balance.remaining} kcal`
-                : `Dépassement : ${Math.abs(balance.remaining)} kcal`}
-            </li>
-          )}
-        </ul>
-        {budget !== null && (
-          <progress max={budget} value={Math.min(kcalIn, budget)} aria-label="Calories mangées sur le budget du jour" />
-        )}
-      </section>
-
-      <section>
-        <h2>Poids</h2>
-        {todayWeight ? (
-          <p>Poids du jour : {todayWeight.weight_kg} kg</p>
+      <section className="plate board" aria-label="Calories du jour">
+        {balance.remaining !== null ? (
+          <p className="board-figure">
+            <span className="board-number">{formatInt(Math.abs(balance.remaining))}</span>
+            <span className="board-unit">{over ? 'kcal de trop' : 'kcal restantes'}</span>
+          </p>
         ) : (
-          <p>
-            Pas de pesée aujourd'hui. <Link to={`/weight?date=${todayDate}`}>Me peser</Link>
+          <p className="board-figure">
+            <span className="board-number">{formatInt(kcalIn)}</span>
+            <span className="board-unit">kcal mangées</span>
           </p>
         )}
-        {progress && latestWeight && (
-          <p>
-            {progress.direction === 'maintain'
-              ? `Objectif : maintenir ${goalKg} kg (écart actuel : ${progress.remainingKg} kg).`
-              : progress.remainingKg === 0
-                ? `Objectif atteint (${goalKg} kg) !`
-                : `Il te reste ${progress.remainingKg} kg pour atteindre ${goalKg} kg (${progress.percent} % du chemin).`}
-          </p>
-        )}
-      </section>
 
-      <section>
-        <h2>Régularité</h2>
-        <p>
-          Série en cours : {streak} jour{streak > 1 ? 's' : ''} · Meilleure série : {best} jour{best > 1 ? 's' : ''}
+        <dl className="figures">
+          <div>
+            <dt>Mangées</dt>
+            <dd>{formatInt(kcalIn)}</dd>
+          </div>
+          <div>
+            <dt>Dépensées</dt>
+            <dd>{formatInt(kcalOut)}</dd>
+          </div>
+          <div>
+            <dt>Cible</dt>
+            <dd>{target !== null ? formatInt(target) : '—'}</dd>
+          </div>
+        </dl>
+
+        {budget !== null && (
+          <progress
+            className="meter"
+            data-over={over}
+            max={budget}
+            value={Math.min(kcalIn, budget)}
+            aria-label={`${formatInt(kcalIn)} kcal mangées sur un budget de ${formatInt(budget)}`}
+          />
+        )}
+
+        <RefereeLights
+          verdict={verdict}
+          links={{
+            kcal: `/meals/new?date=${todayDate}`,
+            workout: `/workouts/new?date=${todayDate}`,
+            weight: `/weight?date=${todayDate}`,
+          }}
+        />
+        <p className="verdict" role="status">
+          {verdictLine(verdict)}
         </p>
       </section>
 
-      <section>
-        <h2>Ajouter</h2>
-        <div className="row">
-          <Link to={`/meals/new?date=${todayDate}`}>+ Repas</Link>
-          <Link to={`/workouts/new?date=${todayDate}`}>+ Séance</Link>
-          <Link to={`/weight?date=${todayDate}`}>+ Poids</Link>
+      <div className="stack">
+        <p className="streak-line">
+          <strong>{streak} j</strong>
+          <span>de série · record {best} j</span>
+        </p>
+        <p className="coach">{message}</p>
+      </div>
+
+      <section className="plate" aria-labelledby="weight-title">
+        <div className="plate-head">
+          <h2 id="weight-title" className="section-title">
+            Poids
+          </h2>
+          <Link to={`/weight?date=${todayDate}`}>{todayWeight ? 'Modifier' : 'Me peser'}</Link>
         </div>
+        {latestWeight ? (
+          <p>
+            <span className="figure-big">{formatKg(latestWeight.weight_kg)}</span>
+            <span className="figure-unit">kg</span>
+            {!todayWeight && <span className="row-sub"> · dernière pesée</span>}
+          </p>
+        ) : (
+          <p className="lead">Pas encore de pesée.</p>
+        )}
+        {progress && goalKg !== null && (
+          <>
+            <progress
+              className="meter"
+              max={100}
+              value={progress.percent}
+              aria-label={`${progress.percent} % du chemin vers l'objectif`}
+            />
+            <p className="lead">
+              {progress.direction === 'maintain'
+                ? `Objectif : tenir ${formatKg(goalKg)} kg.`
+                : progress.remainingKg === 0
+                  ? `Objectif de ${formatKg(goalKg)} kg atteint.`
+                  : `Encore ${formatKg(progress.remainingKg)} kg jusqu'à ${formatKg(goalKg)} kg · ${formatInt(progress.percent)} % du chemin.`}
+            </p>
+          </>
+        )}
       </section>
 
-      <section>
-        <h2>Saisies du jour</h2>
-        {!hasEntries && <p>Rien de noté pour l'instant.</p>}
-        <ul>
-          {meals.data.map((m) => (
-            <li key={m.id}>
-              <Link to={`/meals/${m.id}`}>
-                {MEAL_TYPE_LABELS[m.meal_type]} · {m.name}
-              </Link>{' '}
-              — {m.calories} kcal
-            </li>
-          ))}
-          {workouts.data.map((w) => (
-            <li key={w.id}>
-              <Link to={`/workouts/${w.id}`}>
-                {ACTIVITIES[w.activity]?.label ?? w.activity} · {w.duration_min} min
-              </Link>{' '}
-              — {w.calories_burned} kcal dépensées
-            </li>
-          ))}
-          {todayWeight && <li>Pesée · {todayWeight.weight_kg} kg</li>}
-        </ul>
+      <section aria-labelledby="entries-title" className="stack">
+        <div className="plate-head">
+          <h2 id="entries-title" className="section-title">
+            Saisies du jour
+          </h2>
+          <Link to={`/journal/${todayDate}`}>Journal</Link>
+        </div>
+        {!hasEntries ? (
+          <p className="lead">Rien de noté. Touche une lumière éteinte ou le bouton + pour commencer.</p>
+        ) : (
+          <ul className="rows">
+            {meals.data.map((m) => (
+              <li key={m.id}>
+                <Link to={`/meals/${m.id}`} className="row-link">
+                  <UtensilsCrossed {...ICON} className="row-icon" />
+                  <span className="row-main">
+                    <span className="row-title">{m.name}</span>
+                    <span className="row-sub">{MEAL_TYPE_LABELS[m.meal_type]}</span>
+                  </span>
+                  <span className="row-value">{formatInt(m.calories)} kcal</span>
+                  <ChevronRight {...ICON} className="row-chevron" />
+                </Link>
+              </li>
+            ))}
+            {workouts.data.map((w) => (
+              <li key={w.id}>
+                <Link to={`/workouts/${w.id}`} className="row-link">
+                  <Dumbbell {...ICON} className="row-icon" />
+                  <span className="row-main">
+                    <span className="row-title">{ACTIVITIES[w.activity]?.label ?? w.activity}</span>
+                    <span className="row-sub">{w.duration_min} min</span>
+                  </span>
+                  <span className="row-value">
+                    <Flame size={14} aria-hidden /> {formatInt(w.calories_burned)} kcal
+                  </span>
+                  <ChevronRight {...ICON} className="row-chevron" />
+                </Link>
+              </li>
+            ))}
+            {todayWeight && (
+              <li>
+                <Link to={`/weight?date=${todayDate}`} className="row-link">
+                  <Scale {...ICON} className="row-icon" />
+                  <span className="row-main">
+                    <span className="row-title">Pesée</span>
+                  </span>
+                  <span className="row-value">{formatKg(todayWeight.weight_kg)} kg</span>
+                  <ChevronRight {...ICON} className="row-chevron" />
+                </Link>
+              </li>
+            )}
+          </ul>
+        )}
       </section>
     </>
   )
