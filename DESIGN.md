@@ -159,7 +159,7 @@ components:
 
 Every day is a judged lift. The interface is the competition platform seen from the athlete's side: a graphite brushed-titanium floor, machined plates bolted onto it, an attempt board whose condensed brass numerals carry the one number that matters, and three referee lights that give the day its verdict. The lights are the signature, and they travel: full size on Today, compact on the Journal, single lenses on achieved milestones.
 
-The system is dark, dense and quiet. Surfaces are metal, not glass: every plate carries a fine horizontal brushed grain (stretched SVG turbulence) under one broad diagonal sheen, a 1px machined highlight on its top edge, and a soft drop below. Inputs and the light bar are the opposite gesture, recessed wells cut into the plate. Colour is almost absent; chalk on graphite does the work, brass is reserved and red only ever means a fault. One column, phone first, thumb-reachable actions in a fixed bottom bar.
+The system is dark, dense and quiet. Surfaces are frosted brushed metal: every plate is translucent graphite over a softly lit floor (brass and steel-blue ambient pools), blurred behind with `backdrop-filter` (18px, 28px for the header, bottom bar, menu and dialog), and carries a fine horizontal brushed grain (stretched SVG turbulence) under one broad diagonal sheen, a 1px machined highlight on its top edge, and a soft drop below. Inputs and the light bar are the opposite gesture, recessed wells cut into the plate. Colour is almost absent; chalk on graphite does the work, brass is reserved and red only ever means a fault. One column, phone first, thumb-reachable actions in a fixed bottom bar.
 
 Motion is mechanical and short (220ms, a decisive ease-out), and stops entirely under reduced motion. The one celebratory move is the "good lift": when all three lights turn white they fire once, left to right.
 
@@ -265,7 +265,7 @@ Tactile machined keys that press down 1px.
 
 ### Cards / Containers (Plates)
 - **Corner Style:** 10px.
-- **Background:** brushed plate surface.
+- **Background:** brushed plate surface, translucent, with an 18px backdrop blur (solid graphite fallback when `backdrop-filter` is unsupported).
 - **Shadow Strategy:** Plate shadow (see Elevation & Depth).
 - **Border:** 1px edge.
 - **Internal Padding:** 1rem, 0.75rem between children; a plate head row puts the label heading left and a chalk underlined link right.
@@ -276,7 +276,7 @@ Tactile machined keys that press down 1px.
 - **Error / Disabled:** red border with a red 0.875rem message below. The big numeric field (weight entry) uses Figure type at 4rem tall.
 
 ### Navigation
-- **Bottom bar:** brushed plate surface, 1px edge on top, inset highlight and an upward soft shadow; five columns: four tabs (lucide icon 22px at stroke 1.75 over a 0.6875rem label) and the centred brass + (3.5rem circle, plus icon at stroke 2.25, which rotates 45deg when its menu is open).
+- **Bottom bar:** smoked-glass bar (`surface-bar`, 28px backdrop blur; the sticky header uses the same), 1px edge on top, inset highlight and an upward soft shadow; five columns: four tabs (lucide icon 22px at stroke 1.75 over a 0.6875rem label) and the centred brass + (3.5rem circle, plus icon at stroke 2.25, which rotates 45deg when its menu is open).
 - **States:** inactive tabs muted; hover and current tab chalk; the current tab carries a 1.5rem by 2px lamp-white bar above its icon.
 - **Add menu:** a raised plate (10px) that rises 8px into place above the +, with 3.25rem rows at Title size and muted icons.
 - **Header:** sticky floor-coloured strip, condensed 800 wordmark left, muted semi-condensed date right.
