@@ -5,8 +5,10 @@ import { useMealsByDate } from '@/api/meals'
 import { useProfile } from '@/api/profile'
 import { useWeighIns } from '@/api/weighIns'
 import { useWorkoutsByDate, useWorkoutsCount } from '@/api/workouts'
+import { Gauge } from '@/components/Gauge'
 import { RefereeLights } from '@/components/RefereeLights'
-import { calorieBudget, dailyBalance, withinTarget } from '@/lib/calc/balance'
+import { calorieBudget, withinTarget } from '@/lib/calc/balance'
+import { macroTargets, macrosEaten } from '@/lib/calc/macros'
 import { ACTIVITIES } from '@/lib/calc/met'
 import { computeMilestones, recentMilestone } from '@/lib/calc/milestones'
 import { goalProgress } from '@/lib/calc/progress'
@@ -56,9 +58,7 @@ export default function TodayPage() {
   const yesterdayRow = summary.data.find((r) => r.entry_date === yesterday)
   const kcalIn = todayRow?.kcal_in ?? 0
   const kcalOut = todayRow?.kcal_out ?? 0
-  const balance = dailyBalance(kcalIn, kcalOut, target)
   const budget = calorieBudget(kcalOut, target)
-  const over = balance.remaining !== null && balance.remaining < 0
 
   const weighPoints = weighIns.data.map((w) => ({ date: w.entry_date, value: w.weight_kg }))
   const todayWeight = weighIns.data.find((w) => w.entry_date === todayDate)
@@ -67,6 +67,10 @@ export default function TodayPage() {
   const goalKg = profile.data.goal_weight_kg
   const progress =
     startKg !== null && goalKg !== null && latestWeight ? goalProgress(startKg, latestWeight.weight_kg, goalKg) : null
+  const macroGoal = macroTargets(target, latestWeight?.weight_kg ?? startKg)
+  const macros = macrosEaten(meals.data)
+  const macrosMissing =
+    meals.data.length > 0 && meals.data.every((m) => m.protein_g === null && m.carbs_g === null && m.fat_g === null)
 
   const verdict = dayVerdict({
     kcalIn,
@@ -100,16 +104,17 @@ export default function TodayPage() {
       <h1 className="sr-only">Aujourd'hui</h1>
 
       <section className="plate board" aria-label="Calories du jour">
-        {balance.remaining !== null ? (
-          <p className="board-figure">
-            <span className="board-number">{formatInt(Math.abs(balance.remaining))}</span>
-            <span className="board-unit">{over ? 'kcal de trop' : 'kcal restantes'}</span>
-          </p>
-        ) : (
-          <p className="board-figure">
-            <span className="board-number">{formatInt(kcalIn)}</span>
-            <span className="board-unit">kcal mangées</span>
-          </p>
+        <Gauge value={kcalIn} total={budget} label="Calories" unit="kcal" size="lg" />
+
+        {macroGoal && (
+          <div className="gauges" aria-label="Macronutriments du jour">
+            <Gauge value={macros.protein} total={macroGoal.protein} label="Protéines" unit="g" />
+            <Gauge value={macros.carbs} total={macroGoal.carbs} label="Glucides" unit="g" />
+            <Gauge value={macros.fat} total={macroGoal.fat} label="Lipides" unit="g" />
+          </div>
+        )}
+        {macroGoal && macrosMissing && (
+          <p className="field-hint">Ajoute protéines, glucides et lipides à tes repas pour faire tourner ces jauges.</p>
         )}
 
         <dl className="figures">
@@ -126,16 +131,6 @@ export default function TodayPage() {
             <dd>{target !== null ? formatInt(target) : '—'}</dd>
           </div>
         </dl>
-
-        {budget !== null && (
-          <progress
-            className="meter"
-            data-over={over}
-            max={budget}
-            value={Math.min(kcalIn, budget)}
-            aria-label={`${formatInt(kcalIn)} kcal mangées sur un budget de ${formatInt(budget)}`}
-          />
-        )}
 
         <RefereeLights
           verdict={verdict}

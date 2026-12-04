@@ -1,30 +1,30 @@
 ---
 name: Make a Change (MaC)
-description: A private daily tracking notebook built like a weightlifting competition platform, graphite plates, brass board numerals, referee lights.
+description: A private daily tracking notebook in clear amber glass, stopwatch dials that count down the day's calories and macros, yellow light on warm black, referee lights.
 colors:
-  bg: "#0d0f12"
-  well: "#090a0c"
-  plate: "#16191e"
-  plate-raised: "#1d2128"
-  edge: "#2b3139"
-  edge-strong: "#3a414b"
-  fg: "#e8e6e1"
-  muted: "#a1a7b0"
-  faint: "#6f7680"
-  brass: "#c9a35f"
-  brass-bright: "#dcb978"
-  brass-deep: "#8f7036"
-  on-brass: "#17120a"
-  light-on: "#f4f1ea"
-  light-off: "#22272e"
-  danger: "#e5484d"
-  series-in: "#cfcac0"
-  series-out: "#7f97ad"
-  series-raw: "#7c838c"
+  bg: "#0e0c07"
+  well: "rgba(0, 0, 0, 0.28)"
+  plate: "rgba(255, 232, 160, 0.06)"
+  plate-raised: "rgba(40, 34, 18, 0.92)"
+  edge: "rgba(255, 221, 120, 0.14)"
+  edge-strong: "rgba(255, 221, 120, 0.28)"
+  fg: "#fdf8ea"
+  muted: "#c9bfa5"
+  faint: "#857a60"
+  brass: "#ffcc33"
+  brass-bright: "#ffe27a"
+  brass-deep: "#c7940f"
+  on-brass: "#1c1500"
+  light-on: "#fff3c4"
+  light-off: "rgba(255, 232, 160, 0.08)"
+  danger: "#ff5d52"
+  series-in: "#ffcc33"
+  series-out: "#ff9f2e"
+  series-raw: "#a89a76"
 typography:
   display:
     fontFamily: "Archivo Variable, system-ui, sans-serif"
-    fontSize: "clamp(4rem, 22vw, 6rem)"
+    fontSize: "clamp(3.25rem, 16vw, 4.5rem)"
     fontWeight: 700
     lineHeight: 0.9
     letterSpacing: "-0.02em"
@@ -69,9 +69,9 @@ typography:
     letterSpacing: "0.08em"
     fontVariation: "'wdth' 85"
 rounded:
-  sm: "4px"
-  md: "6px"
-  lg: "10px"
+  sm: "6px"
+  md: "10px"
+  lg: "18px"
   full: "50%"
 spacing:
   "1": "0.25rem"
@@ -141,6 +141,14 @@ components:
     height: "4.25rem"
   nav-link-active:
     textColor: "{colors.fg}"
+  gauge:
+    backgroundColor: "{colors.brass}"
+    rounded: "{rounded.full}"
+    size: "min(17rem, 78vw)"
+  gauge-sm:
+    backgroundColor: "{colors.brass}"
+    rounded: "{rounded.full}"
+    size: "7.5rem"
   lamp:
     backgroundColor: "{colors.light-off}"
     rounded: "{rounded.full}"
@@ -155,52 +163,52 @@ components:
 
 ## Overview
 
-**Creative North Star: "Plateau de compétition"**
+**Creative North Star: "Verre ambré"**
 
-Every day is a judged lift. The interface is the competition platform seen from the athlete's side: a graphite brushed-titanium floor, machined plates bolted onto it, an attempt board whose condensed brass numerals carry the one number that matters, and three referee lights that give the day its verdict. The lights are the signature, and they travel: full size on Today, compact on the Journal, single lenses on achieved milestones.
+The day is a countdown. Today opens on a stopwatch: one large dial for calories and three small ones for protein, carbohydrates and fat, each starting full and emptying as meals are logged, until the recommended dose is used up. Everything sits on clear glass panes floating over a warm black floor lit by yellow light. The three referee lights still give the day its verdict, and they travel: full size on Today, compact on the Journal, single lenses on achieved milestones.
 
-The system is dark, dense and quiet. Surfaces are frosted brushed metal: every plate is translucent graphite over a softly lit floor (brass and steel-blue ambient pools), blurred behind with `backdrop-filter` (18px, 28px for the header, bottom bar, menu and dialog), and carries a fine horizontal brushed grain (stretched SVG turbulence) under one broad diagonal sheen, a 1px machined highlight on its top edge, and a soft drop below. Inputs and the light bar are the opposite gesture, recessed wells cut into the plate. Colour is almost absent; chalk on graphite does the work, brass is reserved and red only ever means a fault. One column, phone first, thumb-reachable actions in a fixed bottom bar.
+The system is dark, warm and see-through. Panes carry no texture: a thin warm film (white-yellow at 9% fading to 3%), a 1px glint along the top edge, a 20px backdrop blur (30px for the header, bottom bar, menu and dialog) and a soft, far shadow. The floor behind them is lit by four radial pools in sun yellow, amber and pale lemon, so the glass always has light to bend. Inputs and the light bar are darker glass. Yellow carries figures, dials and the primary action; red only ever means a fault. One column, phone first, thumb-reachable actions in a fixed bottom bar.
 
-Motion is mechanical and short (220ms, a decisive ease-out), and stops entirely under reduced motion. The one celebratory move is the "good lift": when all three lights turn white they fire once, left to right.
+Motion is short (220ms, a decisive ease-out); dial arcs glide over 700ms. Everything stops under reduced motion. The one celebratory move is the "good lift": when all three lights are lit they fire once, left to right.
 
 **Key Characteristics:**
-- Graphite brushed-titanium plates with a machined top highlight; recessed wells for inputs and the light bar.
-- Brass appears only on board numerals and the primary action (the brass + and the form submit button).
+- Clear glass panes with a warm film, a top-edge glint and backdrop blur; no metal, no grain.
+- Stopwatch gauges that count down calories and macros.
+- Shades of yellow, from pale lemon to amber, on warm black, with warm white text.
 - Archivo variable on its width axis: condensed (72%) for numerals, semi-condensed (85%) for labels and headings, normal width for body.
 - Tabular figures everywhere.
-- Referee lights (white valid, red over budget, unlit pending) as the recurring verdict device.
-- Chalk meters, chalk links, chalk active-tab indicator; no coloured accent fills.
+- Referee lights (yellow-white valid, red over budget, unlit pending) as the recurring verdict device.
 
 ## Colors
 
-A near-monochrome graphite and chalk palette with one warm metal (brass) and one alarm (red), each with a single job.
+Warm black, warm white and a family of yellows, plus one alarm (red).
 
 ### Primary
-- **Board Brass** (`brass`): Today's attempt-board numerals (remaining kcal) and, as the brushed brass surface gradient (`brass-bright` to `brass` to a darker brass), the primary action fill. Its pressed edge is **Deep Brass** (`brass-deep`), used as the border of every brass control; text on brass is **Brass Shadow** (`on-brass`), a near-black warm brown.
+- **Sun Yellow** (`brass`): the dial arcs, the large calorie figure, meter fills, the focus ring and, as a vertical gradient from **Pale Lemon** (`brass-bright`) to sun yellow to a deeper gold, the primary action fill. **Amber** (`brass-deep`) borders yellow controls and rims the dial tip; text on yellow is **Yellow Shadow** (`on-brass`), a near-black brown.
 
 ### Secondary
-- **Lamp White** (`light-on`): the lit referee lamp, the active tab indicator bar, the focus ring, the checkbox accent and the loading pulse. It is the "valid" colour of the system.
-- **Fault Red** (`danger`): an over-budget lamp, the over-budget meter fill, form errors, the destructive button and the alert box (with a 14% red wash behind it). Nothing decorative is ever red.
+- **Lamp Light** (`light-on`): a pale yellow-white; the lit referee lamp (as a gradient into sun yellow), the dial tip, the active tab indicator.
+- **Fault Red** (`danger`): an over-budget lamp or dial figure, the over-budget meter fill, form errors, the destructive button and the alert box (with a 14% red wash behind it). Nothing decorative is ever red.
 
 ### Neutral
-- **Graphite Floor** (`bg`): the page ground, lit from above by a faint radial glow.
-- **Machined Well** (`well`): recessed fields: inputs, the light bar, the segmented control track.
-- **Titanium Plate** (`plate`) and **Raised Plate** (`plate-raised`): the two plate tones; in practice each is painted as a vertical gradient under the brushed grain (plate `#1c2027` to `#15181d`, raised `#252a32` to `#1b1f25`).
-- **Edge** (`edge`) and **Strong Edge** (`edge-strong`): 1px plate borders, row dividers, table rules, chart grid; strong edge on raised controls, dialogs, menus and hovered inputs.
-- **Chalk** (`fg`): all primary text, links, meter fill (as a chalk gradient to `#b9b4aa`), the weight trend line.
-- **Steel Muted** (`muted`): secondary text, labels, units, inactive tabs (7.6:1 on the floor, 6.4:1 on a plate).
-- **Faint Steel** (`faint`): non-text marks only: chevrons, link underlines, lamp bezel ring, goal reference lines, unachieved milestones.
+- **Warm Black** (`bg`): the page ground, lit by the yellow pools.
+- **Dark Glass** (`well`): black at 28%; inputs, the light bar, the segmented control track.
+- **Glass** (`plate`): warm film at 6%, painted as a 9% to 3% gradient; **Raised Glass** is the same at 16% to 6% for buttons and the active segment. Chart tooltips use an opaque dark amber (`plate-raised`) so they stay readable over data.
+- **Edge** (`edge`) and **Strong Edge** (`edge-strong`): yellow at 14% and 28%; pane borders, row dividers, table rules, chart grid, dial rims.
+- **Warm White** (`fg`): primary text and the weight trend line.
+- **Sand** (`muted`): secondary text, labels, units, inactive tabs (10:1 on the floor).
+- **Faint Sand** (`faint`): non-text marks only: unlit dial ticks, chevrons, link underlines, lamp rings, goal reference lines.
 - **Unlit Lens** (`light-off`): the unlit lamp glass and the empty meter track.
 
 ### Data series
-- **Chalk Bars** (`series-in`) for calories eaten, **Steel Blue** (`series-out`) for calories burned, **Steel Dots** (`series-raw`) for raw weigh-ins; the 7-day weight trend is a 2.5px chalk line; goals are dashed (6 4) faint-steel reference lines.
+- **Sun Yellow bars** (`series-in`) for calories eaten, **Amber bars** (`series-out`) for calories burned, **Sand dots** (`series-raw`) for raw weigh-ins; the 7-day weight trend is a 2.5px warm-white line; goals are dashed (6 4) faint-sand reference lines.
 
 ### Named Rules
-**The Brass Is Earned Rule.** Brass is for board numerals and the primary action only. Meters, links, tab indicators, focus rings, chart series and icons are never brass. If a screen has two brass controls, one of them is wrong.
+**The Red Means Fault Rule.** Red marks a fault the user can act on: over budget, an error, a destructive action. It is never used for emphasis, decoration or a negative-but-normal number.
 
-**The Red Means Fault Rule.** Red marks a fault the user can act on: over budget, an error, a destructive action. It is never used for emphasis, decoration or a negative-but-normal number (a weight gain is shown in muted steel, not red).
+**The Warm Only Rule.** Every tint is warm: yellows, ambers, sands and warm white. No cool greys, no blue, no green.
 
-**The Three Lights Rule.** The verdict states are white (valid), red (invalid) and unlit (pending). No green, no amber, no partial states.
+**The Three Lights Rule.** The verdict states are lit (valid), red (invalid) and unlit (pending). No partial states.
 
 ## Typography
 
@@ -208,116 +216,95 @@ A near-monochrome graphite and chalk palette with one warm metal (brass) and one
 **Body Font:** Archivo Variable, same family
 **Label Font:** Archivo Variable, same family, semi-condensed
 
-**Character:** One grotesque on its width axis does every job. Condensed and heavy it becomes the attempt board; semi-condensed and tracked it becomes the engraved plate labels; at normal width it reads as plain coach talk.
+**Character:** One grotesque on its width axis does every job. Condensed and heavy it becomes the stopwatch readout; semi-condensed and tracked it becomes the labels; at normal width it reads as plain coach talk.
 
 ### Hierarchy
-- **Display** (700, `clamp(4rem, 22vw, 6rem)`, line-height 0.9, width 72%, -0.02em, brass, tabular lining figures): the board number, one per screen; in brass only for Today's remaining kcal. The MaC mark on login borrows this style at `clamp(4.5rem, 26vw, 6rem)`, line-height 0.85, but it is a wordmark, so it is chalk.
-- **Figure** (700, 2.25rem, line-height 1, width 72%, chalk): secondary board figures: latest weight, streak count, the big numeric input on weight entry.
+- **Display** (700, `clamp(3.25rem, 16vw, 4.5rem)`, line-height 0.9, width 72%, -0.02em, sun yellow, tabular lining figures): the calorie dial readout, one per screen. The MaC mark on login borrows this style in warm white.
+- **Figure** (700, 2.25rem, line-height 1, width 72%, warm white): latest weight, streak count, the big numeric input on weight entry. Macro dial readouts use the same style at 1.25rem.
 - **Headline** (700, 1.625rem, line-height 1.15, width 85%, -0.01em, balanced wrap): page titles (h1).
-- **Title** (600, 1.25rem, line-height 1.3, width 85%): the coach line, the board unit ("kcal restantes"), board sub-figures, add-menu items. The wordmark is this size at 800 weight and 72% width.
-- **Body** (400, 1rem, line-height 1.5, tabular figures): everything else, rows, leads, form text.
-- **Label** (600, 0.875rem, width 85%, 0.08em, uppercase, muted): plate section headings (h2), which are the real headings of their plates.
-- **Label small** (600, 0.75rem, same treatment): board figure captions, referee-light captions, table column heads. Tab labels sit just below at 0.6875rem, 600, width 85%, sentence case.
+- **Title** (600, 1.25rem, line-height 1.3, width 85%): the coach line, board sub-figures, add-menu items. The wordmark is this size at 800 weight and 72% width.
+- **Body** (400, 1rem, line-height 1.5, tabular figures): everything else.
+- **Label** (600, 0.875rem, width 85%, 0.08em, uppercase, muted): pane section headings (h2).
+- **Label small** (600, 0.75rem, same treatment): figure captions, macro dial names, referee-light captions, table column heads. Tab labels sit just below at 0.6875rem, 600, width 85%, sentence case.
 
 ### Named Rules
-**The Width Axis Rule.** Hierarchy comes from width and weight on one family, not from a second typeface: 72% for numbers that are read from a distance, 85% for labels and headings, 100% for sentences.
+**The Width Axis Rule.** Hierarchy comes from width and weight on one family, not from a second typeface: 72% for numbers, 85% for labels and headings, 100% for sentences.
 
-**The Tabular Rule.** Every figure is tabular (`font-variant-numeric: tabular-nums` on body), so numbers never jitter as they change.
+**The Tabular Rule.** Every figure is tabular, so numbers never jitter as they change.
 
 ## Layout
 
-A single centred column, max 640px, with a 1rem side gutter; the page reads identically on desktop, just centred on the lit graphite floor. Main content flows as a vertical stack with 1.5rem between blocks; inside a plate, children are spaced 0.75rem apart and the plate pads 1rem. A thin sticky header (wordmark left, date right, 1px edge below) sits at the top; a fixed bottom tab bar (4.25rem tall, five equal columns, the brass + centred and lifted 1.25rem above the bar) carries navigation, and main content reserves its height plus 2rem of bottom padding. Safe-area insets are respected at both ends.
+A single centred column, max 640px, with a 1rem side gutter. Main content flows as a vertical stack with 1.5rem between blocks; inside a pane, children are spaced 0.75rem apart and the pane pads 1rem. A thin sticky glass header (wordmark left, date right, 1px edge below) sits at the top; a fixed glass bottom tab bar (4.25rem tall, five equal columns, the yellow + centred and lifted 1.25rem above the bar) carries navigation. Safe-area insets are respected at both ends.
 
-Spacing follows a 4px-based scale (0.25, 0.5, 0.75, 1, 1.5, 2, 3rem). Grids are small and functional: three equal columns for the board figures and the referee lights, two columns for milestones, auto-fit columns of at least 6.5rem for paired form fields. Every touch target is at least 44px; list rows are at least 3.25rem.
+Spacing follows a 4px-based scale (0.25, 0.5, 0.75, 1, 1.5, 2, 3rem). Grids are small and functional: three equal columns for the macro dials, the board figures and the referee lights, two columns for milestones, auto-fit columns of at least 6.5rem for paired form fields. Every touch target is at least 44px; list rows are at least 3.25rem.
 
 ## Elevation & Depth
 
-Depth is physical and machined: surfaces are either raised plates (a 1px white highlight inset along the top edge, a 1px dark ledge below, then a long soft fall-off) or recessed wells (an inset top shadow plus a faint inset bottom highlight). Shadows are always offset downward and always end soft; nothing glows except a lit lamp.
+Glass floats: depth comes from blur, a top-edge glint and soft, far shadows, never from hard ledges.
 
 ### Shadow Vocabulary
-- **Plate** (`inset 0 1px 0 rgba(255,255,255,0.07), 0 1px 0 rgba(0,0,0,0.5), 0 10px 24px -14px rgba(0,0,0,0.9)`): content plates.
-- **Raised** (`inset 0 1px 0 rgba(255,255,255,0.1), 0 2px 0 rgba(0,0,0,0.55), 0 12px 20px -10px rgba(0,0,0,0.85)`): buttons, the active segment, achieved milestones; dialogs and the add menu add a further long drop (`0 24px 40px -12px` to `0 30px 60px -20px`, black at 0.9).
-- **Well** (`inset 0 2px 4px rgba(0,0,0,0.6), inset 0 -1px 0 rgba(255,255,255,0.04)`): inputs, the light bar, the meter track, the segmented track.
-- **Lamp glow** (`0 2px 18px 4px` in lamp white at 0.32, or red at 0.38): only on lit lamps.
+- **Pane** (`inset 0 1px 0 rgba(255,244,210,0.22), 0 18px 40px -24px rgba(0,0,0,0.85)`): content panes.
+- **Raised** (`inset 0 1px 0 rgba(255,248,220,0.3), 0 10px 24px -12px rgba(0,0,0,0.8)`): buttons, the active segment, achieved milestones; dialogs and the add menu add a further long drop.
+- **Well** (`inset 0 1px 3px rgba(0,0,0,0.45), inset 0 -1px 0 rgba(255,236,170,0.06)`): inputs, the light bar, the meter track, the segmented track.
+- **Glow**: only lit lamps (sun yellow at 0.4, or red) and the dial arcs (a 6px sun-yellow drop-shadow at 0.45).
 
 ### Named Rules
-**The Brushed Metal Rule.** Every plate and raised control is painted with the brushed grain (horizontal fractal-noise tiles plus a 100deg sheen band) over its tonal gradient. Flat fills are reserved for wells, which are cut into the metal.
-
-**The Ledge, Not The Block Rule.** The 1-3px dark ledge under a raised surface always travels with a long soft fall-off; a solid offset shadow on its own does not belong here.
+**The Clear Glass Rule.** Panes are see-through: a warm film, a glint and a blur, never a texture or an opaque fill. Where `backdrop-filter` is unsupported they fall back to solid dark amber so text stays readable.
 
 ## Shapes
 
-Machined, not pillowy. Corners are small and consistent: 10px for plates, dialogs and menus; 6px for buttons, inputs, the light bar, segments, disclosures and milestones; 4px for focus outlines. Only two things are round: referee lamps (and the milestone lenses that echo them) and the brass + button. Borders are 1px, edge-coloured; the lamp's bezel is a 2px faint-steel ring inside a 4px near-black ring.
+Soft glass. Corners are 18px for panes, dialogs and menus; 10px for buttons, inputs, the light bar, segments and milestones; 6px for focus outlines. Round things: the dials, referee lamps (and the milestone lenses that echo them) and the yellow + button.
 
 ## Components
 
+### Stopwatch gauges (signature)
+- **Large (calories):** a `min(17rem, 78vw)` dial at the top of Today. A faint glass face, 60 minute ticks around the rim (every fifth one longer), a small crown at 12 o'clock, a 12px track and a sun-yellow arc that starts at 12 o'clock and runs clockwise over the share of the budget still available (target plus calories burned). A lamp-light dot rides the end of the arc. Ticks under the remaining share are lit in pale lemon; the rest stay faint. The readout in the centre is the remaining kcal in Display type over "kcal restantes".
+- **Small (macros):** three equal 7.5rem dials under the large one, for protein, carbohydrates and fat, with a 16px arc, only the twelve major ticks and no tip or crown. The readout is the grams left; below sits the macro name in Label small and "eaten / dose g" in muted 0.75rem.
+- **Doses:** protein 1.8 g per kg of body weight (at most 35% of the calorie target; 25% when no weight is known), fat 30% of the target, carbohydrates the rest. Without a calorie target the macro dials are hidden and the calorie dial shows kcal eaten on an empty ring.
+- **Over the dose:** the arc is gone, the track turns red-washed and the readout turns red with "de trop".
+- **Accessibility:** each dial is a `role="meter"` with a spoken label ("Protéines : 61 g restants sur 147"). Arc changes glide over 700ms, off under reduced motion.
+
 ### Buttons
-Tactile machined keys that press down 1px.
-- **Shape:** gently squared (6px), at least 44px tall; block buttons are full width and 3.25rem tall.
-- **Primary:** the brushed brass surface with a deep-brass border and near-black warm text at 700. Used once per form for its submit, plus the brass +.
-- **Secondary (default):** raised brushed plate, strong-edge border, chalk text at 600, semi-condensed.
-- **Ghost:** transparent, no shadow, muted text; gains chalk text and an edge border on hover.
-- **Danger:** default button with red text and a 45% red border, full red border on hover.
-- **Hover / Focus / Active:** hover brightens brass by 6% or moves the border to faint steel; focus is a 2px floor gap then a 2px lamp-white ring; active translates down 1px; disabled drops to 45% opacity.
+- **Shape:** 10px corners, at least 44px tall; block buttons are full width and 3.25rem tall.
+- **Primary:** the yellow gradient with an amber border and near-black text at 700. Used once per form for its submit, plus the yellow +.
+- **Secondary (default):** raised glass, strong-edge border, warm-white text at 600, semi-condensed.
+- **Ghost:** transparent, muted text; gains warm-white text and an edge border on hover.
+- **Danger:** default button with red text and a red border.
+- **Focus / Active:** focus is a 2px floor gap then a 2px sun-yellow ring; active translates down 1px; disabled drops to 45% opacity.
 
-### Chips
-- **Style:** favourite meals as horizontal, snap-scrolling secondary buttons, two lines (name, then a 0.75rem muted sub-line), at least 3.25rem tall.
-
-### Cards / Containers (Plates)
-- **Corner Style:** 10px.
-- **Background:** brushed plate surface, translucent, with an 18px backdrop blur (solid graphite fallback when `backdrop-filter` is unsupported).
-- **Shadow Strategy:** Plate shadow (see Elevation & Depth).
-- **Border:** 1px edge.
-- **Internal Padding:** 1rem, 0.75rem between children; a plate head row puts the label heading left and a chalk underlined link right.
+### Panes (cards)
+- 18px corners, glass surface with 20px backdrop blur, pane shadow, 1px edge border, 1rem padding, 0.75rem between children; a pane head row puts the label heading left and an underlined link right.
 
 ### Inputs / Fields
-- **Style:** machined well, 1px edge border, 6px corners, at least 3rem tall, 0.75rem padding; labels sit above in muted 0.875rem 600; hints below in muted 0.875rem. Selects use a muted chevron.
-- **Focus:** border moves to muted steel and a 3px chalk halo at 14% joins the well shadow.
-- **Error / Disabled:** red border with a red 0.875rem message below. The big numeric field (weight entry) uses Figure type at 4rem tall.
+- Dark glass well, 1px edge border, 10px corners, at least 3rem tall, 0.75rem padding; labels above in muted 0.875rem 600; hints below. Focus adds a 3px sun-yellow halo at 18%. Errors use a red border and a red 0.875rem message.
 
 ### Navigation
-- **Bottom bar:** smoked-glass bar (`surface-bar`, 28px backdrop blur; the sticky header uses the same), 1px edge on top, inset highlight and an upward soft shadow; five columns: four tabs (lucide icon 22px at stroke 1.75 over a 0.6875rem label) and the centred brass + (3.5rem circle, plus icon at stroke 2.25, which rotates 45deg when its menu is open).
-- **States:** inactive tabs muted; hover and current tab chalk; the current tab carries a 1.5rem by 2px lamp-white bar above its icon.
-- **Add menu:** a raised plate (10px) that rises 8px into place above the +, with 3.25rem rows at Title size and muted icons.
-- **Header:** sticky floor-coloured strip, condensed 800 wordmark left, muted semi-condensed date right.
-
-### Segmented control
-- A well track with 3px inset; segments are transparent muted buttons; the pressed segment becomes a raised plate with chalk text.
-
-### Rows
-- Dividing lines only (1px edge between items), no row cards. A muted 20px lucide icon, a title with optional muted sub-line, a right-aligned semi-condensed 600 value and a faint chevron; hover adds a 2.5% white wash.
+- **Bottom bar:** smoked glass (`surface-bar`, 30px backdrop blur; the sticky header uses the same), 1px edge on top; four tabs (lucide icon 22px at stroke 1.75 over a 0.6875rem label) and the centred yellow + (3.5rem circle, rotates 45deg when its menu is open).
+- **States:** inactive tabs muted; current tab warm white with a 1.5rem by 2px lamp-light bar above its icon.
+- **Add menu:** a raised glass pane that rises 8px into place above the +.
 
 ### Meter
-- A 6px recessed track in unlit lens grey with the well shadow; the fill is a chalk gradient, red when over budget.
+- A 6px dark-glass track; the fill is a sun-yellow to pale-lemon gradient, red when over budget. Used for weight progress.
 
-### Streak and coach line
-- On Today, directly under the board plate, the streak line comes first: the count in Figure type in chalk ("5 j"), then "de série · record 57 j" in muted 600 at 85% width, baseline-aligned. The coach sentence follows in Title type. The coach line never repeats the count; the streak line already carries it.
-
-### Referee Lights (signature)
-- Three equal columns in a recessed light bar (well background, well shadow, 6px corners). On the Today board, a 1rem step separates the bar from the budget meter above it. Each lamp is a 2.5rem glass lens with a highlight at 35%/30%, set in a machined bezel; its caption is Label small below it.
-- **Unlit (pending):** dark lens, inset shadow, muted caption. **Valid:** white lens with a soft white glow, chalk caption. **Invalid:** red lens with a red glow, chalk caption.
-- On Today each light is a link to the action that lights it. When all three are valid they play "good lift" once: each lamp dims then flares (900ms, 120ms stagger left to right). Disabled under reduced motion.
-- **Compact:** 1.25rem lenses with a 1.5px bezel, caption beside the lamp, no bar; used per day in the Journal. Achieved milestones reuse a 0.875rem lit lens on a raised plate; unachieved ones stay faint on a bordered flat tile.
-- The verdict sentence sits centred below the lights at 600, semi-condensed.
+### Referee Lights
+- Three equal columns in a dark-glass light bar. Each lamp is a 2.5rem lens: unlit is a faint warm glass lens in a faint ring; valid is a yellow-white lens with a sun-yellow glow; invalid is red with a red glow. Captions in Label small below.
+- On Today each light links to the action that lights it. When all three are valid they play "good lift" once (900ms, 120ms stagger). Compact 1.25rem lenses are used per day in the Journal.
 
 ### Charts
-- Recharts themed from tokens: muted 11px axis ticks, edge axis and dashed (2 4) horizontal grid, raised-plate tooltip with strong edge and 6px corners, faint dashed (6 4) goal line, 2px top radius on bars. Legend swatches are 0.625rem squares (round for dots, a dashed line for the goal). No chart animation.
+- Recharts themed from tokens: muted 11px axis ticks, edge axis and dashed grid, opaque dark-amber tooltip, faint dashed goal line. No chart animation.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** paint every plate and raised control with the brushed grain over its tonal gradient, with the 1px machined top highlight.
-- **Do** keep brass to the board numerals and the primary action; one brass action per screen plus the brass +.
-- **Do** set numbers in Archivo at 72% width and tabular figures; labels at 85% width, uppercase, 0.08em tracking.
-- **Do** express a day's status with the three referee lights (white, red, unlit) and reuse the lens for any per-day or per-goal verdict.
-- **Do** recess inputs and tracks as wells (inset shadow, darkest graphite).
-- **Do** keep touch targets at 44px or more and motion at 220ms with the out-expo ease, cut to zero under reduced motion.
-- **Do** use lucide icons at stroke 1.75 (20px in rows, 22px in the tab bar), muted unless active.
+- **Do** keep panes clear: warm film, top glint, backdrop blur, soft far shadow.
+- **Do** show daily budgets as countdown dials that empty as the day fills.
+- **Do** keep every tint warm: yellows, ambers, sands, warm white.
+- **Do** set numbers in Archivo at 72% width with tabular figures; labels at 85% width, uppercase, 0.08em tracking.
+- **Do** keep touch targets at 44px or more and stop motion under reduced motion.
 
 ### Don't:
-- **Don't** use brass for meters, links, focus rings, tab indicators, icons or chart series.
+- **Don't** bring back metal: no brushed grain, no sheen bands, no machined ledges.
 - **Don't** use red for anything other than over budget, errors and destructive actions.
-- **Don't** introduce green or amber status colours, or partial verdict states.
-- **Don't** use activity rings or stacked pillowy rounded cards; corners stay at 10px or less, and only lamps and the brass + are round.
-- **Don't** add a second typeface; hierarchy comes from width and weight on Archivo.
-- **Don't** use flat untextured fills on plates, or glow on anything but a lit lamp.
+- **Don't** use cool greys, blue or green.
+- **Don't** make dials fill up as you eat; they always count down what is left.
+- **Don't** add a second typeface.

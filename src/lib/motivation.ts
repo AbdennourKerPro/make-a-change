@@ -72,11 +72,11 @@ export function verdictLine(v: { kcal: string; valid: number }): string {
   if (v.kcal === 'invalid') return 'Lumière rouge sur les calories : budget dépassé. Rattrape-toi demain.'
   switch (v.valid) {
     case 3:
-      return 'Trois lumières blanches. Journée validée.'
+      return 'Trois lumières allumées. Journée validée.'
     case 2:
-      return 'Deux lumières blanches. Il en manque une.'
+      return 'Deux lumières allumées. Il en manque une.'
     case 1:
-      return 'Une lumière blanche. Ce n’est pas suffisant.'
+      return 'Une lumière allumée. Ce n’est pas suffisant.'
     default:
       return 'Aucune lumière pour l’instant. La journée commence.'
   }

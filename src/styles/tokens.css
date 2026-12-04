@@ -1,81 +1,63 @@
 /*
- * MaC — "Plateau de compétition".
- * Graphite brushed titanium, brass board numerals, referee lights.
+ * MaC — "Verre ambré".
+ * Clear glass panes over a warm black floor lit by yellow light, stopwatch dials.
  * Every colour, size and space in the app comes from here.
+ * (Variable names such as --color-brass are kept from the earlier theme; they now hold yellows.)
  */
 :root {
   color-scheme: dark;
 
-  /* Ground and plates (graphite titanium, darkest to lightest) */
-  --color-bg: #0d0f12;
-  --color-well: rgba(6, 7, 9, 0.55); /* recessed fields, smoked glass */
-  --color-plate: #16191e;
-  --color-plate-raised: #1d2128;
-  --color-edge: rgba(255, 255, 255, 0.09);
-  --color-edge-strong: rgba(255, 255, 255, 0.16);
-  --color-highlight: rgba(255, 255, 255, 0.14); /* machined top edge */
+  /* Ground and glass */
+  --color-bg: #0e0c07; /* warm black */
+  --color-well: rgba(0, 0, 0, 0.28); /* recessed fields: darker glass */
+  --color-plate: rgba(255, 232, 160, 0.06);
+  --color-plate-raised: rgba(40, 34, 18, 0.92); /* tooltips: must stay readable over charts */
+  --color-edge: rgba(255, 221, 120, 0.14);
+  --color-edge-strong: rgba(255, 221, 120, 0.28);
+  --color-highlight: rgba(255, 244, 210, 0.22); /* light catching the pane's top edge */
 
   /* Text */
-  --color-fg: #e8e6e1; /* chalk */
-  --color-muted: #a1a7b0; /* 7.6:1 on bg, 6.4:1 on plate */
-  --color-faint: #6f7680; /* non-text only: ticks, unlit marks */
+  --color-fg: #fdf8ea; /* warm white */
+  --color-muted: #c9bfa5; /* 10:1 on bg */
+  --color-faint: #857a60; /* non-text only: ticks, unlit marks */
 
-  /* Brass: board numerals and the primary action only */
-  --color-brass: #c9a35f;
-  --color-brass-bright: #dcb978;
-  --color-brass-deep: #8f7036;
-  --color-on-brass: #17120a;
+  /* Yellows: figures, dials and the primary action */
+  --color-brass: #ffcc33; /* sun yellow */
+  --color-brass-bright: #ffe27a; /* pale lemon */
+  --color-brass-deep: #c7940f; /* amber */
+  --color-on-brass: #1c1500;
 
-  /* Referee lights and states */
-  --color-light-on: #f4f1ea;
-  --color-light-off: rgba(34, 39, 46, 0.8);
-  --color-danger: #e5484d;
-  --color-danger-soft: rgba(229, 72, 77, 0.14);
+  /* Lights and states */
+  --color-light-on: #fff3c4;
+  --color-light-off: rgba(255, 232, 160, 0.08);
+  --color-danger: #ff5d52;
+  --color-danger-soft: rgba(255, 93, 82, 0.14);
 
   /* Data series */
-  --color-series-in: #cfcac0; /* chalk: calories eaten */
-  --color-series-out: #7f97ad; /* steel blue: calories burned */
-  --color-series-trend: #e8e6e1; /* chalk: weight trend */
-  --color-series-raw: #7c838c; /* steel: raw weigh-ins */
-  --color-reference: #6f7680; /* goal and target lines */
+  --color-series-in: #ffcc33; /* sun yellow: calories eaten */
+  --color-series-out: #ff9f2e; /* orange amber: calories burned */
+  --color-series-trend: #fdf8ea; /* warm white: weight trend */
+  --color-series-raw: #a89a76; /* sand: raw weigh-ins */
+  --color-reference: #857a60; /* goal and target lines */
 
   /* Legacy aliases still read by charts and components */
   --color-accent: var(--color-brass);
   --color-border: var(--color-edge);
 
-  /* Brushed metal: anisotropic noise stretched along x, plus one broad sheen band */
-  --brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='256'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0025 0.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.16 0 0 0 -0.045'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E");
-  --brush-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='256'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.6' numOctaves='2' seed='19' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3 0 0 0 -0.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)'/%3E%3C/svg%3E");
-  --sheen: linear-gradient(
-    100deg,
-    transparent 15%,
-    rgba(255, 255, 255, 0.045) 42%,
-    rgba(255, 255, 255, 0.015) 55%,
-    transparent 75%
-  );
-  --grain: var(--brush), var(--brush-dark), var(--sheen);
-  /* Frosted plates: light brushing and sheen over a thin white film on a smoked tint */
-  --surface-plate:
-    var(--brush), var(--sheen), linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.025) 100%),
-    rgba(18, 21, 26, 0.38);
-  --surface-plate-raised:
-    var(--brush), var(--sheen), linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.05) 100%),
-    rgba(24, 28, 34, 0.5);
-  --surface-bar: linear-gradient(180deg, rgba(22, 25, 30, 0.5), rgba(13, 15, 18, 0.6));
+  /* Glass: no texture, only a thin warm film and a top-edge glint */
+  --surface-plate: linear-gradient(180deg, rgba(255, 236, 170, 0.09) 0%, rgba(255, 224, 130, 0.03) 100%);
+  --surface-plate-raised: linear-gradient(180deg, rgba(255, 236, 170, 0.16) 0%, rgba(255, 224, 130, 0.06) 100%);
+  --surface-bar: linear-gradient(180deg, rgba(30, 25, 12, 0.45), rgba(14, 12, 7, 0.55));
+  --surface-brass: linear-gradient(180deg, #ffe27a 0%, #ffcc33 55%, #f0b41c 100%);
+  --surface-meter: linear-gradient(90deg, #ffcc33, #ffe27a);
+  --glass-blur: blur(20px) saturate(160%);
+  --glass-blur-strong: blur(30px) saturate(180%);
 
-  /* Glass: frosted plates over the lit floor */
-  --glass-blur: blur(18px) saturate(150%);
-  --glass-blur-strong: blur(28px) saturate(170%);
-  --surface-brass: var(--brush), var(--brush-dark), linear-gradient(180deg, #dcb978 0%, #c9a35f 55%, #b48f4e 100%);
-  --surface-meter: linear-gradient(180deg, #e8e6e1, #b9b4aa);
-
-  /* Depth: always offset, always soft */
-  --shadow-plate:
-    inset 0 1px 0 var(--color-highlight), 0 1px 0 rgba(0, 0, 0, 0.5), 0 10px 24px -14px rgba(0, 0, 0, 0.9);
-  --shadow-raised:
-    inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 2px 0 rgba(0, 0, 0, 0.55), 0 12px 20px -10px rgba(0, 0, 0, 0.85);
-  --shadow-well: inset 0 2px 4px rgba(0, 0, 0, 0.6), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
-  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-light-on);
+  /* Depth: glass floats, so shadows are soft and far */
+  --shadow-plate: inset 0 1px 0 var(--color-highlight), 0 18px 40px -24px rgba(0, 0, 0, 0.85);
+  --shadow-raised: inset 0 1px 0 rgba(255, 248, 220, 0.3), 0 10px 24px -12px rgba(0, 0, 0, 0.8);
+  --shadow-well: inset 0 1px 3px rgba(0, 0, 0, 0.45), inset 0 -1px 0 rgba(255, 236, 170, 0.06);
+  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-brass);
 
   /* Space */
   --space-1: 0.25rem;
@@ -87,21 +69,21 @@
   --space-7: 3rem;
   --gutter: 1rem;
 
-  /* Shape: machined, not pillowy */
-  --radius: 6px;
-  --radius-sm: 4px;
-  --radius-lg: 10px;
+  /* Shape: soft glass */
+  --radius: 10px;
+  --radius-sm: 6px;
+  --radius-lg: 18px;
 
   /* Type */
   --font-sans: 'Archivo Variable', system-ui, sans-serif;
-  --width-board: 72%; /* condensed board numerals */
+  --width-board: 72%; /* condensed figures */
   --width-label: 85%;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-md: 1rem;
   --text-lg: 1.25rem;
   --text-xl: 1.625rem;
-  --text-board: clamp(4rem, 22vw, 6rem);
+  --text-board: clamp(3.25rem, 16vw, 4.5rem);
   --text-figure: 2.25rem;
   --tracking-label: 0.08em;
 
@@ -113,10 +95,12 @@
   /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --duration: 220ms;
+  --duration-dial: 700ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duration: 0ms;
+    --duration-dial: 0ms;
   }
 }

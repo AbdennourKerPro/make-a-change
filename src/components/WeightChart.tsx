@@ -11,7 +11,7 @@ type WeightChartProps = {
   height?: number
 }
 
-/** Raw weigh-ins as steel dots, 7-day moving average as a brass line, optional goal line. */
+/** Raw weigh-ins as sand dots, 7-day moving average as a warm-white line, optional goal line. */
 export function WeightChart({ data, goalKg, height = 220 }: WeightChartProps) {
   if (data.length === 0) return <p className="lead">Pas encore de pesée sur cette période.</p>
 

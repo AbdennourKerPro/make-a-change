@@ -244,34 +244,39 @@ a.light:hover {
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 50%;
-  /* Unlit: a recessed glass lens in a machined bezel (ring at least 3:1 against the plate) */
-  background: radial-gradient(circle at 35% 30%, #2f353e, var(--color-light-off) 60%, #15181c);
+  /* Unlit: a clear glass lens in a thin ring (ring at least 3:1 against the pane) */
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgba(255, 240, 190, 0.16),
+    var(--color-light-off) 60%,
+    rgba(0, 0, 0, 0.25)
+  );
   box-shadow:
     inset 0 2px 5px rgba(0, 0, 0, 0.75),
     0 0 0 2px var(--color-faint),
-    0 0 0 4px #0b0d10;
+    0 0 0 4px rgba(0, 0, 0, 0.35);
   transition:
     background var(--duration) var(--ease-out),
     box-shadow var(--duration) var(--ease-out);
 }
 
 .light[data-state='valid'] .lamp {
-  background: radial-gradient(circle at 35% 30%, #ffffff, var(--color-light-on) 45%, #cfcac0);
+  background: radial-gradient(circle at 35% 30%, #fffdf2, var(--color-light-on) 40%, var(--color-brass) 100%);
   box-shadow:
     0 0 0 2px var(--color-faint),
-    0 0 0 4px #0b0d10,
-    0 2px 18px 4px rgba(244, 241, 234, 0.32);
+    0 0 0 4px rgba(0, 0, 0, 0.35),
+    0 2px 18px 4px rgba(255, 204, 51, 0.4);
 }
 
 .light[data-state='invalid'] .lamp {
   background: radial-gradient(circle at 35% 30%, #ff8a8d, var(--color-danger) 50%, #a3262a);
   box-shadow:
     0 0 0 2px var(--color-faint),
-    0 0 0 4px #0b0d10,
-    0 2px 18px 4px rgba(229, 72, 77, 0.38);
+    0 0 0 4px rgba(0, 0, 0, 0.35),
+    0 2px 18px 4px rgba(255, 93, 82, 0.4);
 }
 
-/* The light bar: lenses set in a recessed machined strip */
+/* The light bar: lenses set in a darker glass strip */
 .board .lights {
   margin-top: var(--space-4);
 }
@@ -304,8 +309,8 @@ a.light:hover {
     filter: brightness(1.3);
     box-shadow:
       0 0 0 2px var(--color-faint),
-      0 0 0 4px #0b0d10,
-      0 2px 34px 10px rgba(244, 241, 234, 0.5);
+      0 0 0 4px rgba(0, 0, 0, 0.35),
+      0 2px 34px 10px rgba(255, 204, 51, 0.55);
   }
 }
 
@@ -507,7 +512,7 @@ a.light:hover {
   border-color: var(--color-muted);
   box-shadow:
     var(--shadow-well),
-    0 0 0 3px rgba(232, 230, 225, 0.14);
+    0 0 0 3px rgba(255, 204, 51, 0.18);
   border-radius: var(--radius);
 }
 
@@ -677,7 +682,7 @@ button.btn-ghost:hover {
 button.danger,
 .btn-danger {
   color: var(--color-danger);
-  border-color: rgba(229, 72, 77, 0.45);
+  border-color: rgba(255, 93, 82, 0.45);
 }
 
 button.danger:hover {
@@ -1016,8 +1021,8 @@ button.add-button {
 }
 
 .milestone[data-achieved='true'] .lamp {
-  background: radial-gradient(circle at 35% 30%, #ffffff, var(--color-light-on) 45%, #cfcac0);
-  box-shadow: 0 1px 8px rgba(244, 241, 234, 0.35);
+  background: radial-gradient(circle at 35% 30%, #fffdf2, var(--color-light-on) 40%, var(--color-brass) 100%);
+  box-shadow: 0 1px 8px rgba(255, 204, 51, 0.4);
 }
 
 .milestone-label {
@@ -1180,11 +1185,195 @@ button.add-button {
   font-weight: 700;
 }
 
-/* Without backdrop-filter, translucent glass would let text bleed through: fall back to solid graphite */
+/* Without backdrop-filter, clear glass would let text bleed through: fall back to tinted solid panes */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root {
-    --surface-plate: var(--grain), linear-gradient(180deg, #1c2027 0%, #15181d 100%);
-    --surface-plate-raised: var(--grain), linear-gradient(180deg, #252a32 0%, #1b1f25 100%);
+    --surface-plate: linear-gradient(180deg, #221d10 0%, #19150b 100%);
+    --surface-plate-raised: linear-gradient(180deg, #2c2614 0%, #211c0e 100%);
     --surface-bar: var(--color-bg);
   }
+}
+
+/* ---------- Stopwatch gauges ---------- */
+
+.gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  min-width: 0;
+}
+
+.gauge-dial {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.gauge-lg .gauge-dial {
+  width: min(17rem, 78vw);
+}
+
+.gauge-sm .gauge-dial {
+  max-width: 7.5rem;
+}
+
+.gauge svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.gauge-face {
+  fill: rgba(255, 236, 170, 0.035);
+  stroke: var(--color-edge);
+  stroke-width: 1;
+}
+
+.gauge-crown {
+  fill: rgba(255, 236, 170, 0.18);
+  stroke: var(--color-edge-strong);
+  stroke-width: 1;
+}
+
+.gauge-tick {
+  stroke: var(--color-faint);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.45;
+  transition:
+    stroke var(--duration) var(--ease-out),
+    opacity var(--duration) var(--ease-out);
+}
+
+.gauge-tick[data-major='true'] {
+  stroke-width: 2.5;
+}
+
+.gauge-tick[data-lit='true'] {
+  stroke: var(--color-brass-bright);
+  opacity: 1;
+}
+
+.gauge-track {
+  fill: none;
+  stroke: rgba(255, 236, 170, 0.08);
+  stroke-width: 12;
+}
+
+.gauge-arc {
+  fill: none;
+  stroke: var(--color-brass);
+  stroke-width: 12;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px rgba(255, 204, 51, 0.45));
+  transition: stroke-dasharray var(--duration-dial) var(--ease-out);
+}
+
+.gauge-tip {
+  fill: var(--color-light-on);
+  stroke: var(--color-brass-deep);
+  stroke-width: 1.5;
+}
+
+.gauge-sm .gauge-track,
+.gauge-sm .gauge-arc {
+  stroke-width: 16;
+}
+
+.gauge-sm .gauge-tick:not([data-major='true']) {
+  display: none;
+}
+
+.gauge-sm .gauge-tip {
+  display: none;
+}
+
+.gauge-readout {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  text-align: center;
+}
+
+.gauge-number {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  font-stretch: var(--width-board);
+  color: var(--color-fg);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.gauge-lg .gauge-number {
+  font-size: var(--text-board);
+  letter-spacing: -0.02em;
+  color: var(--color-brass);
+}
+
+.gauge-unit {
+  margin-top: var(--space-1);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  font-stretch: var(--width-label);
+  color: var(--color-muted);
+}
+
+.gauge-lg .gauge-unit {
+  margin-top: var(--space-2);
+  font-size: var(--text-md);
+}
+
+.gauge[data-over='true'] .gauge-number,
+.gauge[data-over='true'] .gauge-unit {
+  color: var(--color-danger);
+}
+
+.gauge[data-over='true'] .gauge-track {
+  stroke: var(--color-danger-soft);
+}
+
+.gauge-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  font-stretch: var(--width-label);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: var(--color-muted);
+}
+
+.gauge-lg .gauge-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.gauge-of {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--color-muted);
+}
+
+.gauges {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.board .gauge-lg {
+  margin-top: var(--space-2);
 }

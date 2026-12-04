@@ -15,12 +15,12 @@ const STATE_WORDS: Record<Light, string> = {
 
 type RefereeLightsProps = {
   verdict: DayVerdict
-  /** When given, each light links to the action that turns it white. */
+  /** When given, each light links to the action that lights it. */
   links?: { kcal: string; workout: string; weight: string }
   compact?: boolean
 }
 
-/** The day's verdict as three referee lights: white valid, red over budget, unlit still to do. */
+/** The day's verdict as three referee lights: lit valid, red over budget, unlit still to do. */
 export function RefereeLights({ verdict, links, compact = false }: RefereeLightsProps) {
   return (
     <ul

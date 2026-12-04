@@ -13,7 +13,7 @@ type CalorieChartProps = {
 
 const LABELS: Record<string, string> = { kcal_in: 'Mangées', kcal_out: 'Dépensées' }
 
-/** Calories eaten (brass) vs burned (steel) per day, with the daily target as a dashed line. */
+/** Calories eaten (yellow) vs burned (amber) per day, with the daily target as a dashed line. */
 export function CalorieChart({ data, targetKcal, height = 220 }: CalorieChartProps) {
   if (data.every((d) => d.kcal_in === 0 && d.kcal_out === 0)) {
     return <p className="lead">Pas encore de repas ni de séance sur cette période.</p>

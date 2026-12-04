@@ -143,9 +143,10 @@ if (scenario !== 'empty') {
       meal_type: type,
       name,
       calories: cal,
-      protein_g: null,
-      carbs_g: null,
-      fat_g: null,
+      // Today's meals carry macros (25 / 45 / 30 % of calories) so the macro gauges move in the demo.
+      protein_g: Math.round((cal * 0.25) / 4),
+      carbs_g: Math.round((cal * 0.45) / 4),
+      fat_g: Math.round((cal * 0.3) / 9),
       notes: null,
       created_at: `${todayDate}T12:00:00Z`,
     })
